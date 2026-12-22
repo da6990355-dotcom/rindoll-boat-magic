@@ -113,6 +113,6 @@ td.ev-good{background:none;color:#4ade80;font-weight:800}
 .formation-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}
 .fgroup{display:inline-flex;align-items:center;gap:3px}
 .flabel{font-size:11px;color:var(--muted);margin-right:2px}
-.fchip{font-size:20px;font-weight:800;padding:4px 9px;border-radius:6px;line-height:1}
+.fchip{width:auto;height:auto;font-size:20px;font-weight:800;padding:4px 9px;border-radius:6px;line-height:1}
 .fsep{font-size:20px;font-weight:800;color:var(--muted)}
 .formation-plain{display:block;font-size:13px;color:var(--muted);letter-spacing:.1em}
