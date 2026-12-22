@@ -163,9 +163,41 @@ function xVoicesHtml(r) {
 }
 
 
+const KIMARITE_ORDER = ["逃げ", "差し", "まくり差し", "まくり", "抜き", "恵まれ"];
+function kimariteText(b) {
+  const kw = b.player?.kimarite_wins || {};
+  const parts = KIMARITE_ORDER.filter(k => kw[k]).map(k => `${k}${kw[k]}`);
+  return parts.length ? parts.join("・") : "—";
+}
+function courseText(b) {
+  const c = b.player?.course?.[String(b.frame)];
+  return c ? `${c.n}走 1着${Math.round(c.win_rate)}%・3着内${Math.round(c.top3_rate)}%` : "—";
+}
+function styleScore(b) {
+  // コース別1着率（縮小推定）+ 決まり手の適性。買い目の順位付けに弱く反映
+  // （検証: 重み0.1は回収率ほぼ中立、大きくすると悪化した）。
+  const prior = {1: .55, 2: .15, 3: .12, 4: .10, 5: .05, 6: .03}[b.frame];
+  const fitKeys = {1: ["逃げ"], 2: ["差し", "まくり差し"], 3: ["まくり", "まくり差し"],
+                   4: ["まくり", "まくり差し"], 5: ["まくり", "まくり差し"], 6: ["まくり"]}[b.frame];
+  const pl = b.player;
+  if (!pl || pl.starts < 5) return 50;
+  const c = pl.course?.[String(b.frame)];
+  const wr = c ? (c.win_rate / 100 * c.n + prior * 10) / (c.n + 10) : prior;
+  const fit = fitKeys.reduce((a, k) => a + (pl.kimarite_wins?.[k] || 0), 0);
+  const share = pl.wins ? (fit + 1.5) / (pl.wins + 5) : 0.3;
+  return Math.max(0, Math.min(100, 50 + 60 * (wr - prior) + 25 * (share - 0.3)));
+}
+function headFacts(r, heads) {
+  const byFrame = Object.fromEntries(r.boats.map(b => [b.frame, b]));
+  return heads.map(f => {
+    const b = byFrame[f];
+    return `${f}号艇${esc(b.name)}: 決まり手 ${kimariteText(b)}／${f}コース ${courseText(b)}／モーター${b.motor_no}号機2連率${b.motor_2rate.toFixed(0)}%`;
+  }).join("<br>");
+}
 function rankedFrames(r, post, frames) {
+  const key = b => strengthOf(b, post) + 0.1 * (styleScore(b) - 50);
   return r.boats.filter(b => !frames || frames.includes(b.frame))
-    .sort((a, b) => strengthOf(b, post) - strengthOf(a, post)).map(b => b.frame);
+    .sort((a, b) => key(b) - key(a)).map(b => b.frame);
 }
 function formationExpand(heads, seconds, thirds) {
   const out = [];
@@ -268,6 +300,8 @@ function raceCard(r) {
     <td><span class="frame f${b.frame}">${b.frame}</span> <span class="name">${esc(b.name)}</span></td>
     <td>${b.class}</td><td>${b.nat_win.toFixed(2)}</td>
     <td>${motorBadge(b)}</td>
+    <td class="kimarite">${kimariteText(b)}</td>
+    <td class="kimarite">${courseText(b)}</td>
     ${post ? `<td>${b.post?.exhibit_time?.toFixed(2) ?? "—"}</td><td>${b.post?.nobi !== undefined ? Math.round(b.post.nobi) + "/100" : "—"}</td>` : ""}
     <td><b>${Math.round(post && b.strength_post !== undefined ? b.strength_post : b.strength)}/100</b></td></tr>`).join("");
   const chuT = post && r.tickets_chu_post ? r.tickets_chu_post : r.tickets_chu;
@@ -290,11 +324,11 @@ function raceCard(r) {
       ${idxBox(post ? "荒れ度（展示後）" : "荒れ度（展示前）", e.are, post ? r.indices_delta?.are : undefined)}
     </div>
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
-    <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
+    <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="pattern-label">${hot ? `パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br><span class="formation">${formationText(...Object.values(chuFormation(r, post)))}</span></div>
+    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br><span class="formation">${formationText(...Object.values(chuFormation(r, post)))}</span><div class="head-facts">${headFacts(r, chuFormation(r, post).heads)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br><span class="formation">${formationText(...Object.values(anaFormation(r, post)))}</span></div>
+    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br><span class="formation">${formationText(...Object.values(anaFormation(r, post)))}</span><div class="head-facts">${headFacts(r, anaFormation(r, post).heads)}</div></div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>

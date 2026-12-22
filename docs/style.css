@@ -106,3 +106,6 @@ td.ev-good{background:none;color:#4ade80;font-weight:800}
 .hit-mark{color:#ffd166;font-weight:700}
 
 .formation{font-size:1.5rem;font-weight:700;letter-spacing:.08em}
+
+.head-facts{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.boats td.kimarite{white-space:normal;font-size:11px}
