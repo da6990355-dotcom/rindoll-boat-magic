@@ -362,9 +362,9 @@ function raceCard(r) {
     ${weatherLine(r)}
     ${xVoicesHtml(r)}
     <div class="indices">
-      ${idxBox(post ? "中穴指数（展示後）" : "中穴指数（展示前）", e.chu, post ? r.indices_delta?.chu : undefined)}
-      ${idxBox(post ? "穴指数（展示後）" : "穴指数（展示前）", e.ana, post ? r.indices_delta?.ana : undefined)}
-      ${idxBox(post ? "荒れ度（展示後）" : "荒れ度（展示前）", e.are, post ? r.indices_delta?.are : undefined)}
+      ${idxBox("中穴指数", e.chu, post ? r.indices_delta?.chu : undefined)}
+      ${idxBox("穴指数", e.ana, post ? r.indices_delta?.ana : undefined)}
+      ${idxBox("荒れ度", e.are, post ? r.indices_delta?.are : undefined)}
     </div>
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
@@ -410,12 +410,12 @@ function render() {
     races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || ev(b) - ev(a));
   }
   else races.sort((a, b) => eff(b)[sortKey] - eff(a)[sortKey]);
-  $("#count").textContent = `${races.length}レース表示中（全${DATA.race_count}レース・${DATA.venues.length}場・展示後${DATA.post_count || 0}レース・オッズ${DATA.odds_count || 0}レース）`;
+  $("#count").textContent = `${races.length}レース表示中`;
   $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
-  $("#meta").textContent = `${d.date} 全${d.race_count}レース（${d.venues.join("・")}）｜展示後${d.post_count || 0}レース｜更新 ${d.generated_at_jst}`;
+  $("#meta").textContent = `${d.date}｜更新 ${d.generated_at_jst}｜展示後${d.post_count || 0}レース`;
   const sel = $("#venueFilter");
   d.venues.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
   const bt = d.backtest_summary;
