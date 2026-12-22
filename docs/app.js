@@ -242,8 +242,9 @@ function raceCard(r) {
     <div class="card-head">
       <div><span class="venue">${esc(r.venue)} ${r.race_no}R</span>
       <span class="race-name">${esc(r.race_name)} ${r.distance}m</span> ${phaseBadge(r)}</div>
-      <div class="deadline">締切 ${r.deadline}${minsToDeadline(r)}</div>
+      <div class="deadline">締切 ${r.deadline}${minsToDeadline(r)}${r.deadline_changed ? `<span class="dl-changed">締切変更（当初${r.deadline_original}）</span>` : ""}</div>
     </div>
+    ${post && r.indices_delta && Math.max(r.indices_delta.chu, r.indices_delta.ana) >= 5 ? `<div class="jump-badge">展示で指数ジャンプ（中穴${fmtDelta(r.indices_delta.chu)}・穴${fmtDelta(r.indices_delta.ana)}）</div>` : ""}
     ${weatherLine(r)}
     ${xVoicesHtml(r)}
     <div class="indices">
@@ -290,6 +291,10 @@ function render() {
     (!onlyTop || Math.max(eff(r).chu, eff(r).ana, eff(r).are) >= 60) &&
     (!onlyPost || r.phase === "post"));
   if (sortKey === "deadline") races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || a.deadline.localeCompare(b.deadline) || a.venue_code - b.venue_code);
+  else if (sortKey === "myomi") {
+    const ev = r => Math.max(r.odds?.chu?.ev_per_100yen || 0, r.odds?.ana?.ev_per_100yen || 0);
+    races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || ev(b) - ev(a));
+  }
   else races.sort((a, b) => eff(b)[sortKey] - eff(a)[sortKey]);
   $("#count").textContent = `${races.length}レース表示中（全${DATA.race_count}レース・${DATA.venues.length}場・展示後${DATA.post_count || 0}レース・オッズ${DATA.odds_count || 0}レース）`;
   $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
@@ -319,3 +324,12 @@ $("#tabs").addEventListener("click", e => {
 $("#venueFilter").addEventListener("change", render);
 $("#onlyTop").addEventListener("change", render);
 $("#onlyPost")?.addEventListener("change", render);
+
+$("#showAll")?.addEventListener("click", () => {
+  $("#venueFilter").value = "";
+  $("#onlyTop").checked = false;
+  $("#onlyPost").checked = false;
+  sortKey = "deadline";
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.sort === "deadline"));
+  render();
+});

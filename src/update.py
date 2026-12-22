@@ -934,6 +934,52 @@ def attach_x_voices(races, date_str):
             race["tickets_ana_post"] = tickets_ana(race, key="strength_post")
     return attached
 
+
+def refresh_deadlines(races, target):
+    """Official 締切予定時刻 can change during the day (順延等). The morning
+    program file (B) keeps the original times, so re-fetch each venue's
+    racelist page and overwrite deadlines with the current official ones.
+    Returns summary dict."""
+    hd = target.strftime("%Y%m%d")
+    codes = sorted({r["venue_code"] for r in races})
+    def fetch(code):
+        url = (f"https://www.boatrace.jp/owpc/pc/race/racelist"
+               f"?rno=1&jcd={code:02d}&hd={hd}")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            html = resp.read().decode("utf-8", "replace")
+        m = re.search(r"締切予定時刻</td>(.*?)</tr>", html, re.S)
+        if not m:
+            return code, None
+        times = re.findall(r">(\d{1,2}:\d{2})<", m.group(1))
+        return code, times if len(times) == 12 else None
+    def safe(code):
+        try:
+            return fetch(code)
+        except Exception:
+            return code, None
+    results, errors = {}, 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for code, times in ex.map(safe, codes):
+            if times:
+                results[code] = times
+            else:
+                errors += 1
+    changed = 0
+    for race in races:
+        times = results.get(race["venue_code"])
+        if not times:
+            continue
+        new = times[race["race_no"] - 1]
+        new = f"{int(new.split(':')[0]):02d}:{new.split(':')[1]}"
+        if new != race["deadline"]:
+            race["deadline_original"] = race.get("deadline_original", race["deadline"])
+            race["deadline"] = new
+            race["deadline_changed"] = True
+            changed += 1
+    return {"venues": len(results), "errors": errors, "changed": changed}
+
+
 def sync_docs():
     """GitHub Pages (branch /docs) copy of the public site."""
     import shutil
@@ -950,6 +996,7 @@ def beforeinfo_only(args):
     data = json.loads(data_path.read_text(encoding="utf-8"))
     target = dt.date.fromisoformat(data["date"])
     attach_x_voices(data["races"], data["date"])
+    data["deadline_summary"] = refresh_deadlines(data["races"], target)
     summary = refresh_beforeinfo(data["races"], target,
                                  window_min=args.beforeinfo_window)
     if getattr(args, "odds", False):
@@ -1115,6 +1162,7 @@ def main():
         for b in race["boats"]:
             b.pop("series_n", None)
     attach_x_voices(target_races, str(target))
+    refresh_deadlines(target_races, target)
     beforeinfo_summary = None
     if args.beforeinfo:
         beforeinfo_summary = refresh_beforeinfo(

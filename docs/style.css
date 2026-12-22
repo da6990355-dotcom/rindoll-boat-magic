@@ -97,3 +97,7 @@ td.ev-good{background:none;color:#4ade80;font-weight:800}
 .x-voices ul{list-style:none;margin:2px 0 0;padding:0;color:var(--muted)}
 
 .pattern-label{margin-top:10px;font-weight:700;color:var(--gold2);font-size:13px}
+
+.dl-changed{display:block;color:#ff6b6b;font-size:11px;font-weight:700}
+.jump-badge{margin-top:8px;color:#ffd166;font-weight:700;font-size:12px}
+#showAll{cursor:pointer}
