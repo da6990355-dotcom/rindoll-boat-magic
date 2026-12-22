@@ -289,7 +289,7 @@ function render() {
   $("#count").textContent = `${races.length}レース表示中（全${DATA.race_count}レース・${DATA.venues.length}場・展示後${DATA.post_count || 0}レース・オッズ${DATA.odds_count || 0}レース）`;
   $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
 }
-fetch("data.json").then(r => r.json()).then(d => {
+fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
   $("#meta").textContent = `${d.date} 全${d.race_count}レース（${d.venues.join("・")}）｜展示後${d.post_count || 0}レース｜更新 ${d.generated_at_jst}`;
   const sel = $("#venueFilter");
