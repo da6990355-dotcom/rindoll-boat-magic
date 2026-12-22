@@ -32,7 +32,8 @@ jobs:
           if [ "$UTC_HOUR" != "22" ]; then LOOP=1; fi
           END=$((SECONDS + 3000))
           while true; do
-            git pull --rebase origin main || git rebase --abort || true
+            git fetch origin main
+            git reset --hard origin/main
             TODAY=$(TZ=Asia/Tokyo date +%F)
             if [ ! -f public/data.json ] || ! grep -q "\"date\": \"$TODAY\"" public/data.json; then
               python3 src/update.py --date "$TODAY" --history-days 90 --warmup-days 10 --beforeinfo --odds || echo "generate failed, retry next loop"
