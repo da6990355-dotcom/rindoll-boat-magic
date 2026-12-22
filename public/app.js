@@ -264,7 +264,7 @@ function anaFormation(r, post) {
   // 穴: 外の1頭・相手3艇（例 4-156-156、6点）。
   const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 1);
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
-  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).slice(1, 4);
+  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(1, 4);
   return {heads, seconds: partners, thirds: partners};
 }
 function narrowAna(r, post) {
@@ -276,7 +276,7 @@ function anaFormationWith1(r, post) {
   const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 1);
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
   const weak = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore);
-  const partners = [1, weak[2], weak[3]];
+  const partners = [1, ...weak.filter(f => f !== heads[0]).slice(2, 4)];
   return {heads, seconds: partners, thirds: partners};
 }
 function narrowAnaWith1(r, post) {
