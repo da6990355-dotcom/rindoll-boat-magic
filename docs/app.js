@@ -274,6 +274,18 @@ function narrowAna(r, post) {
   const f = anaFormation(r, post);
   return formationExpand(f.heads, f.seconds, f.thirds);
 }
+function anaFormationWith1(r, post) {
+  // 穴・1残り: 外頭でも1号艇が2・3着に残る形（外頭の44.6%）。
+  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 3);
+  const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
+  const weak = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore);
+  const partners = [1, weak[2], weak[3]];
+  return {heads, seconds: partners, thirds: partners};
+}
+function narrowAnaWith1(r, post) {
+  const f = anaFormationWith1(r, post);
+  return formationExpand(f.heads, f.seconds, f.thirds);
+}
 function anaNote(r, post) {
   const v = eff(r).ana;
   if (v >= 65) return "穴指数65以上・万舟狙い本命級";
@@ -302,6 +314,7 @@ function resultHtml(r, post) {
   const marks = [];
   if (hit(narrowChu(r, post))) marks.push("絞り中穴🎯");
   if (hit(narrowAna(r, post))) marks.push("万舟絞り🎯");
+  if (hit(narrowAnaWith1(r, post))) marks.push("穴1残り🎯");
   if (hit(chuT)) marks.push("広め中穴🎯");
   if (hit(anaT)) marks.push("広め穴🎯");
   return `<div class="result-line">結果 <b>${combo}</b> 払戻 ${r.result.payout3.toLocaleString()}円` +
@@ -372,6 +385,7 @@ function raceCard(r) {
     <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}<div class="head-facts">${headFacts(r, chuFormation(r, post).heads, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
     <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}<div class="head-facts">${headFacts(r, anaFormation(r, post).heads, post)}</div></div>
+    <div class="tickets"><b>穴・1残り 3連単フォーメーション${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${formationHtml(anaFormationWith1(r, post))}</div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
