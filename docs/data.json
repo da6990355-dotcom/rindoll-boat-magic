@@ -2,7 +2,7 @@
  "site": "Rindoll Boat Magic",
  "version": "v4",
  "date": "2026-12-22",
- "generated_at_jst": "2026-12-22 19:18 JST",
+ "generated_at_jst": "2026-12-22 19:24 JST",
  "source": "BOAT RACE公式ダウンロード由来 番組表・競走成績 (www1.mbrace.or.jp) + 公式直前情報 (boatrace.jp)",
  "note": "統計モデル指数（90日12,064Rで学習・前後半検証済み、AI指数とは名乗りません）。展示前=番組表ベース、展示後=直前情報で補正（未検証）。オッズ連携あり（締切近接レースのみ、妙味は未検証）。数値はすべて○/100（50=中央値レース）。",
  "venues": [
@@ -22,13 +22,14 @@
  "race_count": 144,
  "post_count": 76,
  "beforeinfo_summary": {
-  "attempted": 6,
+  "attempted": 7,
   "post": 0,
   "pre_only": 0,
   "errors": [
    "蒲郡10R: fetch failed: HTTP Error 403: Forbidden",
    "若松5R: fetch failed: HTTP Error 403: Forbidden",
    "下関10R: fetch failed: HTTP Error 403: Forbidden",
+   "桐生10R: fetch failed: HTTP Error 403: Forbidden",
    "若松4R: fetch failed: HTTP Error 403: Forbidden",
    "下関9R: fetch failed: HTTP Error 403: Forbidden",
    "桐生9R: fetch failed: HTTP Error 403: Forbidden"
@@ -38,11 +39,11 @@
   "attempted": 5,
   "ok": 0,
   "errors": [
-   "蒲郡10R: fetch failed: HTTP Error 403: Forbidden",
    "若松5R: fetch failed: HTTP Error 403: Forbidden",
    "下関10R: fetch failed: HTTP Error 403: Forbidden",
    "桐生10R: fetch failed: HTTP Error 403: Forbidden",
-   "桐生9R: fetch failed: HTTP Error 403: Forbidden"
+   "若松6R: fetch failed: HTTP Error 403: Forbidden",
+   "蒲郡10R: fetch failed: HTTP Error 403: Forbidden"
   ]
  },
  "odds_count": 80,
