@@ -190,11 +190,12 @@ function styleScore(b) {
 }
 function headScore(b, post) {
   // 頭選び: 強さ(展示・風込み) + モーター評価 + 伸び + 出足 + 決まり手適性
+  const coursePrior = {1: 55, 2: 15, 3: 12, 4: 10, 5: 5, 6: 3}[b.frame] * 0.3;
   if (post && b.post?.nobi !== undefined) {
     return strengthOf(b, post) * 0.45 + b.motor_score * 0.2 +
-      b.post.nobi * 0.15 + (b.post.deashi ?? 50) * 0.1 + styleScore(b) * 0.1;
+      b.post.nobi * 0.15 + (b.post.deashi ?? 50) * 0.1 + styleScore(b) * 0.1 + coursePrior;
   }
-  return strengthOf(b, post) * 0.55 + b.motor_score * 0.25 + styleScore(b) * 0.2;
+  return strengthOf(b, post) * 0.55 + b.motor_score * 0.25 + styleScore(b) * 0.2 + coursePrior;
 }
 function secondScore(b, post) {
   // 2着選び: 出足・ST・決まり手適性・モーター
