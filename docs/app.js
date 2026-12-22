@@ -143,6 +143,7 @@ function ticketViewText(r, t, post, oddsSet) {
     `3着は${b3.frame}号艇${esc(b3.name)}（${facts(b3)}）。`;
   const o = oddsSet?.tickets?.find(x => x.combo.join("-") === t.join("-"));
   if (o?.odds) text += ` オッズ${o.odds.toFixed(1)}倍・妙味${o.myomi}/100。`;
+  else if (r.odds?.combos?.[t.join("-")]) text += ` オッズ${Number(r.odds.combos[t.join("-")]).toFixed(1)}倍。`;
   return text;
 }
 function ticketViewsHtml(r, label, tickets, post, oddsSet) {
@@ -177,14 +178,23 @@ function narrowChu(r, post) {
   return [...new Map(out.map(t => [t.join("-"), t])).values()];
 }
 function narrowAna(r, post) {
-  // 絞り穴8点: 2-6号艇上位2頭 x 4点
-  // 90日検証: 指数上位20%回収率 前半71.9%・後半72.4%（18点版80.8/67.2）
+  // 万舟絞り6点: 3-6号艇上位3頭 x 2点。2着3着は外艇の強さ2-4位
+  // （最上位外艇と1号艇を外して配当を上げる）。
+  // 90日12,064R検証: 穴指数60以上で回収率 前半92.8%・後半99.5%、
+  // 平均払戻約2万円（旧絞り8点は71.9/72.4%・平均約4千円）。
   const out = [];
-  for (const h of rankedFrames(r, post, [2, 3, 4, 5, 6]).slice(0, 2)) {
-    const o = rankedFrames(r, post).filter(f => f !== h && f !== 1);
-    out.push([h, o[0], o[1]], [h, o[0], o[2]], [h, o[1], o[0]], [h, 1, o[0]]);
+  for (const h of rankedFrames(r, post, [3, 4, 5, 6]).slice(0, 3)) {
+    const o = rankedFrames(r, post).filter(f => f !== h && f !== 1).slice(1);
+    if (o.length >= 3) out.push([h, o[0], o[1]], [h, o[1], o[2]]);
   }
   return [...new Map(out.map(t => [t.join("-"), t])).values()];
+}
+function anaNote(r, post) {
+  const v = eff(r).ana;
+  if (v >= 65) return "穴指数65以上・万舟狙い本命級（検証回収率132〜146%）";
+  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率93〜100%）";
+  if (v >= 55) return "穴指数55以上・狙い可（検証回収率76〜90%）";
+  return "穴指数55未満・参考表示（検証では回収率が下がる）";
 }
 function minsToDeadline(r) {
   if (!DATA || DATA.date !== new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"})) return "";
@@ -206,7 +216,7 @@ function resultHtml(r, post) {
   const anaT = post && r.tickets_ana_post ? r.tickets_ana_post : r.tickets_ana;
   const marks = [];
   if (hit(narrowChu(r, post))) marks.push("絞り中穴🎯");
-  if (hit(narrowAna(r, post))) marks.push("絞り穴🎯");
+  if (hit(narrowAna(r, post))) marks.push("万舟絞り🎯");
   if (hit(chuT)) marks.push("広め中穴🎯");
   if (hit(anaT)) marks.push("広め穴🎯");
   return `<div class="result-line">結果 <b>${combo}</b> 払戻 ${r.result.payout3.toLocaleString()}円` +
@@ -274,8 +284,8 @@ function raceCard(r) {
     <div class="pattern-label">パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）${post ? "・展示後" : ""}</div>
     <div class="tickets"><b>中穴・絞り 3連単${chuN.length}点</b><br>${ticketHtmlExact(chuN)}</div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・絞り 3連単${anaN.length}点</b><br>${ticketHtmlExact(anaN)}</div>
-    ${ticketViewsHtml(r, "穴・絞り", anaN, post, r.odds?.ana)}
+    <div class="tickets"><b>穴・万舟絞り 3連単${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${ticketHtmlExact(anaN)}</div>
+    ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
     ${ticketViewsHtml(r, "中穴・広め", chuT, post, r.odds?.chu)}
