@@ -250,26 +250,24 @@ function formationHtml(f) {
     `<span class="formation-plain">${formationText(f.heads, f.seconds, f.thirds)}</span>`;
 }
 function chuFormation(r, post) {
-  // 中穴フォーメーション7点。頭・2着・3着はモーター・伸び・出足・風・
-  // 決まり手の複合スコアで選ぶ（展示後は伸び/出足/風込み）。
+  // 中穴フォーメーション8点。2着と3着は同じ相手セット（例 14-124-124）。
+  // 頭・相手はモーター・伸び・出足・風・決まり手の複合スコアで選ぶ。
   const outerHead = rankedBy(r, post, [2, 3, 4, 5, 6], headScore);
   const outerSecond = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore);
-  const outerThird = rankedBy(r, post, [2, 3, 4, 5, 6], thirdScore);
-  return {heads: [1, outerHead[0]],
-          seconds: [...new Set([1, outerSecond[0], outerSecond[1]])],
-          thirds: outerThird.slice(0, 3)};
+  const partners = [...new Set([1, outerSecond[0], outerSecond[1]])];
+  return {heads: [1, outerHead[0]], seconds: partners, thirds: partners};
 }
 function narrowChu(r, post) {
   const f = chuFormation(r, post);
   return formationExpand(f.heads, f.seconds, f.thirds);
 }
 function anaFormation(r, post) {
-  // 万舟フォーメーション約5点。頭は3-6号艇を複合スコア上位3、
-  // 相手は2着スコア・3着スコアの2-3位/3-4位（最上位を外して配当を上げる）。
+  // 万舟フォーメーション9点。頭は3-6号艇を複合スコア上位3、
+  // 相手は複合スコア2-4位の3艇で2着3着共通（例 456-235-235）。
   const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 3);
-  const seconds = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore).slice(1, 3);
-  const thirds = rankedBy(r, post, [2, 3, 4, 5, 6], thirdScore).slice(2, 4);
-  return {heads, seconds, thirds};
+  const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
+  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).slice(1, 4);
+  return {heads, seconds: partners, thirds: partners};
 }
 function narrowAna(r, post) {
   const f = anaFormation(r, post);
@@ -278,7 +276,7 @@ function narrowAna(r, post) {
 function anaNote(r, post) {
   const v = eff(r).ana;
   if (v >= 65) return "穴指数65以上・万舟狙い本命級";
-  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率93〜103%）";
+  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率73〜83%）";
   if (v >= 55) return "穴指数55以上・狙い可";
   return "穴指数55未満・参考表示（検証では回収率が下がる）";
 }
