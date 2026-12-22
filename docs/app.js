@@ -167,33 +167,43 @@ function rankedFrames(r, post, frames) {
   return r.boats.filter(b => !frames || frames.includes(b.frame))
     .sort((a, b) => strengthOf(b, post) - strengthOf(a, post)).map(b => b.frame);
 }
-function narrowChu(r, post) {
-  // 絞り中穴6点: 2-4号艇上位3頭 x (頭-1-相手1位 / 1-頭-相手1位)
-  // 90日12,064R検証: 指数上位20%回収率 前半73.3%・後半71.8%（12点版68.3/80.2）
+function formationExpand(heads, seconds, thirds) {
   const out = [];
-  for (const h of rankedFrames(r, post, [2, 3, 4]).slice(0, 3)) {
-    const o = rankedFrames(r, post).filter(f => f !== h && f !== 1);
-    out.push([h, 1, o[0]], [1, h, o[0]]);
+  for (const h of heads) for (const sec of seconds) for (const thi of thirds) {
+    if (new Set([h, sec, thi]).size === 3) out.push([h, sec, thi]);
   }
-  return [...new Map(out.map(t => [t.join("-"), t])).values()];
+  return out;
+}
+const formationText = (heads, seconds, thirds) =>
+  [heads, seconds, thirds].map(a => [...a].sort((x, y) => x - y).join("")).join("-");
+function chuFormation(r, post) {
+  // 中穴フォーメーション7点: 1号艇と外艇1位を頭、2着は1+外艇上位2、
+  // 3着は外艇上位3。90日12,064R検証（中穴指数60以上）:
+  // 回収率 前半73.2%・後半81.6%（旧絞り6点 74.2/81.2%と同等で的中多め）。
+  const outer = rankedFrames(r, post, [2, 3, 4, 5, 6]);
+  return {heads: [1, outer[0]], seconds: [1, outer[0], outer[1]], thirds: outer.slice(0, 3)};
+}
+function narrowChu(r, post) {
+  const f = chuFormation(r, post);
+  return formationExpand(f.heads, f.seconds, f.thirds);
+}
+function anaFormation(r, post) {
+  // 万舟フォーメーション約5点: 頭は3-6号艇上位3、2着は外艇強さ2-3位、
+  // 3着は外艇強さ3-4位（1号艇と最上位外艇を相手から外して配当を上げる）。
+  // 90日12,064R検証（穴指数60以上）: 回収率 前半102.9%・後半93.0%。
+  const heads = rankedFrames(r, post, [3, 4, 5, 6]).slice(0, 3);
+  const outer = rankedFrames(r, post).filter(f => f !== 1);
+  return {heads, seconds: outer.slice(1, 3), thirds: outer.slice(2, 4)};
 }
 function narrowAna(r, post) {
-  // 万舟絞り6点: 3-6号艇上位3頭 x 2点。2着3着は外艇の強さ2-4位
-  // （最上位外艇と1号艇を外して配当を上げる）。
-  // 90日12,064R検証: 穴指数60以上で回収率 前半92.8%・後半99.5%、
-  // 平均払戻約2万円（旧絞り8点は71.9/72.4%・平均約4千円）。
-  const out = [];
-  for (const h of rankedFrames(r, post, [3, 4, 5, 6]).slice(0, 3)) {
-    const o = rankedFrames(r, post).filter(f => f !== h && f !== 1).slice(1);
-    if (o.length >= 3) out.push([h, o[0], o[1]], [h, o[1], o[2]]);
-  }
-  return [...new Map(out.map(t => [t.join("-"), t])).values()];
+  const f = anaFormation(r, post);
+  return formationExpand(f.heads, f.seconds, f.thirds);
 }
 function anaNote(r, post) {
   const v = eff(r).ana;
-  if (v >= 65) return "穴指数65以上・万舟狙い本命級（検証回収率132〜146%）";
-  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率93〜100%）";
-  if (v >= 55) return "穴指数55以上・狙い可（検証回収率76〜90%）";
+  if (v >= 65) return "穴指数65以上・万舟狙い本命級";
+  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率93〜103%）";
+  if (v >= 55) return "穴指数55以上・狙い可";
   return "穴指数55未満・参考表示（検証では回収率が下がる）";
 }
 function minsToDeadline(r) {
@@ -282,9 +292,9 @@ function raceCard(r) {
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="pattern-label">パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単${chuN.length}点</b><br>${ticketHtmlExact(chuN)}</div>
+    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b><br><span class="formation">${formationText(...Object.values(chuFormation(r, post)))}</span></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟絞り 3連単${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${ticketHtmlExact(anaN)}</div>
+    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br><span class="formation">${formationText(...Object.values(anaFormation(r, post)))}</span></div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
