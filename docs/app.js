@@ -187,11 +187,45 @@ function styleScore(b) {
   const share = pl.wins ? (fit + 1.5) / (pl.wins + 5) : 0.3;
   return Math.max(0, Math.min(100, 50 + 60 * (wr - prior) + 25 * (share - 0.3)));
 }
-function headFacts(r, heads) {
+function headScore(b, post) {
+  // 頭選び: 強さ(展示・風込み) + モーター評価 + 伸び + 出足 + 決まり手適性
+  if (post && b.post?.nobi !== undefined) {
+    return strengthOf(b, post) * 0.45 + b.motor_score * 0.2 +
+      b.post.nobi * 0.15 + (b.post.deashi ?? 50) * 0.1 + styleScore(b) * 0.1;
+  }
+  return strengthOf(b, post) * 0.55 + b.motor_score * 0.25 + styleScore(b) * 0.2;
+}
+function secondScore(b, post) {
+  // 2着選び: 出足・ST・決まり手適性・モーター
+  const st = b.player?.avg_st ? Math.max(0, Math.min(100, (0.22 - b.player.avg_st) * 500)) : 50;
+  if (post && b.post?.deashi !== undefined) {
+    return b.post.deashi * 0.35 + st * 0.2 + styleScore(b) * 0.2 + b.motor_score * 0.25;
+  }
+  return st * 0.3 + styleScore(b) * 0.3 + b.motor_score * 0.4;
+}
+function thirdScore(b, post) {
+  // 3着選び: 3着内安定率 + モーター + 伸び
+  const top3 = b.player?.top3_rate ?? 50;
+  if (post && b.post?.nobi !== undefined) {
+    return top3 * 0.4 + b.motor_score * 0.3 + b.post.nobi * 0.3;
+  }
+  return top3 * 0.5 + b.motor_score * 0.5;
+}
+function rankedBy(r, post, frames, scoreFn) {
+  return r.boats.filter(b => !frames || frames.includes(b.frame))
+    .sort((a, b) => scoreFn(b, post) - scoreFn(a, post)).map(b => b.frame);
+}
+function headFacts(r, heads, post) {
   const byFrame = Object.fromEntries(r.boats.map(b => [b.frame, b]));
   return heads.map(f => {
     const b = byFrame[f];
-    return `${f}号艇${esc(b.name)}: 決まり手 ${kimariteText(b)}／${f}コース ${courseText(b)}／モーター${b.motor_no}号機2連率${b.motor_2rate.toFixed(0)}%`;
+    const bits = [`決まり手 ${kimariteText(b)}`, `${f}コース ${courseText(b)}`,
+      `モーター${b.motor_no}号機2連率${b.motor_2rate.toFixed(0)}%・評価${Math.round(b.motor_score)}/100`];
+    if (post && b.post?.nobi !== undefined) bits.push(`伸び推定${Math.round(b.post.nobi)}/100`);
+    if (post && b.post?.deashi !== undefined) bits.push(`出足推定${Math.round(b.post.deashi)}/100`);
+    if (post && b.post?.wind_adj) bits.push(`風補正${b.post.wind_adj > 0 ? "+" : ""}${b.post.wind_adj}`);
+    if (post && b.post?.exhibit_rank) bits.push(`展示${b.post.exhibit_rank}位`);
+    return `${f}号艇${esc(b.name)}: ${bits.join("／")}`;
   }).join("<br>");
 }
 function rankedFrames(r, post, frames) {
@@ -216,23 +250,26 @@ function formationHtml(f) {
     `<span class="formation-plain">${formationText(f.heads, f.seconds, f.thirds)}</span>`;
 }
 function chuFormation(r, post) {
-  // 中穴フォーメーション7点: 1号艇と外艇1位を頭、2着は1+外艇上位2、
-  // 3着は外艇上位3。90日12,064R検証（中穴指数60以上）:
-  // 回収率 前半73.2%・後半81.6%（旧絞り6点 74.2/81.2%と同等で的中多め）。
-  const outer = rankedFrames(r, post, [2, 3, 4, 5, 6]);
-  return {heads: [1, outer[0]], seconds: [1, outer[0], outer[1]], thirds: outer.slice(0, 3)};
+  // 中穴フォーメーション7点。頭・2着・3着はモーター・伸び・出足・風・
+  // 決まり手の複合スコアで選ぶ（展示後は伸び/出足/風込み）。
+  const outerHead = rankedBy(r, post, [2, 3, 4, 5, 6], headScore);
+  const outerSecond = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore);
+  const outerThird = rankedBy(r, post, [2, 3, 4, 5, 6], thirdScore);
+  return {heads: [1, outerHead[0]],
+          seconds: [...new Set([1, outerSecond[0], outerSecond[1]])],
+          thirds: outerThird.slice(0, 3)};
 }
 function narrowChu(r, post) {
   const f = chuFormation(r, post);
   return formationExpand(f.heads, f.seconds, f.thirds);
 }
 function anaFormation(r, post) {
-  // 万舟フォーメーション約5点: 頭は3-6号艇上位3、2着は外艇強さ2-3位、
-  // 3着は外艇強さ3-4位（1号艇と最上位外艇を相手から外して配当を上げる）。
-  // 90日12,064R検証（穴指数60以上）: 回収率 前半102.9%・後半93.0%。
-  const heads = rankedFrames(r, post, [3, 4, 5, 6]).slice(0, 3);
-  const outer = rankedFrames(r, post).filter(f => f !== 1);
-  return {heads, seconds: outer.slice(1, 3), thirds: outer.slice(2, 4)};
+  // 万舟フォーメーション約5点。頭は3-6号艇を複合スコア上位3、
+  // 相手は2着スコア・3着スコアの2-3位/3-4位（最上位を外して配当を上げる）。
+  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 3);
+  const seconds = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore).slice(1, 3);
+  const thirds = rankedBy(r, post, [2, 3, 4, 5, 6], thirdScore).slice(2, 4);
+  return {heads, seconds, thirds};
 }
 function narrowAna(r, post) {
   const f = anaFormation(r, post);
@@ -333,9 +370,9 @@ function raceCard(r) {
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="pattern-label">${hot ? `パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}<div class="head-facts">${headFacts(r, chuFormation(r, post).heads)}</div></div>
+    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}<div class="head-facts">${headFacts(r, chuFormation(r, post).heads, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}<div class="head-facts">${headFacts(r, anaFormation(r, post).heads)}</div></div>
+    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}<div class="head-facts">${headFacts(r, anaFormation(r, post).heads, post)}</div></div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
