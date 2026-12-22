@@ -148,7 +148,7 @@ def parse_beforeinfo(page):
             "has_exhibit": has_exhibit, "has_start_exhibition": has_start}
 
 
-def fetch_beforeinfo(date, venue_code, race_no, force=False, interval=6.0,
+def fetch_beforeinfo(date, venue_code, race_no, force=False, interval=2.5,
                      cache_ttl_min=10):
     """Fetch (or reuse cache) one race. Returns (parsed|None, meta dict).
     Cache reuse: fresh cache (<cache_ttl_min) always; older cache with exhibit
@@ -164,7 +164,7 @@ def fetch_beforeinfo(date, venue_code, race_no, force=False, interval=6.0,
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             fetched = dt.datetime.fromisoformat(meta["fetched_at_iso"])
             age_min = (now - fetched).total_seconds() / 60
-            ttl = cache_ttl_min if meta.get("has_exhibit") else 5
+            ttl = cache_ttl_min if meta.get("has_exhibit") else 2
             if age_min < ttl or meta.get("final"):
                 parsed = parse_beforeinfo(html_path.read_text(encoding="utf-8", errors="replace"))
                 if parsed:

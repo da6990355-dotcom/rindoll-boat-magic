@@ -605,7 +605,7 @@ def apply_beforeinfo(race, parsed, meta):
     race.pop("_comp", None)
     return True
 
-def refresh_beforeinfo(races, target, window_min=35, force=False, now=None):
+def refresh_beforeinfo(races, target, window_min=30, force=False, now=None):
     """Fetch 直前情報 sequentially for races near deadline (today only by
     default window). Returns summary dict. Races without exhibit data stay
     展示前 (phase=pre) with whatever tilt/parts/weather was available."""
@@ -620,22 +620,30 @@ def refresh_beforeinfo(races, target, window_min=35, force=False, now=None):
         deadline = dt.datetime.combine(target, dt.time(hh, mm), tzinfo=bi.JST)
         return (deadline - now).total_seconds() / 60
     ordered = sorted(races, key=lambda r: (_mins_to(r) < 0, _mins_to(r)))
+    targets = []
     for race in ordered:
         race.setdefault("phase", "pre")
         if target != now.date() and not force:
             continue
         mins_to = _mins_to(race)
-        if not force and not (-45 <= mins_to <= window_min):
+        if not force and race.get("phase") == "post" and (race.get("beforeinfo") or {}).get("has_exhibit"):
+            continue  # 展示後は確定情報。再取得せず反映を速くする
+        if not force and not (-20 <= mins_to <= window_min):
             continue
+        targets.append((race, mins_to))
+    # 公式ページの応答が遅いため4並列で取得し、展示後の反映を速くする
+    from concurrent.futures import ThreadPoolExecutor
+    def _fetch(t):
+        race, _ = t
+        return bi.fetch_beforeinfo(target, race["venue_code"],
+                                   race["race_no"], force=False, interval=0.5)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        fetched = list(ex.map(_fetch, targets))
+    for (race, mins_to), (parsed, meta) in zip(targets, fetched):
         summary["attempted"] += 1
-        parsed, meta = bi.fetch_beforeinfo(target, race["venue_code"],
-                                           race["race_no"], force=False)
         if parsed is None:
             summary["errors"].append(
                 f"{race['venue']}{race['race_no']}R: {meta.get('error')}")
-            if sum("403" in e for e in summary["errors"]) >= 3:
-                summary["errors"].append("403が続いたため取得を中断（制限回避）")
-                break
             continue
         if mins_to < -30:
             bi.mark_final(target, race["venue_code"], race["race_no"])
@@ -754,7 +762,7 @@ def attach_odds(race, parsed, meta):
     }
     return race
 
-def refresh_odds(races, target, window_min=40, force=False, now=None):
+def refresh_odds(races, target, window_min=35, force=False, now=None):
     """Fetch 3連単 odds sequentially for races near deadline (today only)."""
     import odds as odds_mod
     now = now or dt.datetime.now(odds_mod.JST)
@@ -764,21 +772,26 @@ def refresh_odds(races, target, window_min=40, force=False, now=None):
         deadline = dt.datetime.combine(target, dt.time(hh, mm), tzinfo=odds_mod.JST)
         return (deadline - now).total_seconds() / 60
     ordered = sorted(races, key=lambda r: (_mins_to(r) < 0, _mins_to(r)))
+    targets = []
     for race in ordered:
         if target != now.date() and not force:
             continue
         mins_to = _mins_to(race)
-        if not force and not (-15 <= mins_to <= window_min):
+        if not force and not (-5 <= mins_to <= window_min):
             continue
+        targets.append((race, mins_to))
+    from concurrent.futures import ThreadPoolExecutor
+    def _fetch(t):
+        race, _ = t
+        return odds_mod.fetch_odds(target, race["venue_code"],
+                                   race["race_no"], force=False, interval=0.5)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        fetched = list(ex.map(_fetch, targets))
+    for (race, mins_to), (parsed, meta) in zip(targets, fetched):
         summary["attempted"] += 1
-        parsed, meta = odds_mod.fetch_odds(target, race["venue_code"],
-                                           race["race_no"], force=False)
         if parsed is None:
             summary["errors"].append(
                 f"{race['venue']}{race['race_no']}R: {meta.get('error')}")
-            if sum("403" in e for e in summary["errors"]) >= 3:
-                summary["errors"].append("403が続いたため取得を中断（制限回避）")
-                break
             continue
         if mins_to < -5:
             odds_mod.mark_final(target, race["venue_code"], race["race_no"])
@@ -911,13 +924,13 @@ def main():
                     help="days of K detail used for player features (before target)")
     ap.add_argument("--beforeinfo", action="store_true",
                     help="also fetch 直前情報 for races near deadline (today)")
-    ap.add_argument("--beforeinfo-window", type=int, default=35,
+    ap.add_argument("--beforeinfo-window", type=int, default=30,
                     help="fetch races with deadline within this many minutes ahead")
     ap.add_argument("--beforeinfo-only", action="store_true",
                     help="light mode: load public/data.json, refresh 展示後 only")
     ap.add_argument("--odds", action="store_true",
                     help="also fetch 3連単 odds for races near deadline (today)")
-    ap.add_argument("--odds-window", type=int, default=40,
+    ap.add_argument("--odds-window", type=int, default=35,
                     help="fetch odds for races with deadline within this many minutes ahead")
     ap.add_argument("--out", default=None, help="data.json output path (default public/data.json)")
     args = ap.parse_args()

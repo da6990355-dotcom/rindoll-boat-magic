@@ -78,8 +78,8 @@ def parse_odds3t(page):
     return {"combos": combos, "updated_text": updated_text}
 
 
-def fetch_odds(date, venue_code, race_no, force=False, interval=6.0,
-               cache_ttl_min=5):
+def fetch_odds(date, venue_code, race_no, force=False, interval=2.5,
+               cache_ttl_min=3):
     """Fetch (or reuse cache) one race's 3連単 odds.
     Returns (parsed|None, meta dict)."""
     CACHE.mkdir(parents=True, exist_ok=True)
