@@ -1,0 +1,219 @@
+let DATA = null, sortKey = "deadline";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eff = r => r.phase === "post" && r.indices_post ? r.indices_post : r.indices;
+const fmtDelta = v => (v > 0 ? `▲+${v.toFixed(1)}` : v < 0 ? `▼${v.toFixed(1)}` : "±0");
+
+function idxBox(label, v, delta) {
+  return `<div class="idx ${v >= 60 ? "hot" : ""}"><div class="label">${label}</div>
+    <div class="val">${Math.round(v)}<small>/100</small></div>
+    ${delta !== undefined ? `<div class="delta ${delta > 0 ? "up" : delta < 0 ? "down" : ""}">展示前比 ${fmtDelta(delta)}</div>` : ""}
+    <div class="bar"><i style="width:${Math.min(100, v)}%"></i></div></div>`;
+}
+function formationTickets(list) {
+  // Formation style grouped by 1st-place boat: e.g. 3-245-2456.
+  // Heads with identical 2nd/3rd sets merge: e.g. 156-4-156.
+  // NOTE: formation expansion can include combos beyond the original
+  // ticket list, so the expanded point count is shown to the user.
+  const byHead = new Map();
+  for (const t of list) {
+    if (!byHead.has(t[0])) byHead.set(t[0], {heads: [t[0]], sec: new Set(), thi: new Set()});
+    const g = byHead.get(t[0]);
+    g.sec.add(t[1]); g.thi.add(t[2]);
+  }
+  const merged = new Map();
+  for (const g of byHead.values()) {
+    const key = [...g.sec].sort().join("") + "|" + [...g.thi].sort().join("");
+    if (merged.has(key)) merged.get(key).heads.push(...g.heads);
+    else merged.set(key, g);
+  }
+  const lines = [...merged.values()].map(g => {
+    const h = [...g.heads].sort().join("");
+    const sec = [...g.sec].sort().join("");
+    const thi = [...g.thi].sort().join("");
+    return `${h}-${sec}-${thi}`;
+  });
+  const expanded = new Set();
+  for (const line of lines) {
+    const [h, sec, thi] = line.split("-");
+    for (const a of h) for (const b of sec) for (const c of thi) {
+      if (a === b || b === c || a === c) continue;
+      expanded.add(`${a}-${b}-${c}`);
+    }
+  }
+  return {lines, points: expanded.size};
+}
+function ticketHtml(list) {
+  const f = formationTickets(list);
+  return f.lines.map(t => `<span class="ticket-line">${t}</span>`).join("")
+    + `<span class="ticket-note">フォーメーション${f.points}点</span>`;
+}
+function motorBadge(b) {
+  const r = b.motor_2rate;
+  if (r >= 45) return `<span class="motor hot">🔥${b.motor_no}・${r.toFixed(0)}%</span>`;
+  if (r >= 40) return `<span class="motor good">${b.motor_no}・${r.toFixed(0)}%</span>`;
+  if (r < 25) return `<span class="motor weak">${b.motor_no}・${r.toFixed(0)}%</span>`;
+  return `${b.motor_no}・${r.toFixed(0)}%`;
+}
+function phaseBadge(r) {
+  if (r.phase === "post") {
+    const t = r.beforeinfo?.fetched_at_jst ? ` ${esc(r.beforeinfo.fetched_at_jst.slice(11, 16))}取得` : "";
+    return `<span class="phase post">展示後${t}</span>`;
+  }
+  return `<span class="phase pre">展示前</span>`;
+}
+function weatherLine(r) {
+  const w = r.beforeinfo?.weather;
+  if (!w) return "";
+  const parts = [];
+  if (w.condition) parts.push(w.condition);
+  if (w.wind_kind) parts.push(w.wind_compass ? `${w.wind_compass}の風・${w.wind_kind}` : w.wind_kind);
+  if (w.wind_ms !== undefined) parts.push(`風速${w.wind_ms}m`);
+  if (w.wave_cm !== undefined) parts.push(`波高${w.wave_cm}cm`);
+  if (w.temp_c !== undefined) parts.push(`気温${w.temp_c}℃`);
+  if (w.water_temp_c !== undefined) parts.push(`水温${w.water_temp_c}℃`);
+  return parts.length ? `<div class="weather">水面気象（${esc(w.as_of || "")}）: ${esc(parts.join("・"))}</div>` : "";
+}
+function boatDetail(b) {
+  const p = b.player || {};
+  const courseStat = p.course?.[String(b.frame)];
+  const kim = p.kimarite_wins && Object.keys(p.kimarite_wins).length
+    ? Object.entries(p.kimarite_wins).map(([k, v]) => `${k}${v}`).join("・") : "";
+  const post = b.post || {};
+  const postRows = [];
+  if (post.exhibit_time !== undefined && post.exhibit_time !== null)
+    postRows.push(`展示 <b>${post.exhibit_time.toFixed(2)}</b>（${post.exhibit_rank}位）`);
+  if (post.nobi !== undefined) postRows.push(`伸び推定 <b>${Math.round(post.nobi)}/100</b>`);
+  if (post.deashi !== undefined) postRows.push(`出足推定 <b>${Math.round(post.deashi)}/100</b>`);
+  if (post.course) postRows.push(`進入 <b>${post.course}コース</b>${post.course !== b.frame ? "（変更）" : ""}`);
+  if (post.start_st_raw) postRows.push(`スタート展示ST <b>${esc(post.start_st_raw)}</b>`);
+  if (post.tilt !== undefined && post.tilt !== null) postRows.push(`チルト ${post.tilt.toFixed(1)}`);
+  if (post.propeller_new) postRows.push(`プロペラ新`);
+  if (post.parts_exchange?.length) postRows.push(`部品交換 ${esc(post.parts_exchange.join("・"))}`);
+  if (post.weight_kg) postRows.push(`体重 ${post.weight_kg}kg${post.adjust_weight ? `（調整+${post.adjust_weight}）` : ""}`);
+  return `<div class="boat-detail">
+    <div class="bd-head"><span class="frame f${b.frame}">${b.frame}</span>
+      <span class="name">${esc(b.name)}</span> <span class="muted">${b.class}・${esc(b.branch)}・${b.age}歳</span>
+      <span class="bd-strength">強さ ${Math.round(b.strength)}/100${b.strength_post !== undefined ? ` → <b>${Math.round(b.strength_post)}/100</b>` : ""}</span></div>
+    <div class="bd-grid">
+      <div><span class="bd-label">選手</span> 全国勝率${b.nat_win.toFixed(2)}・2連${b.nat_2rate.toFixed(0)}%／当地勝率${b.loc_win ? b.loc_win.toFixed(2) : "—"}・2連${b.loc_2rate ? b.loc_2rate.toFixed(0) + "%" : "—"}
+        ${p.starts ? `<br>直近${p.starts}走 1着率${p.win_rate}%・3着内${p.top3_rate}%${p.avg_st ? `・平均ST ${p.avg_st.toFixed(2)}` : ""}` : ""}
+        ${courseStat ? `<br>${b.frame}コース ${courseStat.n}走 1着率${courseStat.win_rate}%・3着内${courseStat.top3_rate}%` : ""}
+        ${kim ? `<br>決まり手（勝ち）: ${esc(kim)}` : ""}</div>
+      <div><span class="bd-label">モーター</span> <span class="motor ${b.motor_2rate >= 45 ? "hot" : b.motor_2rate >= 40 ? "good" : b.motor_2rate < 25 ? "weak" : ""}">${b.motor_2rate >= 45 ? "🔥" : ""}${b.motor_no}号機 2連率${b.motor_2rate.toFixed(1)}% 評価 ${Math.round(b.motor_score)}/100${b.motor_2rate >= 45 ? " 好モーター" : b.motor_2rate >= 40 ? " 良モーター" : ""}</span><br>
+        <span class="bd-label">ボート</span> ${b.boat_no}号艇 2連率${b.boat_2rate.toFixed(1)}% 評価 <b>${Math.round(b.boat_score)}/100</b></div>
+      ${postRows.length ? `<div><span class="bd-label">展示・直前</span> ${postRows.join("／")}</div>` : ""}
+    </div>
+    ${b.tags?.length ? `<div class="tags">${b.tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join("")}</div>` : ""}
+  </div>`;
+}
+function oddsHtml(r) {
+  const o = r.odds;
+  if (!o) return "";
+  const setHtml = (label, set) => {
+    if (!set) return "";
+    const cls = set.ev_per_100yen >= 130 ? "ev-good" : set.ev_per_100yen >= 100 ? "ev-mid" : "ev-low";
+    const rows = set.tickets.map(t => `<tr>
+      <td>${t.combo.join("-")}</td>
+      <td>${t.odds ? t.odds.toFixed(1) : "—"}</td>
+      <td>${t.payout_yen ? t.payout_yen.toLocaleString() + "円" : "—"}</td>
+      <td>${t.model_prob_pct.toFixed(1)}%</td>
+      <td class="${t.myomi >= 130 ? "ev-good" : ""}">${t.myomi ?? "—"}</td></tr>`).join("");
+    return `<div class="odds-set">
+      <b>${label}</b> 妙味 <span class="ev-badge ${cls}">${set.ev_per_100yen}/100</span>
+      <span class="verdict">${esc(set.verdict)}</span>
+      <span class="muted">モデル的中率合計 ${set.model_prob_sum_pct}%</span>
+      <details class="odds-detail"><summary>買い目別オッズ・想定払戻・妙味</summary>
+      <table class="odds-table"><tr><th>買い目</th><th>オッズ</th><th>想定払戻</th><th>モデル確率</th><th>妙味</th></tr>${rows}</table>
+      </details></div>`;
+  };
+  return `<div class="odds">
+    <div class="odds-head">オッズ連携（3連単・公式${o.updated_text ? " " + esc(o.updated_text) + "更新" : ""}）</div>
+    ${setHtml("中穴買い目", o.chu)}
+    ${setHtml("穴買い目", o.ana)}
+    <div class="odds-note">妙味＝モデル確率×オッズ×100（100が損益分岐）。モデル確率は過去検証で較正確認済み、妙味の有効性は未検証です。</div>
+  </div>`;
+}
+function raceCard(r) {
+  const e = eff(r);
+  const hot = Math.max(e.chu, e.ana) >= 60;
+  const post = r.phase === "post";
+  const boats = r.boats.map(b => `<tr>
+    <td><span class="frame f${b.frame}">${b.frame}</span> <span class="name">${esc(b.name)}</span></td>
+    <td>${b.class}</td><td>${b.nat_win.toFixed(2)}</td>
+    <td>${motorBadge(b)}</td>
+    ${post ? `<td>${b.post?.exhibit_time?.toFixed(2) ?? "—"}</td><td>${b.post?.nobi !== undefined ? Math.round(b.post.nobi) + "/100" : "—"}</td>` : ""}
+    <td><b>${Math.round(post && b.strength_post !== undefined ? b.strength_post : b.strength)}/100</b></td></tr>`).join("");
+  const chuT = post && r.tickets_chu_post ? r.tickets_chu_post : r.tickets_chu;
+  const anaT = post && r.tickets_ana_post ? r.tickets_ana_post : r.tickets_ana;
+  return `<article class="card ${hot ? "top" : ""}">
+    <div class="card-head">
+      <div><span class="venue">${esc(r.venue)} ${r.race_no}R</span>
+      <span class="race-name">${esc(r.race_name)} ${r.distance}m</span> ${phaseBadge(r)}</div>
+      <div class="deadline">締切 ${r.deadline}</div>
+    </div>
+    ${weatherLine(r)}
+    <div class="indices">
+      ${idxBox(post ? "中穴指数（展示後）" : "中穴指数（展示前）", e.chu, post ? r.indices_delta?.chu : undefined)}
+      ${idxBox(post ? "穴指数（展示後）" : "穴指数（展示前）", e.ana, post ? r.indices_delta?.ana : undefined)}
+      ${idxBox(post ? "荒れ度（展示後）" : "荒れ度（展示前）", e.are, post ? r.indices_delta?.are : undefined)}
+    </div>
+    ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
+    <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
+    <div class="tickets"><b>中穴買い目 3連単${chuT.length}点${post ? "（展示後）" : ""}</b><br>${ticketHtml(chuT)}</div>
+    <div class="tickets"><b>穴買い目 3連単${anaT.length}点${post ? "（展示後）" : ""}</b><br>${ticketHtml(anaT)}</div>
+    ${oddsHtml(r)}
+    <ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
+    ${post && r.reasons_post ? r.reasons_post.map(x => `<li>${esc(x)}</li>`).join("") : ""}</ul>
+    <details class="detail"><summary>6艇詳細（選手特徴・モーター・ボート${post ? "・展示" : ""}）</summary>
+      ${r.boats.map(boatDetail).join("")}
+    </details>
+  </article>`;
+}
+
+function deadlineRank(r) {
+  // 当日データでは締切前のレースを先に（締切が近い順）、終了分は後ろへ。
+  const now = new Date(new Date().toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+  const today = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+  if (!DATA || DATA.date !== today) return 0;
+  const cur = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+  return String(r.deadline || "") >= cur ? 0 : 1;
+}
+function render() {
+  if (!DATA) return;
+  const venue = $("#venueFilter").value;
+  const onlyTop = $("#onlyTop").checked;
+  const onlyPost = $("#onlyPost")?.checked;
+  let races = DATA.races.filter(r => (!venue || r.venue === venue) &&
+    (!onlyTop || Math.max(eff(r).chu, eff(r).ana, eff(r).are) >= 60) &&
+    (!onlyPost || r.phase === "post"));
+  if (sortKey === "deadline") races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || a.deadline.localeCompare(b.deadline) || a.venue_code - b.venue_code);
+  else races.sort((a, b) => eff(b)[sortKey] - eff(a)[sortKey]);
+  $("#count").textContent = `${races.length}レース表示中（全${DATA.race_count}レース・${DATA.venues.length}場・展示後${DATA.post_count || 0}レース・オッズ${DATA.odds_count || 0}レース）`;
+  $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
+}
+fetch("data.json").then(r => r.json()).then(d => {
+  DATA = d;
+  $("#meta").textContent = `${d.date} 全${d.race_count}レース（${d.venues.join("・")}）｜展示後${d.post_count || 0}レース｜更新 ${d.generated_at_jst}`;
+  const sel = $("#venueFilter");
+  d.venues.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+  const bt = d.backtest_summary;
+  if (bt && bt.chu_all) {
+    $("#backtest").innerHTML = `<b>過去検証（展示前指数・${bt.period}・${bt.races}R）</b><br>
+      中穴指数上位20%：中穴帯（2,000〜9,990円）${bt.chu_top20.chu_rate}%（${bt.chu_top20.chu_band}/${bt.chu_top20.n}R）／全体 ${bt.chu_all.chu_rate}%（${bt.chu_all.chu_band}/${bt.chu_all.n}R）<br>
+      穴指数上位20%：万舟 ${bt.ana_top20.manshu_rate}%（${bt.ana_top20.manshu}/${bt.ana_top20.n}R）／全体 ${bt.ana_all.manshu_rate}%（${bt.ana_all.manshu}/${bt.ana_all.n}R）<br>
+      展示後指数は過去の展示データが無いため未検証です。買い目回収率は検証期間・点数条件で変動します。`;
+  }
+  render();
+}).catch(e => { $("#meta").textContent = "データ読み込みに失敗しました: " + e; });
+
+$("#tabs").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  sortKey = e.target.dataset.sort;
+  render();
+});
+$("#venueFilter").addEventListener("change", render);
+$("#onlyTop").addEventListener("change", render);
+$("#onlyPost")?.addEventListener("change", render);

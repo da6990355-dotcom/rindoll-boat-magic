@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+:root{--bg:#0d0b08;--card:#1a160f;--card2:#241d12;--gold:#d4af37;--gold2:#f0d98c;--text:#f3ead2;--muted:#b8a888;--line:#3a2f1a;--red:#e06c5a;--blue:#6aa6d8}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:hidden}
+header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180deg,#241c0d,#0d0b08);border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--gold2)}
+.logo span{color:var(--gold)}
+.tag{margin:4px 0;color:var(--muted);font-size:13px}
+.meta{margin:6px 0 10px;font-size:12px;color:var(--gold2)}
+.help,.filters,.count,main,footer{max-width:760px;margin:0 auto;padding:8px 12px}
+.help details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.7}
+.help summary{cursor:pointer;color:var(--gold2);font-weight:700}
+.backtest{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--muted)}
+.tabs{display:flex;gap:6px;max-width:760px;margin:8px auto 0;padding:0 12px}
+.tabs button{flex:1;padding:10px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
+.tabs button.active{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filters select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
+.check{font-size:13px;color:var(--muted)}
+.count{color:var(--muted);font-size:12px;padding-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card.top{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.card-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.venue{font-size:17px;font-weight:800}
+.race-name{color:var(--muted);font-size:12px}
+.deadline{color:var(--gold2);font-weight:700;font-size:13px;white-space:nowrap}
+.indices{display:flex;gap:6px;margin:10px 0}
+.idx{flex:1;text-align:center;background:var(--card2);border-radius:10px;padding:7px 2px}
+.idx .label{font-size:11px;color:var(--muted)}
+.idx .val{font-size:20px;font-weight:800;color:var(--gold2)}
+.idx .val small{font-size:11px;color:var(--muted);font-weight:400}
+.idx.hot .val{color:var(--red)}
+.bar{height:5px;background:#332914;border-radius:3px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red))}
+.boats{width:100%;border-collapse:collapse;font-size:12px}
+.boats th{color:var(--muted);font-weight:400;text-align:right;padding:3px 2px;border-bottom:1px solid var(--line)}
+.boats th:first-child,.boats td:first-child{text-align:left}
+.boats td{text-align:right;padding:4px 2px;border-bottom:1px solid #2a2213;white-space:nowrap}
+.frame{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;font-weight:800;color:#111}
+.f1{background:#fff}.f2{background:#222;color:#fff;border:1px solid #555}.f3{background:#d33;color:#fff}
+.f4{background:#2470c8;color:#fff}.f5{background:#f2c200}.f6{background:#2a9d4a;color:#fff}
+.name{font-weight:700}
+.tickets{margin-top:10px;font-size:13px;line-height:1.9}
+.tickets b{color:var(--gold2)}
+.ticket-line{display:block;background:#2c2310;border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin:3px 0;font-size:16px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.motor{border-radius:6px;padding:1px 6px;font-weight:700}
+.motor.hot{background:#e06c5a;color:#fff}
+.motor.good{background:#d4af37;color:#1a1405}
+.motor.weak{background:#2c3e50;color:#9db8cc}
+.reasons{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.7}
+footer{color:var(--muted);font-size:12px;text-align:center;padding-bottom:28px;line-height:1.7}
+.phase{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;vertical-align:2px}
+.phase.pre{background:#2c2310;color:var(--muted);border:1px solid var(--line)}
+.phase.post{background:var(--gold);color:#1a1405}
+.weather{color:var(--muted);font-size:12px;margin-top:4px}
+.delta{font-size:11px;color:var(--muted)}
+.delta.up{color:var(--red);font-weight:700}
+.delta.down{color:var(--blue);font-weight:700}
+.pre-line{color:var(--muted);font-size:12px;margin:-4px 0 6px}
+.detail{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.detail summary{cursor:pointer;color:var(--gold2);font-weight:700;font-size:13px}
+.boat-detail{background:var(--card2);border-radius:10px;padding:9px 10px;margin:8px 0;font-size:12px;line-height:1.7}
+.bd-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bd-strength{margin-left:auto;color:var(--gold2);white-space:nowrap}
+.muted{color:var(--muted)}
+.bd-grid{display:grid;gap:4px;margin-top:5px}
+.bd-label{color:var(--gold);font-weight:700}
+.tags{margin-top:6px}
+.tag-chip{display:inline-block;background:#2c2310;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0;font-size:11px}
+
+.odds{margin-top:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.7}
+.odds-head{color:var(--gold2);font-weight:700}
+.odds-set{margin-top:4px}
+.ev-badge{display:inline-block;border-radius:6px;padding:0 7px;font-weight:800}
+.ev-good{background:#2a9d4a;color:#fff}
+.ev-mid{background:#d4af37;color:#1a1405}
+.ev-low{background:#2c3e50;color:#9db8cc}
+td.ev-good{background:none;color:#4ade80;font-weight:800}
+.verdict{font-weight:700}
+.odds-detail summary{cursor:pointer;color:var(--gold2);font-size:12px}
+.odds-table{width:100%;border-collapse:collapse;font-size:12px}
+.odds-table th{color:var(--muted);font-weight:400;text-align:right;padding:2px;border-bottom:1px solid var(--line)}
+.odds-table th:first-child,.odds-table td:first-child{text-align:left}
+.odds-table td{text-align:right;padding:2px;border-bottom:1px solid #2a2213;font-variant-numeric:tabular-nums}
+.odds-note{color:var(--muted);font-size:11px;margin-top:4px}
+
+.ticket-note{display:block;font-size:11px;opacity:.75;margin-top:2px}

@@ -1,0 +1,262 @@
+{
+ "grid_top8": [
+  {
+   "temp": 24,
+   "frame_c": 40,
+   "player_w": 0.2,
+   "logloss_first": 3.9934,
+   "logloss_second": 3.9929
+  },
+  {
+   "temp": 24,
+   "frame_c": 40,
+   "player_w": 0.15,
+   "logloss_first": 3.9965,
+   "logloss_second": 3.9969
+  },
+  {
+   "temp": 24,
+   "frame_c": 50,
+   "player_w": 0.2,
+   "logloss_first": 3.9997,
+   "logloss_second": 3.9927
+  },
+  {
+   "temp": 24,
+   "frame_c": 50,
+   "player_w": 0.15,
+   "logloss_first": 4.0001,
+   "logloss_second": 3.994
+  },
+  {
+   "temp": 24,
+   "frame_c": 40,
+   "player_w": 0.1,
+   "logloss_first": 4.0015,
+   "logloss_second": 4.0026
+  },
+  {
+   "temp": 24,
+   "frame_c": 50,
+   "player_w": 0.1,
+   "logloss_first": 4.0023,
+   "logloss_second": 3.997
+  },
+  {
+   "temp": 24,
+   "frame_c": 50,
+   "player_w": 0.0,
+   "logloss_first": 4.0121,
+   "logloss_second": 4.0083
+  },
+  {
+   "temp": 20,
+   "frame_c": 40,
+   "player_w": 0.2,
+   "logloss_first": 4.0162,
+   "logloss_second": 4.0128
+  }
+ ],
+ "best": {
+  "temp": 24,
+  "frame_c": 40,
+  "player_w": 0.2,
+  "logloss_first": 3.9934,
+  "logloss_second": 3.9929
+ },
+ "reference": {
+  "strength_only_temp24": {
+   "first": 4.3468,
+   "second": 4.3757
+  },
+  "no_player_best_frame": {
+   "temp": 24,
+   "frame_c": 50,
+   "first": 4.0121,
+   "second": 4.0083
+  }
+ },
+ "calibration_second_best": {
+  "brier_win": 0.1048,
+  "win_bins": [
+   {
+    "bin": "0-10%",
+    "n": 15596,
+    "pred_pct": 5.6,
+    "actual_pct": 3.2
+   },
+   {
+    "bin": "10-20%",
+    "n": 10129,
+    "pred_pct": 14.4,
+    "actual_pct": 11.0
+   },
+   {
+    "bin": "20-30%",
+    "n": 4687,
+    "pred_pct": 24.4,
+    "actual_pct": 25.7
+   },
+   {
+    "bin": "30-40%",
+    "n": 2594,
+    "pred_pct": 34.8,
+    "actual_pct": 43.1
+   },
+   {
+    "bin": "40-50%",
+    "n": 1738,
+    "pred_pct": 44.8,
+    "actual_pct": 59.8
+   },
+   {
+    "bin": "50-60%",
+    "n": 1005,
+    "pred_pct": 54.3,
+    "actual_pct": 67.1
+   },
+   {
+    "bin": "60-70%",
+    "n": 384,
+    "pred_pct": 64.2,
+    "actual_pct": 78.6
+   },
+   {
+    "bin": "70-80%",
+    "n": 100,
+    "pred_pct": 73.3,
+    "actual_pct": 86.0
+   }
+  ],
+  "combo_bins": [
+   {
+    "bin": "<0.5%",
+    "n": 435079,
+    "pred_pct": 0.17,
+    "actual_pct": 0.19
+   },
+   {
+    "bin": "0.5-1%",
+    "n": 113764,
+    "pred_pct": 0.72,
+    "actual_pct": 0.65
+   },
+   {
+    "bin": "1-2%",
+    "n": 92363,
+    "pred_pct": 1.42,
+    "actual_pct": 1.26
+   },
+   {
+    "bin": "2-4%",
+    "n": 57452,
+    "pred_pct": 2.78,
+    "actual_pct": 2.76
+   },
+   {
+    "bin": "4-8%",
+    "n": 22403,
+    "pred_pct": 5.35,
+    "actual_pct": 5.78
+   },
+   {
+    "bin": "8%+",
+    "n": 3739,
+    "pred_pct": 10.0,
+    "actual_pct": 11.39
+   }
+  ]
+ },
+ "weight_variants": {
+  "base": {
+   "first": {
+    "chu_top20_rate": 46.1,
+    "chu_roi": 71.4,
+    "ana_top20_rate": 19.5,
+    "ana_roi": 71.4,
+    "are_top20_rate": 72.3,
+    "lift_sum": 8.5
+   },
+   "second": {
+    "chu_top20_rate": 44.4,
+    "chu_roi": 72.8,
+    "ana_top20_rate": 19.6,
+    "ana_roi": 72.3,
+    "are_top20_rate": 70.5,
+    "lift_sum": 7.7
+   }
+  },
+  "in_weak_strong": {
+   "first": {
+    "chu_top20_rate": 48.3,
+    "chu_roi": 75.4,
+    "ana_top20_rate": 19.4,
+    "ana_roi": 72.0,
+    "are_top20_rate": 72.3,
+    "lift_sum": 10.6
+   },
+   "second": {
+    "chu_top20_rate": 47.1,
+    "chu_roi": 70.7,
+    "ana_top20_rate": 19.5,
+    "ana_roi": 68.0,
+    "are_top20_rate": 70.3,
+    "lift_sum": 10.3
+   }
+  },
+  "in_weak_mid": {
+   "first": {
+    "chu_top20_rate": 47.0,
+    "chu_roi": 72.3,
+    "ana_top20_rate": 19.3,
+    "ana_roi": 70.5,
+    "are_top20_rate": 71.8,
+    "lift_sum": 9.2
+   },
+   "second": {
+    "chu_top20_rate": 45.0,
+    "chu_roi": 74.8,
+    "ana_top20_rate": 19.5,
+    "ana_roi": 69.2,
+    "are_top20_rate": 70.3,
+    "lift_sum": 8.2
+   }
+  },
+  "in_weak+venue": {
+   "first": {
+    "chu_top20_rate": 49.3,
+    "chu_roi": 75.2,
+    "ana_top20_rate": 19.9,
+    "ana_roi": 70.4,
+    "are_top20_rate": 72.3,
+    "lift_sum": 12.1
+   },
+   "second": {
+    "chu_top20_rate": 47.7,
+    "chu_roi": 70.9,
+    "ana_top20_rate": 19.6,
+    "ana_roi": 69.0,
+    "are_top20_rate": 71.1,
+    "lift_sum": 11.0
+   }
+  },
+  "venue_strong": {
+   "first": {
+    "chu_top20_rate": 46.8,
+    "chu_roi": 71.9,
+    "ana_top20_rate": 20.0,
+    "ana_roi": 67.2,
+    "are_top20_rate": 73.4,
+    "lift_sum": 9.7
+   },
+   "second": {
+    "chu_top20_rate": 45.4,
+    "chu_roi": 71.5,
+    "ana_top20_rate": 19.8,
+    "ana_roi": 66.8,
+    "are_top20_rate": 71.2,
+    "lift_sum": 8.9
+   }
+  }
+ }
+}

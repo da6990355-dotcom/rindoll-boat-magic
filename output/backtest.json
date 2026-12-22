@@ -1,0 +1,1683 @@
+{
+ "backtest": {
+  "period": "2026-10-02..2026-12-20",
+  "warmup_period": "2026-09-22..2026-10-01",
+  "races": 12028,
+  "chu_index_vs_chu_band_2000_9990": {
+   "all": {
+    "n": 12028,
+    "band_hits": 4879,
+    "band_rate": 40.6,
+    "chu_band": 4879,
+    "chu_rate": 40.6,
+    "manshu": 1938,
+    "manshu_rate": 16.1,
+    "ticket_hits": 3740,
+    "stake": 14433600,
+    "return": 10728750,
+    "roi": 74.3,
+    "avg_payout": 7278
+   },
+   "top20": {
+    "n": 2405,
+    "band_hits": 1340,
+    "band_rate": 55.7,
+    "chu_band": 1340,
+    "chu_rate": 55.7,
+    "manshu": 468,
+    "manshu_rate": 19.5,
+    "ticket_hits": 585,
+    "stake": 2886000,
+    "return": 2219430,
+    "roi": 76.9,
+    "avg_payout": 8048
+   },
+   "top10": {
+    "n": 1202,
+    "band_hits": 703,
+    "band_rate": 58.5,
+    "chu_band": 703,
+    "chu_rate": 58.5,
+    "manshu": 244,
+    "manshu_rate": 20.3,
+    "ticket_hits": 261,
+    "stake": 1442400,
+    "return": 1098120,
+    "roi": 76.1,
+    "avg_payout": 7619
+   },
+   "bottom20": {
+    "n": 2405,
+    "band_hits": 660,
+    "band_rate": 27.4,
+    "chu_band": 660,
+    "chu_rate": 27.4,
+    "manshu": 282,
+    "manshu_rate": 11.7,
+    "ticket_hits": 834,
+    "stake": 2886000,
+    "return": 2007550,
+    "roi": 69.6,
+    "avg_payout": 6255
+   },
+   "quintiles_top_to_bottom": [
+    {
+     "n": 2405,
+     "band_hits": 1340,
+     "band_rate": 55.7,
+     "chu_band": 1340,
+     "chu_rate": 55.7,
+     "manshu": 468,
+     "manshu_rate": 19.5,
+     "ticket_hits": 585,
+     "stake": 2886000,
+     "return": 2219430,
+     "roi": 76.9,
+     "avg_payout": 8048
+    },
+    {
+     "n": 2406,
+     "band_hits": 1139,
+     "band_rate": 47.3,
+     "chu_band": 1139,
+     "chu_rate": 47.3,
+     "manshu": 433,
+     "manshu_rate": 18.0,
+     "ticket_hits": 720,
+     "stake": 2887200,
+     "return": 2183860,
+     "roi": 75.6,
+     "avg_payout": 7630
+    },
+    {
+     "n": 2405,
+     "band_hits": 936,
+     "band_rate": 38.9,
+     "chu_band": 936,
+     "chu_rate": 38.9,
+     "manshu": 365,
+     "manshu_rate": 15.2,
+     "ticket_hits": 823,
+     "stake": 2886000,
+     "return": 2157990,
+     "roi": 74.8,
+     "avg_payout": 6807
+    },
+    {
+     "n": 2406,
+     "band_hits": 804,
+     "band_rate": 33.4,
+     "chu_band": 804,
+     "chu_rate": 33.4,
+     "manshu": 389,
+     "manshu_rate": 16.2,
+     "ticket_hits": 778,
+     "stake": 2887200,
+     "return": 2159920,
+     "roi": 74.8,
+     "avg_payout": 7644
+    },
+    {
+     "n": 2406,
+     "band_hits": 660,
+     "band_rate": 27.4,
+     "chu_band": 660,
+     "chu_rate": 27.4,
+     "manshu": 283,
+     "manshu_rate": 11.8,
+     "ticket_hits": 834,
+     "stake": 2887200,
+     "return": 2007550,
+     "roi": 69.5,
+     "avg_payout": 6262
+    }
+   ]
+  },
+  "ana_index_vs_manshu_10000plus": {
+   "all": {
+    "n": 12028,
+    "band_hits": 1938,
+    "band_rate": 16.1,
+    "chu_band": 4879,
+    "chu_rate": 40.6,
+    "manshu": 1938,
+    "manshu_rate": 16.1,
+    "ticket_hits": 1878,
+    "stake": 21650400,
+    "return": 14290850,
+    "roi": 66.0,
+    "avg_payout": 7278
+   },
+   "top20": {
+    "n": 2405,
+    "band_hits": 501,
+    "band_rate": 20.8,
+    "chu_band": 1277,
+    "chu_rate": 53.1,
+    "manshu": 501,
+    "manshu_rate": 20.8,
+    "ticket_hits": 598,
+    "stake": 4329000,
+    "return": 3102120,
+    "roi": 71.7,
+    "avg_payout": 8635
+   },
+   "top10": {
+    "n": 1202,
+    "band_hits": 255,
+    "band_rate": 21.2,
+    "chu_band": 652,
+    "chu_rate": 54.2,
+    "manshu": 255,
+    "manshu_rate": 21.2,
+    "ticket_hits": 309,
+    "stake": 2163600,
+    "return": 1432330,
+    "roi": 66.2,
+    "avg_payout": 9058
+   },
+   "bottom20": {
+    "n": 2405,
+    "band_hits": 275,
+    "band_rate": 11.4,
+    "chu_band": 698,
+    "chu_rate": 29.0,
+    "manshu": 275,
+    "manshu_rate": 11.4,
+    "ticket_hits": 198,
+    "stake": 4329000,
+    "return": 2748650,
+    "roi": 63.5,
+    "avg_payout": 6555
+   },
+   "quintiles_top_to_bottom": [
+    {
+     "n": 2405,
+     "band_hits": 501,
+     "band_rate": 20.8,
+     "chu_band": 1277,
+     "chu_rate": 53.1,
+     "manshu": 501,
+     "manshu_rate": 20.8,
+     "ticket_hits": 598,
+     "stake": 4329000,
+     "return": 3102120,
+     "roi": 71.7,
+     "avg_payout": 8635
+    },
+    {
+     "n": 2406,
+     "band_hits": 424,
+     "band_rate": 17.6,
+     "chu_band": 1104,
+     "chu_rate": 45.9,
+     "manshu": 424,
+     "manshu_rate": 17.6,
+     "ticket_hits": 449,
+     "stake": 4330800,
+     "return": 2813760,
+     "roi": 65.0,
+     "avg_payout": 7259
+    },
+    {
+     "n": 2405,
+     "band_hits": 374,
+     "band_rate": 15.6,
+     "chu_band": 1002,
+     "chu_rate": 41.7,
+     "manshu": 374,
+     "manshu_rate": 15.6,
+     "ticket_hits": 372,
+     "stake": 4329000,
+     "return": 3056510,
+     "roi": 70.6,
+     "avg_payout": 6853
+    },
+    {
+     "n": 2406,
+     "band_hits": 364,
+     "band_rate": 15.1,
+     "chu_band": 797,
+     "chu_rate": 33.1,
+     "manshu": 364,
+     "manshu_rate": 15.1,
+     "ticket_hits": 261,
+     "stake": 4330800,
+     "return": 2569810,
+     "roi": 59.3,
+     "avg_payout": 7093
+    },
+    {
+     "n": 2406,
+     "band_hits": 275,
+     "band_rate": 11.4,
+     "chu_band": 699,
+     "chu_rate": 29.1,
+     "manshu": 275,
+     "manshu_rate": 11.4,
+     "ticket_hits": 198,
+     "stake": 4330800,
+     "return": 2748650,
+     "roi": 63.5,
+     "avg_payout": 6553
+    }
+   ]
+  },
+  "are_index_vs_2000plus": {
+   "all": {
+    "n": 12028,
+    "band_hits": 6817,
+    "band_rate": 56.7,
+    "chu_band": 4879,
+    "chu_rate": 40.6,
+    "manshu": 1938,
+    "manshu_rate": 16.1,
+    "ticket_hits": 1878,
+    "stake": 21650400,
+    "return": 14290850,
+    "roi": 66.0,
+    "avg_payout": 7278
+   },
+   "top20": {
+    "n": 2405,
+    "band_hits": 1817,
+    "band_rate": 75.6,
+    "chu_band": 1340,
+    "chu_rate": 55.7,
+    "manshu": 477,
+    "manshu_rate": 19.8,
+    "ticket_hits": 587,
+    "stake": 4329000,
+    "return": 3064060,
+    "roi": 70.8,
+    "avg_payout": 8209
+   },
+   "top10": {
+    "n": 1202,
+    "band_hits": 943,
+    "band_rate": 78.5,
+    "chu_band": 695,
+    "chu_rate": 57.8,
+    "manshu": 248,
+    "manshu_rate": 20.6,
+    "ticket_hits": 311,
+    "stake": 2163600,
+    "return": 1559860,
+    "roi": 72.1,
+    "avg_payout": 7988
+   },
+   "bottom20": {
+    "n": 2405,
+    "band_hits": 943,
+    "band_rate": 39.2,
+    "chu_band": 665,
+    "chu_rate": 27.7,
+    "manshu": 278,
+    "manshu_rate": 11.6,
+    "ticket_hits": 192,
+    "stake": 4329000,
+    "return": 2510390,
+    "roi": 58.0,
+    "avg_payout": 6250
+   },
+   "quintiles_top_to_bottom": [
+    {
+     "n": 2405,
+     "band_hits": 1817,
+     "band_rate": 75.6,
+     "chu_band": 1340,
+     "chu_rate": 55.7,
+     "manshu": 477,
+     "manshu_rate": 19.8,
+     "ticket_hits": 587,
+     "stake": 4329000,
+     "return": 3064060,
+     "roi": 70.8,
+     "avg_payout": 8209
+    },
+    {
+     "n": 2406,
+     "band_hits": 1559,
+     "band_rate": 64.8,
+     "chu_band": 1129,
+     "chu_rate": 46.9,
+     "manshu": 430,
+     "manshu_rate": 17.9,
+     "ticket_hits": 471,
+     "stake": 4330800,
+     "return": 2696340,
+     "roi": 62.3,
+     "avg_payout": 7571
+    },
+    {
+     "n": 2405,
+     "band_hits": 1339,
+     "band_rate": 55.7,
+     "chu_band": 953,
+     "chu_rate": 39.6,
+     "manshu": 386,
+     "manshu_rate": 16.0,
+     "ticket_hits": 350,
+     "stake": 4329000,
+     "return": 3300520,
+     "roi": 76.2,
+     "avg_payout": 7055
+    },
+    {
+     "n": 2406,
+     "band_hits": 1158,
+     "band_rate": 48.1,
+     "chu_band": 792,
+     "chu_rate": 32.9,
+     "manshu": 366,
+     "manshu_rate": 15.2,
+     "ticket_hits": 278,
+     "stake": 4330800,
+     "return": 2719540,
+     "roi": 62.8,
+     "avg_payout": 7295
+    },
+    {
+     "n": 2406,
+     "band_hits": 944,
+     "band_rate": 39.2,
+     "chu_band": 665,
+     "chu_rate": 27.6,
+     "manshu": 279,
+     "manshu_rate": 11.6,
+     "ticket_hits": 192,
+     "stake": 4330800,
+     "return": 2510390,
+     "roi": 58.0,
+     "avg_payout": 6264
+    }
+   ]
+  },
+  "venue_in_rates": {
+   "桐生": {
+    "rate": 47.8,
+    "n": 479
+   },
+   "戸田": {
+    "rate": 41.1,
+    "n": 661
+   },
+   "江戸川": {
+    "rate": 47.6,
+    "n": 628
+   },
+   "平和島": {
+    "rate": 47.1,
+    "n": 420
+   },
+   "多摩川": {
+    "rate": 52.2,
+    "n": 552
+   },
+   "浜名湖": {
+    "rate": 55.8,
+    "n": 468
+   },
+   "蒲郡": {
+    "rate": 62.0,
+    "n": 492
+   },
+   "常滑": {
+    "rate": 58.6,
+    "n": 636
+   },
+   "津": {
+    "rate": 58.8,
+    "n": 600
+   },
+   "三国": {
+    "rate": 51.2,
+    "n": 564
+   },
+   "びわこ": {
+    "rate": 56.9,
+    "n": 624
+   },
+   "住之江": {
+    "rate": 61.9,
+    "n": 504
+   },
+   "尼崎": {
+    "rate": 61.0,
+    "n": 684
+   },
+   "鳴門": {
+    "rate": 49.2,
+    "n": 646
+   },
+   "丸亀": {
+    "rate": 55.0,
+    "n": 553
+   },
+   "児島": {
+    "rate": 49.8,
+    "n": 468
+   },
+   "宮島": {
+    "rate": 61.6,
+    "n": 528
+   },
+   "徳山": {
+    "rate": 58.4,
+    "n": 618
+   },
+   "下関": {
+    "rate": 59.5,
+    "n": 588
+   },
+   "若松": {
+    "rate": 58.0,
+    "n": 491
+   },
+   "芦屋": {
+    "rate": 64.3,
+    "n": 527
+   },
+   "福岡": {
+    "rate": 57.2,
+    "n": 647
+   },
+   "唐津": {
+    "rate": 57.8,
+    "n": 576
+   },
+   "大村": {
+    "rate": 66.7,
+    "n": 609
+   }
+  },
+  "payout_distribution": {
+   "under_2000": 5211,
+   "2000_9990": 4879,
+   "10000plus": 1938
+  },
+  "in_win_rate_all": 55.7
+ },
+ "parse_report": [
+  {
+   "date": "2026-09-22",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-23",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-24",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-25",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-26",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-27",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-30",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-02",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-04",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-05",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-07",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-08",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-09",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-10",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-11",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-12",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-15",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-17",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-18",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-19",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-20",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-21",
+   "kind": "B",
+   "races": 156,
+   "boats": 934,
+   "races_not_6boats": 2,
+   "unparsed_boat_lines": 2
+  },
+  {
+   "date": "2026-10-22",
+   "kind": "B",
+   "races": 168,
+   "boats": 1006,
+   "races_not_6boats": 2,
+   "unparsed_boat_lines": 2
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "B",
+   "races": 168,
+   "boats": 1006,
+   "races_not_6boats": 2,
+   "unparsed_boat_lines": 2
+  },
+  {
+   "date": "2026-10-24",
+   "kind": "B",
+   "races": 168,
+   "boats": 1007,
+   "races_not_6boats": 1,
+   "unparsed_boat_lines": 1
+  },
+  {
+   "date": "2026-10-25",
+   "kind": "B",
+   "races": 168,
+   "boats": 1006,
+   "races_not_6boats": 2,
+   "unparsed_boat_lines": 2
+  },
+  {
+   "date": "2026-10-26",
+   "kind": "B",
+   "races": 144,
+   "boats": 862,
+   "races_not_6boats": 2,
+   "unparsed_boat_lines": 2
+  },
+  {
+   "date": "2026-10-27",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-28",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-29",
+   "kind": "B",
+   "races": 120,
+   "boats": 720,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-30",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-10-31",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-01",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-03",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-04",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-05",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-06",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-08",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-10",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-11",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-12",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-14",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-15",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-16",
+   "kind": "B",
+   "races": 120,
+   "boats": 720,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-17",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-20",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-21",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "B",
+   "races": 180,
+   "boats": 1080,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "B",
+   "races": 192,
+   "boats": 1152,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "B",
+   "races": 132,
+   "boats": 792,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "B",
+   "races": 120,
+   "boats": 720,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "B",
+   "races": 204,
+   "boats": 1224,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "B",
+   "races": 156,
+   "boats": 936,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "B",
+   "races": 168,
+   "boats": 1008,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "B",
+   "races": 96,
+   "boats": 576,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
+  },
+  {
+   "date": "2026-09-22",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-09-23",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-09-24",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-09-25",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-09-26",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-09-27",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-09-30",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-02",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-04",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-05",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-07",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-08",
+   "kind": "K",
+   "results": 143
+  },
+  {
+   "date": "2026-10-09",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-10",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-11",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-12",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-15",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-17",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-18",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-10-19",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-10-20",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-21",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-22",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-24",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-25",
+   "kind": "K",
+   "results": 167
+  },
+  {
+   "date": "2026-10-26",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-27",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-10-28",
+   "kind": "K",
+   "results": 124
+  },
+  {
+   "date": "2026-10-29",
+   "kind": "K",
+   "results": 120
+  },
+  {
+   "date": "2026-10-30",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-10-31",
+   "kind": "K",
+   "results": 155
+  },
+  {
+   "date": "2026-11-01",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-03",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-04",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-11-05",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-11-06",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "K",
+   "results": 130
+  },
+  {
+   "date": "2026-11-08",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-11-10",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-11",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-11-12",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-14",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-11-15",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-16",
+   "kind": "K",
+   "results": 120
+  },
+  {
+   "date": "2026-11-17",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "K",
+   "results": 120
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "K",
+   "results": 120
+  },
+  {
+   "date": "2026-11-20",
+   "kind": "K",
+   "results": 122
+  },
+  {
+   "date": "2026-11-21",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "K",
+   "results": 167
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "K",
+   "results": 126
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "K",
+   "results": 192
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "K",
+   "results": 143
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "K",
+   "results": 155
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "K",
+   "results": 132
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "K",
+   "results": 120
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "K",
+   "results": 204
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "K",
+   "results": 168
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "K",
+   "results": 156
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "K",
+   "results": 155
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "K",
+   "results": 144
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "K",
+   "results": 132
+  }
+ ],
+ "fetch_failures": [],
+ "history_races_with_result": 13552
+}
