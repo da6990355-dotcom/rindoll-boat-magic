@@ -154,3 +154,7 @@ body{font-size:15px;line-height:1.6}
   .card{padding:14px 10px}
   .idx .val{font-size:23px}
 }
+
+.fchip{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;line-height:1}
+.boats td.kimarite{text-align:left;word-break:keep-all}
+.boats th:nth-child(5),.boats th:nth-child(6){text-align:left}

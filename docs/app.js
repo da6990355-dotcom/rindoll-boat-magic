@@ -166,12 +166,13 @@ function xVoicesHtml(r) {
 const KIMARITE_ORDER = ["逃げ", "差し", "まくり差し", "まくり", "抜き", "恵まれ"];
 function kimariteText(b) {
   const kw = b.player?.kimarite_wins || {};
-  const parts = KIMARITE_ORDER.filter(k => kw[k]).map(k => `${k}${kw[k]}`);
+  const short = {"まくり差し": "ま差"};
+  const parts = KIMARITE_ORDER.filter(k => kw[k]).map(k => `${short[k] || k}${kw[k]}`);
   return parts.length ? parts.join("・") : "—";
 }
 function courseText(b) {
   const c = b.player?.course?.[String(b.frame)];
-  return c ? `${c.n}走 1着${Math.round(c.win_rate)}%・3着内${Math.round(c.top3_rate)}%` : "—";
+  return c ? `${c.n}走 1着${Math.round(c.win_rate)}% 3内${Math.round(c.top3_rate)}%` : "—";
 }
 function styleScore(b) {
   // コース別1着率（縮小推定）+ 決まり手の適性。買い目の順位付けに弱く反映
