@@ -197,6 +197,22 @@ function minsToDeadline(r) {
   return `（あと${diff}分）`;
 }
 
+
+function resultHtml(r, post) {
+  if (!r.result) return "";
+  const combo = r.result.combo.join("-");
+  const hit = list => list.some(t => t.join("-") === combo);
+  const chuT = post && r.tickets_chu_post ? r.tickets_chu_post : r.tickets_chu;
+  const anaT = post && r.tickets_ana_post ? r.tickets_ana_post : r.tickets_ana;
+  const marks = [];
+  if (hit(narrowChu(r, post))) marks.push("絞り中穴🎯");
+  if (hit(narrowAna(r, post))) marks.push("絞り穴🎯");
+  if (hit(chuT)) marks.push("広め中穴🎯");
+  if (hit(anaT)) marks.push("広め穴🎯");
+  return `<div class="result-line">結果 <b>${combo}</b> 払戻 ${r.result.payout3.toLocaleString()}円` +
+    (marks.length ? ` <span class="hit-mark">${marks.join("・")}</span>` : ` <span class="muted">買い目不的中</span>`) + `</div>`;
+}
+
 function oddsHtml(r) {
   const o = r.odds;
   if (!o) return "";
@@ -245,6 +261,7 @@ function raceCard(r) {
       <div class="deadline">締切 ${r.deadline}${minsToDeadline(r)}${r.deadline_changed ? `<span class="dl-changed">締切変更（当初${r.deadline_original}）</span>` : ""}</div>
     </div>
     ${post && r.indices_delta && Math.max(r.indices_delta.chu, r.indices_delta.ana) >= 5 ? `<div class="jump-badge">展示で指数ジャンプ（中穴${fmtDelta(r.indices_delta.chu)}・穴${fmtDelta(r.indices_delta.ana)}）</div>` : ""}
+    ${resultHtml(r, post)}
     ${weatherLine(r)}
     ${xVoicesHtml(r)}
     <div class="indices">

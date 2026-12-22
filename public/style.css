@@ -101,3 +101,6 @@ td.ev-good{background:none;color:#4ade80;font-weight:800}
 .dl-changed{display:block;color:#ff6b6b;font-size:11px;font-weight:700}
 .jump-badge{margin-top:8px;color:#ffd166;font-weight:700;font-size:12px}
 #showAll{cursor:pointer}
+
+.result-line{margin-top:8px;font-size:13px}
+.hit-mark{color:#ffd166;font-weight:700}

@@ -980,6 +980,42 @@ def refresh_deadlines(races, target):
     return {"venues": len(results), "errors": errors, "changed": changed}
 
 
+
+def refresh_results(races, target):
+    """Same-day results from official resultlist per venue: 3連単 combo +
+    payout for finished races."""
+    hd = target.strftime("%Y%m%d")
+    codes = sorted({r["venue_code"] for r in races})
+    def fetch(code):
+        url = (f"https://www.boatrace.jp/owpc/pc/race/resultlist"
+               f"?jcd={code:02d}&hd={hd}")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            html = resp.read().decode("utf-8", "replace")
+        text = re.sub(r"<[^>]+>", " ", html)
+        text = re.sub(r"\s+", " ", text)
+        out = {}
+        for m in re.finditer(r"(\d{1,2})R\s+(\d)\s*-\s*(\d)\s*-\s*(\d)\s*&yen;([\d,]+)", text):
+            out[int(m.group(1))] = {"combo": [int(m.group(2)), int(m.group(3)), int(m.group(4))],
+                                    "payout3": int(m.group(5).replace(",", ""))}
+        return code, out
+    def safe(code):
+        try:
+            return fetch(code)
+        except Exception:
+            return code, {}
+    results = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for code, out in ex.map(safe, codes):
+            results[code] = out
+    n = 0
+    for race in races:
+        res = results.get(race["venue_code"], {}).get(race["race_no"])
+        if res:
+            race["result"] = res
+            n += 1
+    return {"finished": n}
+
 def sync_docs():
     """GitHub Pages (branch /docs) copy of the public site."""
     import shutil
@@ -997,6 +1033,7 @@ def beforeinfo_only(args):
     target = dt.date.fromisoformat(data["date"])
     attach_x_voices(data["races"], data["date"])
     data["deadline_summary"] = refresh_deadlines(data["races"], target)
+    data["result_summary"] = refresh_results(data["races"], target)
     summary = refresh_beforeinfo(data["races"], target,
                                  window_min=args.beforeinfo_window)
     if getattr(args, "odds", False):
@@ -1163,6 +1200,7 @@ def main():
             b.pop("series_n", None)
     attach_x_voices(target_races, str(target))
     refresh_deadlines(target_races, target)
+    refresh_results(target_races, target)
     beforeinfo_summary = None
     if args.beforeinfo:
         beforeinfo_summary = refresh_beforeinfo(
