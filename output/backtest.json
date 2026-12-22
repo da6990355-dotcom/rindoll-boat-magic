@@ -1,401 +1,401 @@
 {
  "backtest": {
-  "period": "2026-10-02..2026-12-20",
-  "warmup_period": "2026-09-22..2026-10-01",
-  "races": 12028,
+  "period": "2026-10-03..2026-12-21",
+  "warmup_period": "2026-09-23..2026-10-02",
+  "races": 11956,
   "chu_index_vs_chu_band_2000_9990": {
    "all": {
-    "n": 12028,
-    "band_hits": 4879,
+    "n": 11956,
+    "band_hits": 4851,
     "band_rate": 40.6,
-    "chu_band": 4879,
+    "chu_band": 4851,
     "chu_rate": 40.6,
-    "manshu": 1938,
+    "manshu": 1924,
     "manshu_rate": 16.1,
-    "ticket_hits": 3740,
-    "stake": 14433600,
-    "return": 10728750,
-    "roi": 74.3,
-    "avg_payout": 7278
+    "ticket_hits": 3733,
+    "stake": 14347200,
+    "return": 10691160,
+    "roi": 74.5,
+    "avg_payout": 7271
    },
    "top20": {
-    "n": 2405,
-    "band_hits": 1340,
-    "band_rate": 55.7,
-    "chu_band": 1340,
-    "chu_rate": 55.7,
-    "manshu": 468,
-    "manshu_rate": 19.5,
-    "ticket_hits": 585,
-    "stake": 2886000,
-    "return": 2219430,
-    "roi": 76.9,
-    "avg_payout": 8048
+    "n": 2391,
+    "band_hits": 1329,
+    "band_rate": 55.6,
+    "chu_band": 1329,
+    "chu_rate": 55.6,
+    "manshu": 469,
+    "manshu_rate": 19.6,
+    "ticket_hits": 582,
+    "stake": 2869200,
+    "return": 2181220,
+    "roi": 76.0,
+    "avg_payout": 8102
    },
    "top10": {
-    "n": 1202,
-    "band_hits": 703,
-    "band_rate": 58.5,
-    "chu_band": 703,
-    "chu_rate": 58.5,
-    "manshu": 244,
+    "n": 1195,
+    "band_hits": 696,
+    "band_rate": 58.2,
+    "chu_band": 696,
+    "chu_rate": 58.2,
+    "manshu": 242,
     "manshu_rate": 20.3,
-    "ticket_hits": 261,
-    "stake": 1442400,
-    "return": 1098120,
-    "roi": 76.1,
-    "avg_payout": 7619
+    "ticket_hits": 263,
+    "stake": 1434000,
+    "return": 1078840,
+    "roi": 75.2,
+    "avg_payout": 7646
    },
    "bottom20": {
-    "n": 2405,
-    "band_hits": 660,
-    "band_rate": 27.4,
-    "chu_band": 660,
-    "chu_rate": 27.4,
-    "manshu": 282,
+    "n": 2391,
+    "band_hits": 659,
+    "band_rate": 27.6,
+    "chu_band": 659,
+    "chu_rate": 27.6,
+    "manshu": 280,
     "manshu_rate": 11.7,
-    "ticket_hits": 834,
-    "stake": 2886000,
-    "return": 2007550,
-    "roi": 69.6,
-    "avg_payout": 6255
+    "ticket_hits": 828,
+    "stake": 2869200,
+    "return": 1957130,
+    "roi": 68.2,
+    "avg_payout": 6219
    },
    "quintiles_top_to_bottom": [
     {
-     "n": 2405,
-     "band_hits": 1340,
-     "band_rate": 55.7,
-     "chu_band": 1340,
-     "chu_rate": 55.7,
-     "manshu": 468,
-     "manshu_rate": 19.5,
-     "ticket_hits": 585,
-     "stake": 2886000,
-     "return": 2219430,
-     "roi": 76.9,
-     "avg_payout": 8048
+     "n": 2391,
+     "band_hits": 1329,
+     "band_rate": 55.6,
+     "chu_band": 1329,
+     "chu_rate": 55.6,
+     "manshu": 469,
+     "manshu_rate": 19.6,
+     "ticket_hits": 582,
+     "stake": 2869200,
+     "return": 2181220,
+     "roi": 76.0,
+     "avg_payout": 8102
     },
     {
-     "n": 2406,
-     "band_hits": 1139,
+     "n": 2391,
+     "band_hits": 1130,
      "band_rate": 47.3,
-     "chu_band": 1139,
+     "chu_band": 1130,
      "chu_rate": 47.3,
-     "manshu": 433,
-     "manshu_rate": 18.0,
-     "ticket_hits": 720,
-     "stake": 2887200,
-     "return": 2183860,
-     "roi": 75.6,
-     "avg_payout": 7630
+     "manshu": 426,
+     "manshu_rate": 17.8,
+     "ticket_hits": 724,
+     "stake": 2869200,
+     "return": 2260740,
+     "roi": 78.8,
+     "avg_payout": 7614
     },
     {
-     "n": 2405,
-     "band_hits": 936,
-     "band_rate": 38.9,
-     "chu_band": 936,
-     "chu_rate": 38.9,
-     "manshu": 365,
-     "manshu_rate": 15.2,
-     "ticket_hits": 823,
-     "stake": 2886000,
-     "return": 2157990,
-     "roi": 74.8,
-     "avg_payout": 6807
+     "n": 2391,
+     "band_hits": 926,
+     "band_rate": 38.7,
+     "chu_band": 926,
+     "chu_rate": 38.7,
+     "manshu": 367,
+     "manshu_rate": 15.3,
+     "ticket_hits": 817,
+     "stake": 2869200,
+     "return": 2084090,
+     "roi": 72.6,
+     "avg_payout": 6892
     },
     {
-     "n": 2406,
-     "band_hits": 804,
-     "band_rate": 33.4,
-     "chu_band": 804,
-     "chu_rate": 33.4,
-     "manshu": 389,
-     "manshu_rate": 16.2,
-     "ticket_hits": 778,
-     "stake": 2887200,
-     "return": 2159920,
-     "roi": 74.8,
-     "avg_payout": 7644
+     "n": 2391,
+     "band_hits": 807,
+     "band_rate": 33.8,
+     "chu_band": 807,
+     "chu_rate": 33.8,
+     "manshu": 382,
+     "manshu_rate": 16.0,
+     "ticket_hits": 782,
+     "stake": 2869200,
+     "return": 2207980,
+     "roi": 77.0,
+     "avg_payout": 7533
     },
     {
-     "n": 2406,
-     "band_hits": 660,
-     "band_rate": 27.4,
-     "chu_band": 660,
-     "chu_rate": 27.4,
-     "manshu": 283,
-     "manshu_rate": 11.8,
-     "ticket_hits": 834,
-     "stake": 2887200,
-     "return": 2007550,
-     "roi": 69.5,
-     "avg_payout": 6262
+     "n": 2392,
+     "band_hits": 659,
+     "band_rate": 27.6,
+     "chu_band": 659,
+     "chu_rate": 27.6,
+     "manshu": 280,
+     "manshu_rate": 11.7,
+     "ticket_hits": 828,
+     "stake": 2870400,
+     "return": 1957130,
+     "roi": 68.2,
+     "avg_payout": 6217
     }
    ]
   },
   "ana_index_vs_manshu_10000plus": {
    "all": {
-    "n": 12028,
-    "band_hits": 1938,
+    "n": 11956,
+    "band_hits": 1924,
     "band_rate": 16.1,
-    "chu_band": 4879,
+    "chu_band": 4851,
     "chu_rate": 40.6,
-    "manshu": 1938,
+    "manshu": 1924,
     "manshu_rate": 16.1,
-    "ticket_hits": 1878,
-    "stake": 21650400,
-    "return": 14290850,
-    "roi": 66.0,
-    "avg_payout": 7278
+    "ticket_hits": 1870,
+    "stake": 21520800,
+    "return": 14273290,
+    "roi": 66.3,
+    "avg_payout": 7271
    },
    "top20": {
-    "n": 2405,
-    "band_hits": 501,
-    "band_rate": 20.8,
-    "chu_band": 1277,
-    "chu_rate": 53.1,
-    "manshu": 501,
-    "manshu_rate": 20.8,
-    "ticket_hits": 598,
-    "stake": 4329000,
-    "return": 3102120,
-    "roi": 71.7,
-    "avg_payout": 8635
+    "n": 2391,
+    "band_hits": 494,
+    "band_rate": 20.7,
+    "chu_band": 1265,
+    "chu_rate": 52.9,
+    "manshu": 494,
+    "manshu_rate": 20.7,
+    "ticket_hits": 596,
+    "stake": 4303800,
+    "return": 3098650,
+    "roi": 72.0,
+    "avg_payout": 8581
    },
    "top10": {
-    "n": 1202,
-    "band_hits": 255,
-    "band_rate": 21.2,
-    "chu_band": 652,
-    "chu_rate": 54.2,
-    "manshu": 255,
-    "manshu_rate": 21.2,
-    "ticket_hits": 309,
-    "stake": 2163600,
-    "return": 1432330,
-    "roi": 66.2,
-    "avg_payout": 9058
+    "n": 1195,
+    "band_hits": 250,
+    "band_rate": 20.9,
+    "chu_band": 654,
+    "chu_rate": 54.7,
+    "manshu": 250,
+    "manshu_rate": 20.9,
+    "ticket_hits": 315,
+    "stake": 2151000,
+    "return": 1472150,
+    "roi": 68.4,
+    "avg_payout": 9004
    },
    "bottom20": {
-    "n": 2405,
-    "band_hits": 275,
-    "band_rate": 11.4,
-    "chu_band": 698,
-    "chu_rate": 29.0,
-    "manshu": 275,
-    "manshu_rate": 11.4,
-    "ticket_hits": 198,
-    "stake": 4329000,
-    "return": 2748650,
-    "roi": 63.5,
-    "avg_payout": 6555
+    "n": 2391,
+    "band_hits": 282,
+    "band_rate": 11.8,
+    "chu_band": 697,
+    "chu_rate": 29.2,
+    "manshu": 282,
+    "manshu_rate": 11.8,
+    "ticket_hits": 200,
+    "stake": 4303800,
+    "return": 2761480,
+    "roi": 64.2,
+    "avg_payout": 6631
    },
    "quintiles_top_to_bottom": [
     {
-     "n": 2405,
-     "band_hits": 501,
-     "band_rate": 20.8,
-     "chu_band": 1277,
-     "chu_rate": 53.1,
-     "manshu": 501,
-     "manshu_rate": 20.8,
-     "ticket_hits": 598,
-     "stake": 4329000,
-     "return": 3102120,
-     "roi": 71.7,
-     "avg_payout": 8635
+     "n": 2391,
+     "band_hits": 494,
+     "band_rate": 20.7,
+     "chu_band": 1265,
+     "chu_rate": 52.9,
+     "manshu": 494,
+     "manshu_rate": 20.7,
+     "ticket_hits": 596,
+     "stake": 4303800,
+     "return": 3098650,
+     "roi": 72.0,
+     "avg_payout": 8581
     },
     {
-     "n": 2406,
-     "band_hits": 424,
+     "n": 2391,
+     "band_hits": 421,
      "band_rate": 17.6,
-     "chu_band": 1104,
-     "chu_rate": 45.9,
-     "manshu": 424,
+     "chu_band": 1099,
+     "chu_rate": 46.0,
+     "manshu": 421,
      "manshu_rate": 17.6,
-     "ticket_hits": 449,
-     "stake": 4330800,
-     "return": 2813760,
-     "roi": 65.0,
-     "avg_payout": 7259
+     "ticket_hits": 452,
+     "stake": 4303800,
+     "return": 2843060,
+     "roi": 66.1,
+     "avg_payout": 7250
     },
     {
-     "n": 2405,
-     "band_hits": 374,
-     "band_rate": 15.6,
-     "chu_band": 1002,
-     "chu_rate": 41.7,
-     "manshu": 374,
-     "manshu_rate": 15.6,
-     "ticket_hits": 372,
-     "stake": 4329000,
-     "return": 3056510,
-     "roi": 70.6,
-     "avg_payout": 6853
+     "n": 2391,
+     "band_hits": 369,
+     "band_rate": 15.4,
+     "chu_band": 1003,
+     "chu_rate": 41.9,
+     "manshu": 369,
+     "manshu_rate": 15.4,
+     "ticket_hits": 363,
+     "stake": 4303800,
+     "return": 2998890,
+     "roi": 69.7,
+     "avg_payout": 6953
     },
     {
-     "n": 2406,
-     "band_hits": 364,
-     "band_rate": 15.1,
-     "chu_band": 797,
-     "chu_rate": 33.1,
-     "manshu": 364,
-     "manshu_rate": 15.1,
-     "ticket_hits": 261,
-     "stake": 4330800,
-     "return": 2569810,
-     "roi": 59.3,
-     "avg_payout": 7093
+     "n": 2391,
+     "band_hits": 357,
+     "band_rate": 14.9,
+     "chu_band": 787,
+     "chu_rate": 32.9,
+     "manshu": 357,
+     "manshu_rate": 14.9,
+     "ticket_hits": 259,
+     "stake": 4303800,
+     "return": 2571210,
+     "roi": 59.7,
+     "avg_payout": 6924
     },
     {
-     "n": 2406,
-     "band_hits": 275,
-     "band_rate": 11.4,
-     "chu_band": 699,
+     "n": 2392,
+     "band_hits": 283,
+     "band_rate": 11.8,
+     "chu_band": 697,
      "chu_rate": 29.1,
-     "manshu": 275,
-     "manshu_rate": 11.4,
-     "ticket_hits": 198,
-     "stake": 4330800,
-     "return": 2748650,
-     "roi": 63.5,
-     "avg_payout": 6553
+     "manshu": 283,
+     "manshu_rate": 11.8,
+     "ticket_hits": 200,
+     "stake": 4305600,
+     "return": 2761480,
+     "roi": 64.1,
+     "avg_payout": 6650
     }
    ]
   },
   "are_index_vs_2000plus": {
    "all": {
-    "n": 12028,
-    "band_hits": 6817,
+    "n": 11956,
+    "band_hits": 6775,
     "band_rate": 56.7,
-    "chu_band": 4879,
+    "chu_band": 4851,
     "chu_rate": 40.6,
-    "manshu": 1938,
+    "manshu": 1924,
     "manshu_rate": 16.1,
-    "ticket_hits": 1878,
-    "stake": 21650400,
-    "return": 14290850,
-    "roi": 66.0,
-    "avg_payout": 7278
+    "ticket_hits": 1870,
+    "stake": 21520800,
+    "return": 14273290,
+    "roi": 66.3,
+    "avg_payout": 7271
    },
    "top20": {
-    "n": 2405,
-    "band_hits": 1817,
-    "band_rate": 75.6,
-    "chu_band": 1340,
-    "chu_rate": 55.7,
-    "manshu": 477,
-    "manshu_rate": 19.8,
-    "ticket_hits": 587,
-    "stake": 4329000,
-    "return": 3064060,
-    "roi": 70.8,
-    "avg_payout": 8209
+    "n": 2391,
+    "band_hits": 1805,
+    "band_rate": 75.5,
+    "chu_band": 1333,
+    "chu_rate": 55.8,
+    "manshu": 472,
+    "manshu_rate": 19.7,
+    "ticket_hits": 582,
+    "stake": 4303800,
+    "return": 3057900,
+    "roi": 71.1,
+    "avg_payout": 8169
    },
    "top10": {
-    "n": 1202,
-    "band_hits": 943,
-    "band_rate": 78.5,
+    "n": 1195,
+    "band_hits": 940,
+    "band_rate": 78.7,
     "chu_band": 695,
-    "chu_rate": 57.8,
-    "manshu": 248,
-    "manshu_rate": 20.6,
-    "ticket_hits": 311,
-    "stake": 2163600,
-    "return": 1559860,
-    "roi": 72.1,
-    "avg_payout": 7988
+    "chu_rate": 58.2,
+    "manshu": 245,
+    "manshu_rate": 20.5,
+    "ticket_hits": 309,
+    "stake": 2151000,
+    "return": 1566890,
+    "roi": 72.8,
+    "avg_payout": 8029
    },
    "bottom20": {
-    "n": 2405,
-    "band_hits": 943,
-    "band_rate": 39.2,
+    "n": 2391,
+    "band_hits": 944,
+    "band_rate": 39.5,
     "chu_band": 665,
-    "chu_rate": 27.7,
-    "manshu": 278,
-    "manshu_rate": 11.6,
-    "ticket_hits": 192,
-    "stake": 4329000,
-    "return": 2510390,
-    "roi": 58.0,
-    "avg_payout": 6250
+    "chu_rate": 27.8,
+    "manshu": 279,
+    "manshu_rate": 11.7,
+    "ticket_hits": 193,
+    "stake": 4303800,
+    "return": 2498770,
+    "roi": 58.1,
+    "avg_payout": 6275
    },
    "quintiles_top_to_bottom": [
     {
-     "n": 2405,
-     "band_hits": 1817,
-     "band_rate": 75.6,
-     "chu_band": 1340,
-     "chu_rate": 55.7,
-     "manshu": 477,
-     "manshu_rate": 19.8,
-     "ticket_hits": 587,
-     "stake": 4329000,
-     "return": 3064060,
-     "roi": 70.8,
-     "avg_payout": 8209
+     "n": 2391,
+     "band_hits": 1805,
+     "band_rate": 75.5,
+     "chu_band": 1333,
+     "chu_rate": 55.8,
+     "manshu": 472,
+     "manshu_rate": 19.7,
+     "ticket_hits": 582,
+     "stake": 4303800,
+     "return": 3057900,
+     "roi": 71.1,
+     "avg_payout": 8169
     },
     {
-     "n": 2406,
-     "band_hits": 1559,
-     "band_rate": 64.8,
-     "chu_band": 1129,
-     "chu_rate": 46.9,
-     "manshu": 430,
+     "n": 2391,
+     "band_hits": 1545,
+     "band_rate": 64.6,
+     "chu_band": 1116,
+     "chu_rate": 46.7,
+     "manshu": 429,
      "manshu_rate": 17.9,
-     "ticket_hits": 471,
-     "stake": 4330800,
-     "return": 2696340,
-     "roi": 62.3,
-     "avg_payout": 7571
+     "ticket_hits": 468,
+     "stake": 4303800,
+     "return": 2740870,
+     "roi": 63.7,
+     "avg_payout": 7603
     },
     {
-     "n": 2405,
-     "band_hits": 1339,
-     "band_rate": 55.7,
-     "chu_band": 953,
-     "chu_rate": 39.6,
-     "manshu": 386,
-     "manshu_rate": 16.0,
-     "ticket_hits": 350,
-     "stake": 4329000,
-     "return": 3300520,
-     "roi": 76.2,
-     "avg_payout": 7055
+     "n": 2391,
+     "band_hits": 1323,
+     "band_rate": 55.3,
+     "chu_band": 943,
+     "chu_rate": 39.4,
+     "manshu": 380,
+     "manshu_rate": 15.9,
+     "ticket_hits": 349,
+     "stake": 4303800,
+     "return": 3191460,
+     "roi": 74.2,
+     "avg_payout": 6990
     },
     {
-     "n": 2406,
-     "band_hits": 1158,
-     "band_rate": 48.1,
-     "chu_band": 792,
-     "chu_rate": 32.9,
-     "manshu": 366,
+     "n": 2391,
+     "band_hits": 1157,
+     "band_rate": 48.4,
+     "chu_band": 793,
+     "chu_rate": 33.2,
+     "manshu": 364,
      "manshu_rate": 15.2,
      "ticket_hits": 278,
-     "stake": 4330800,
-     "return": 2719540,
-     "roi": 62.8,
-     "avg_payout": 7295
+     "stake": 4303800,
+     "return": 2784290,
+     "roi": 64.7,
+     "avg_payout": 7320
     },
     {
-     "n": 2406,
-     "band_hits": 944,
-     "band_rate": 39.2,
-     "chu_band": 665,
-     "chu_rate": 27.6,
+     "n": 2392,
+     "band_hits": 945,
+     "band_rate": 39.5,
+     "chu_band": 666,
+     "chu_rate": 27.8,
      "manshu": 279,
-     "manshu_rate": 11.6,
-     "ticket_hits": 192,
-     "stake": 4330800,
-     "return": 2510390,
+     "manshu_rate": 11.7,
+     "ticket_hits": 193,
+     "stake": 4305600,
+     "return": 2498770,
      "roi": 58.0,
-     "avg_payout": 6264
+     "avg_payout": 6277
     }
    ]
   },
   "venue_in_rates": {
    "桐生": {
-    "rate": 47.8,
+    "rate": 47.6,
     "n": 479
    },
    "戸田": {
@@ -403,8 +403,8 @@
     "n": 661
    },
    "江戸川": {
-    "rate": 47.6,
-    "n": 628
+    "rate": 46.9,
+    "n": 616
    },
    "平和島": {
     "rate": 47.1,
@@ -415,36 +415,36 @@
     "n": 552
    },
    "浜名湖": {
-    "rate": 55.8,
+    "rate": 55.1,
     "n": 468
    },
    "蒲郡": {
-    "rate": 62.0,
-    "n": 492
+    "rate": 62.3,
+    "n": 504
    },
    "常滑": {
-    "rate": 58.6,
-    "n": 636
+    "rate": 59.0,
+    "n": 624
    },
    "津": {
-    "rate": 58.8,
-    "n": 600
+    "rate": 59.2,
+    "n": 612
    },
    "三国": {
-    "rate": 51.2,
-    "n": 564
+    "rate": 50.9,
+    "n": 552
    },
    "びわこ": {
-    "rate": 56.9,
+    "rate": 56.1,
     "n": 624
    },
    "住之江": {
-    "rate": 61.9,
-    "n": 504
+    "rate": 61.8,
+    "n": 492
    },
    "尼崎": {
-    "rate": 61.0,
-    "n": 684
+    "rate": 60.8,
+    "n": 696
    },
    "鳴門": {
     "rate": 49.2,
@@ -455,36 +455,36 @@
     "n": 553
    },
    "児島": {
-    "rate": 49.8,
+    "rate": 50.4,
     "n": 468
    },
    "宮島": {
-    "rate": 61.6,
-    "n": 528
+    "rate": 61.2,
+    "n": 516
    },
    "徳山": {
-    "rate": 58.4,
-    "n": 618
+    "rate": 58.3,
+    "n": 606
    },
    "下関": {
-    "rate": 59.5,
-    "n": 588
+    "rate": 59.8,
+    "n": 600
    },
    "若松": {
-    "rate": 58.0,
+    "rate": 58.7,
     "n": 491
    },
    "芦屋": {
-    "rate": 64.3,
-    "n": 527
+    "rate": 64.0,
+    "n": 539
    },
    "福岡": {
     "rate": 57.2,
-    "n": 647
+    "n": 635
    },
    "唐津": {
-    "rate": 57.8,
-    "n": 576
+    "rate": 58.0,
+    "n": 588
    },
    "大村": {
     "rate": 66.7,
@@ -492,21 +492,13 @@
    }
   },
   "payout_distribution": {
-   "under_2000": 5211,
-   "2000_9990": 4879,
-   "10000plus": 1938
+   "under_2000": 5181,
+   "2000_9990": 4851,
+   "10000plus": 1924
   },
   "in_win_rate_all": 55.7
  },
  "parse_report": [
-  {
-   "date": "2026-09-22",
-   "kind": "B",
-   "races": 168,
-   "boats": 1008,
-   "races_not_6boats": 0,
-   "unparsed_boat_lines": 0
-  },
   {
    "date": "2026-09-23",
    "kind": "B",
@@ -1228,9 +1220,12 @@
    "unparsed_boat_lines": 0
   },
   {
-   "date": "2026-09-22",
-   "kind": "K",
-   "results": 156
+   "date": "2026-12-22",
+   "kind": "B",
+   "races": 144,
+   "boats": 864,
+   "races_not_6boats": 0,
+   "unparsed_boat_lines": 0
   },
   {
    "date": "2026-09-23",
@@ -1676,8 +1671,13 @@
    "date": "2026-12-20",
    "kind": "K",
    "results": 132
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "K",
+   "results": 144
   }
  ],
  "fetch_failures": [],
- "history_races_with_result": 13552
+ "history_races_with_result": 13492
 }
