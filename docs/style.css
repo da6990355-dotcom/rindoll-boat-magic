@@ -170,3 +170,17 @@ body{font-size:15px;line-height:1.6}
 .idx.hot .val{background:linear-gradient(90deg,#ff5a5a,#ffb84d,#ffe95a,#7dff6a,#4dc9ff,#b46aff,#ff5ad2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .idx.hot .bar i{background:linear-gradient(90deg,#ff5a5a,#ffb84d,#ffe95a,#7dff6a,#4dc9ff,#b46aff)}
 .idx.hot{border:1px solid #b46aff}
+
+/* すっきり版 2026-12-22 */
+body{font-size:13px}
+.card{padding:10px;margin:8px 0}
+.venue{font-size:16px}.deadline{font-size:13px}
+.idx .val{font-size:19px}.idx{padding:5px 2px}
+.boats{font-size:11px}.boats td{padding:4px 2px}
+.frame{width:19px;height:19px;line-height:19px;font-size:12px}
+.tickets{font-size:12px;padding:7px 9px;margin-top:6px}
+.pattern-label{font-size:13px;margin-top:8px}
+.fchip{width:27px;height:27px;font-size:16px}
+.flabel{font-size:10px}.fsep{font-size:14px}
+.formation-plain{font-size:12px}
+.formation-row{flex-wrap:nowrap;overflow:visible}

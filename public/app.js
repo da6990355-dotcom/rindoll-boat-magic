@@ -251,21 +251,17 @@ function formationHtml(f) {
     `<span class="formation-plain">${formationText(f.heads, f.seconds, f.thirds)}</span>`;
 }
 function chuFormation(r, post) {
-  // 中穴フォーメーション8点。2着と3着は同じ相手セット（例 14-124-124）。
-  // 頭・相手はモーター・伸び・出足・風・決まり手の複合スコアで選ぶ。
-  const outerHead = rankedBy(r, post, [2, 3, 4, 5, 6], headScore);
-  const outerSecond = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore);
-  const partners = [...new Set([1, outerSecond[0], outerSecond[1]])];
-  return {heads: [1, outerHead[0]], seconds: partners, thirds: partners};
+  // 中穴: 1号艇頭・相手3艇（例 1-456-456、6点）。
+  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore).slice(0, 3);
+  return {heads: [1], seconds: partners, thirds: partners};
 }
 function narrowChu(r, post) {
   const f = chuFormation(r, post);
   return formationExpand(f.heads, f.seconds, f.thirds);
 }
 function anaFormation(r, post) {
-  // 万舟フォーメーション9点。頭は3-6号艇を複合スコア上位3、
-  // 相手は複合スコア2-4位の3艇で2着3着共通（例 456-235-235）。
-  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 3);
+  // 穴: 外の1頭・相手3艇（例 4-156-156、6点）。
+  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 1);
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
   const partners = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).slice(1, 4);
   return {heads, seconds: partners, thirds: partners};
@@ -276,7 +272,7 @@ function narrowAna(r, post) {
 }
 function anaFormationWith1(r, post) {
   // 穴・1残り: 外頭でも1号艇が2・3着に残る形（外頭の44.6%）。
-  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 3);
+  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 1);
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
   const weak = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore);
   const partners = [1, weak[2], weak[3]];
@@ -381,21 +377,15 @@ function raceCard(r) {
     </div>
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
-    <div class="pattern-label${post ? " post-label" : ""}">${hot ? `パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}<div class="head-facts">${headFacts(r, chuFormation(r, post).heads, post)}</div></div>
+    <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${narrowAnaWith1(r, post).length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
+    <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}</div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}<div class="head-facts">${headFacts(r, anaFormation(r, post).heads, post)}</div></div>
-    <div class="tickets"><b>穴・1残り 3連単フォーメーション${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${formationHtml(anaFormationWith1(r, post))}</div>
+    <div class="tickets"><b>穴・万舟${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}</div>
+    <div class="tickets"><b>穴・1残り${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${formationHtml(anaFormationWith1(r, post))}</div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
-    <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
-    <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
-    ${ticketViewsHtml(r, "中穴・広め", chuT, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・広め 3連単${anaT.length}点</b><br>${ticketHtml(anaT)}</div>
-    ${ticketViewsHtml(r, "穴・広め", anaT, post, r.odds?.ana)}
-    </details>
     ${oddsHtml(r)}
-    <ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
-    ${post && r.reasons_post ? r.reasons_post.map(x => `<li>${esc(x)}</li>`).join("") : ""}</ul>
+    <details class="detail"><summary>根拠</summary><ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
+    ${post && r.reasons_post ? r.reasons_post.map(x => `<li>${esc(x)}</li>`).join("") : ""}</ul></details>
     <details class="detail"><summary>6艇詳細（選手特徴・モーター・ボート${post ? "・展示" : ""}）</summary>
       ${r.boats.map(boatDetail).join("")}
     </details>
