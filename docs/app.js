@@ -345,6 +345,10 @@ function oddsHtml(r) {
     <div class="odds-note">妙味＝モデル確率×オッズ×100（100が損益分岐）。モデル確率は過去検証で較正確認済み、妙味の有効性は未検証です。</div>
   </div>`;
 }
+function tiltNote(r) {
+  const up = r.boats.filter(b => b.frame >= 3 && b.post?.tilt !== undefined && b.post.tilt > -0.5);
+  return up.length ? ` <span class="muted">チルト上げ: ${up.map(b => b.frame + "号艇" + b.post.tilt).join("・")}</span>` : "";
+}
 function raceCard(r) {
   const e = eff(r);
   const hot = Math.max(e.chu, e.ana) >= 60;
@@ -381,7 +385,7 @@ function raceCard(r) {
     <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${narrowAnaWith1(r, post).length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
     <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}</div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}</div>
+    <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}</div>
     <div class="tickets"><b>穴・1残り${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${formationHtml(anaFormationWith1(r, post))}</div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     ${oddsHtml(r)}
@@ -420,7 +424,11 @@ function render() {
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
-  $("#meta").textContent = `${d.date}｜更新 ${d.generated_at_jst}｜展示後${d.post_count || 0}レース`;
+  const gen = new Date(d.generated_at_jst.replace(" JST", "").replace(" ", "T") + ":00+09:00");
+  const ageMin = Math.round((Date.now() - gen.getTime()) / 60000);
+  $("#meta").innerHTML = ageMin > 12
+    ? `<span style="color:#ff5a5a;font-weight:800">⚠️ 更新が止まっています（${ageMin}分前・${d.generated_at_jst}生成）。この表示で買わないでください</span>`
+    : `${d.date}｜更新 ${d.generated_at_jst}｜展示後${d.post_count || 0}レース`;
   const sel = $("#venueFilter");
   d.venues.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
   const bt = d.backtest_summary;
