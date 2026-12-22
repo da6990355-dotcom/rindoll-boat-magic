@@ -48,6 +48,11 @@ function ticketHtml(list) {
   return f.lines.map(t => `<span class="ticket-line">${t}</span>`).join("")
     + `<span class="ticket-note">フォーメーション${f.points}点</span>`;
 }
+
+function ticketHtmlExact(list) {
+  return list.map(t => `<span class="ticket-line">${t.join("-")}</span>`).join("");
+}
+
 function motorBadge(b) {
   const r = b.motor_2rate;
   if (r >= 45) return `<span class="motor hot">🔥${b.motor_no}・${r.toFixed(0)}%</span>`;
@@ -249,9 +254,9 @@ function raceCard(r) {
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="pattern-label">パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単${chuN.length}点</b><br>${ticketHtml(chuN)}</div>
+    <div class="tickets"><b>中穴・絞り 3連単${chuN.length}点</b><br>${ticketHtmlExact(chuN)}</div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・絞り 3連単${anaN.length}点</b><br>${ticketHtml(anaN)}</div>
+    <div class="tickets"><b>穴・絞り 3連単${anaN.length}点</b><br>${ticketHtmlExact(anaN)}</div>
     ${ticketViewsHtml(r, "穴・絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
