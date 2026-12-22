@@ -2,17 +2,18 @@ name: Update Rindoll Boat Magic
 on:
   schedule:
     - cron: "0 22 * * *"
-    - cron: "2-57/5 23 * * *"
-    - cron: "2-57/5 0-13 * * *"
+    - cron: "2 23 * * *"
+    - cron: "2 0-13 * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: boat-magic-update
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,18 +21,29 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install -r requirements.txt
-      - name: Generate / refresh data
-        run: |
-          TODAY=$(TZ=Asia/Tokyo date +%F)
-          if [ ! -f public/data.json ] || ! grep -q "\"date\": \"$TODAY\"" public/data.json; then
-            python3 src/update.py --date "$TODAY" --history-days 90 --warmup-days 10 --beforeinfo --odds
-          else
-            python3 src/update.py --beforeinfo-only --odds
-          fi
-      - name: Commit data
+      - name: Update loop (5 min interval inside one run)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data.json docs/
-          git diff --cached --quiet || git commit -m "Update boat data $(TZ=Asia/Tokyo date '+%F %H:%M JST')"
-          git push
+          UTC_HOUR=$(date -u +%H)
+          LOOP=0
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$UTC_HOUR" != "22" ]; then LOOP=1; fi
+          END=$((SECONDS + 3300))
+          while true; do
+            git pull --rebase origin main || git rebase --abort || true
+            TODAY=$(TZ=Asia/Tokyo date +%F)
+            if [ ! -f public/data.json ] || ! grep -q "\"date\": \"$TODAY\"" public/data.json; then
+              python3 src/update.py --date "$TODAY" --history-days 90 --warmup-days 10 --beforeinfo --odds || echo "generate failed, retry next loop"
+            else
+              python3 src/update.py --beforeinfo-only --odds || echo "refresh failed, retry next loop"
+            fi
+            git add public/data.json docs/
+            if ! git diff --cached --quiet; then
+              git commit -m "Update boat data $(TZ=Asia/Tokyo date '+%F %H:%M JST')"
+              git push || (git pull --rebase origin main && git push) || echo "push failed, retry next loop"
+            fi
+            if [ "$LOOP" != "1" ] || [ "$SECONDS" -ge "$END" ]; then break; fi
+            sleep 240
+          done
