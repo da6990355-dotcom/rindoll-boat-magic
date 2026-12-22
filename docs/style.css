@@ -118,3 +118,39 @@ td.ev-good{background:none;color:#4ade80;font-weight:800}
 .formation-plain{display:block;font-size:13px;color:var(--muted);letter-spacing:.1em}
 
 .post-label{color:#ff5a5a;font-weight:800}
+
+/* 見やすさ改善 2026-12-22 */
+body{font-size:15px;line-height:1.6}
+.card{padding:16px 14px;margin:14px 0;border-radius:16px}
+.venue{font-size:20px}
+.deadline{font-size:15px}
+.race-name{font-size:13px}
+.idx{padding:10px 2px}
+.idx .label{font-size:12px}
+.idx .val{font-size:26px}
+.boats{font-size:13px}
+.boats td{padding:7px 3px}
+.boats th{padding:5px 3px;font-size:12px}
+.boats td.kimarite{font-size:12px;line-height:1.45}
+.frame{width:24px;height:24px;line-height:24px;font-size:14px}
+.tickets{font-size:14px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pattern-label{font-size:15px;margin-top:14px}
+.head-facts{font-size:13px;line-height:1.65}
+.reasons{font-size:13px;line-height:1.75}
+.fchip{font-size:23px;padding:6px 11px}
+.flabel{font-size:12px}
+.formation-plain{font-size:14px}
+.tabs button{padding:13px 2px;font-size:15px;min-height:48px}
+.filters select{padding:11px;font-size:15px;min-height:48px}
+.check{font-size:14px;padding:10px 0}
+.help details{font-size:14px;line-height:1.8}
+.ticket-views summary{font-size:13px;padding:10px 0}
+.ticket-views li{font-size:13px;line-height:1.7;padding:8px 0}
+.meta{font-size:13px}
+.count{font-size:13px}
+@media (max-width:520px){
+  .boats th:nth-child(2),.boats td:nth-child(2),
+  .boats th:nth-child(3),.boats td:nth-child(3){display:none}
+  .card{padding:14px 10px}
+  .idx .val{font-size:23px}
+}
