@@ -2,14 +2,14 @@ name: Update Rindoll Boat Magic
 on:
   schedule:
     - cron: "0 22 * * *"
-    - cron: "*/30 23 * * *"
-    - cron: "*/20 0-11 * * *"
+    - cron: "*/5 23 * * *"
+    - cron: "*/5 0-13 * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: boat-magic-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
