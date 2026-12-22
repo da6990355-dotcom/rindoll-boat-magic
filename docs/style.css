@@ -166,3 +166,7 @@ body{font-size:15px;line-height:1.6}
   .fsep{font-size:16px}
   .formation-row{gap:4px}
 }
+
+.idx.hot .val{background:linear-gradient(90deg,#ff5a5a,#ffb84d,#ffe95a,#7dff6a,#4dc9ff,#b46aff,#ff5ad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx.hot .bar i{background:linear-gradient(90deg,#ff5a5a,#ffb84d,#ffe95a,#7dff6a,#4dc9ff,#b46aff)}
+.idx.hot{border:1px solid #b46aff}
