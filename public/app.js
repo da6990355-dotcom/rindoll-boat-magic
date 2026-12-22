@@ -127,7 +127,8 @@ function ticketViewText(r, t, post, oddsSet) {
     if (post && b.post?.nobi !== undefined) bits.push(`伸び推定${Math.round(b.post.nobi)}/100`);
     if (post && b.post?.deashi !== undefined) bits.push(`出足推定${Math.round(b.post.deashi)}/100`);
     if (post && b.post?.wind_adj) bits.push(`風補正${b.post.wind_adj > 0 ? "+" : ""}${b.post.wind_adj}`);
-    if (b.tags?.length) bits.push(b.tags[0]);
+    const tag = b.tags?.find(x => !x.startsWith("モーター"));
+    if (tag) bits.push(tag);
     return bits.join("・");
   };
   let text = `${b1.frame}号艇${esc(b1.name)}の${pattern}想定（${facts(b1)}）。` +
