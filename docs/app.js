@@ -124,6 +124,8 @@ function ticketViewText(r, t, post, oddsSet) {
     if (b.motor_2rate >= 40) bits.push(`モーター2連率${b.motor_2rate.toFixed(0)}%`);
     else if (b.motor_2rate < 25) bits.push(`モーター低調${b.motor_2rate.toFixed(0)}%`);
     if (post && b.post?.exhibit_rank) bits.push(`展示${b.post.exhibit_rank}位`);
+    if (post && b.post?.nobi !== undefined) bits.push(`伸び推定${Math.round(b.post.nobi)}/100`);
+    if (post && b.post?.deashi !== undefined) bits.push(`出足推定${Math.round(b.post.deashi)}/100`);
     if (post && b.post?.wind_adj) bits.push(`風補正${b.post.wind_adj > 0 ? "+" : ""}${b.post.wind_adj}`);
     if (b.tags?.length) bits.push(b.tags[0]);
     return bits.join("・");
