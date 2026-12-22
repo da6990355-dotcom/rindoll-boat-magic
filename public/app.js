@@ -127,6 +127,8 @@ function ticketViewText(r, t, post, oddsSet) {
     if (post && b.post?.nobi !== undefined) bits.push(`伸び推定${Math.round(b.post.nobi)}/100`);
     if (post && b.post?.deashi !== undefined) bits.push(`出足推定${Math.round(b.post.deashi)}/100`);
     if (post && b.post?.wind_adj) bits.push(`風補正${b.post.wind_adj > 0 ? "+" : ""}${b.post.wind_adj}`);
+    const xv = r.x_voices?.voices?.filter(x => x.frame === b.frame);
+    if (xv?.length) bits.push(`Xの声: ${xv.map(x => x.kind || "足評価").join("・")}`);
     const tag = b.tags?.find(x => !x.startsWith("モーター"));
     if (tag) bits.push(tag);
     return bits.join("・");
@@ -144,6 +146,14 @@ function ticketViewsHtml(r, label, tickets, post, oddsSet) {
     `<span class="tv-text">${ticketViewText(r, t, post, oddsSet)}</span></li>`).join("");
   return `<details class="ticket-views"><summary>${label}の見解（${tickets.length}点）</summary>` +
     `<ul>${rows}</ul></details>`;
+}
+
+
+function xVoicesHtml(r) {
+  const v = r.x_voices;
+  if (!v?.voices?.length) return "";
+  const rows = v.voices.map(x => `<li><span class="frame f${x.frame}">${x.frame}</span> ${esc(x.summary)}${x.kind ? `（${esc(x.kind)}）` : ""}</li>`).join("");
+  return `<div class="x-voices"><b>Xの声（足評価・未検証）</b>${v.fetched_at ? ` <span class="muted">${esc(v.fetched_at)}時点</span>` : ""}<ul>${rows}</ul></div>`;
 }
 
 function oddsHtml(r) {
@@ -192,6 +202,7 @@ function raceCard(r) {
       <div class="deadline">締切 ${r.deadline}</div>
     </div>
     ${weatherLine(r)}
+    ${xVoicesHtml(r)}
     <div class="indices">
       ${idxBox(post ? "中穴指数（展示後）" : "中穴指数（展示前）", e.chu, post ? r.indices_delta?.chu : undefined)}
       ${idxBox(post ? "穴指数（展示後）" : "穴指数（展示前）", e.ana, post ? r.indices_delta?.ana : undefined)}

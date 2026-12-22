@@ -544,6 +544,10 @@ def apply_beforeinfo(race, parsed, meta):
                          + _tail * _tail_coef[_course], -2.5, 2.5)
         post["wind_adj"] = round(wind_adj, 1)
         adj += wind_adj
+        # X voices (足評価コメント, 未検証, bounded ±2): data/x_voices.json
+        x_adj = clamp(b.get("x_adj") or 0, -2, 2)
+        post["x_adj_applied"] = x_adj
+        adj += x_adj
         adj = clamp(adj, -10, 10)
         b["ability_post"] = round(clamp(b["ability"] + adj), 1)
         b["strength_post"] = round(clamp(b["strength"] + adj), 1)
@@ -568,6 +572,7 @@ def apply_beforeinfo(race, parsed, meta):
         "ana": clamp(head_ms * 0.9, 0, 5.5) - clamp(tail_ms * 0.7, 0, 4.5)
                + clamp(cross_ms * 0.25, 0, 2) + wave_adj,
     }
+    race["weather_adj"] = weather_adj
     race_indices(race, race["venue_in_rate"] / 100, race["venue_sample"],
                  ability_key="ability_post", indices_key="indices_post",
                  weather_adj=weather_adj)
@@ -885,6 +890,50 @@ def evaluate(rows, key, ticket_key, band):
     return {"all": stats(rows), "top20": stats(top20), "top10": stats(top10),
             "bottom20": stats(bottom20), "quintiles_top_to_bottom": quint}
 
+
+X_VOICES = ROOT / "data" / "x_voices.json"
+def attach_x_voices(races, date_str):
+    """Merge X 足評価コメント (data/x_voices.json, manually curated from X
+    search near deadline; 未検証) into races. Per-boat x_adj = clamp(sum of
+    sentiment, -2, +2). Already-post races get strength/indices recomputed
+    by the delta vs the previously applied x_adj."""
+    try:
+        all_voices = json.loads(X_VOICES.read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+    day = all_voices.get(date_str) or {}
+    attached = 0
+    for race in races:
+        entry = day.get(f"{race['venue']}-{race['race_no']}")
+        if not entry or not entry.get("voices"):
+            continue
+        race["x_voices"] = entry
+        attached += 1
+        changed = False
+        for b in race["boats"]:
+            sentiment = sum(v.get("sentiment", 0) for v in entry["voices"]
+                            if v.get("frame") == b["frame"])
+            new_adj = clamp(sentiment, -2, 2)
+            b["x_adj"] = new_adj
+            post = b.get("post") or {}
+            if race.get("phase") == "post" and "strength_post" in b:
+                delta = new_adj - (post.get("x_adj_applied") or 0)
+                if delta:
+                    b["strength_post"] = round(clamp(b["strength_post"] + delta), 1)
+                    if "ability_post" in b:
+                        b["ability_post"] = round(clamp(b["ability_post"] + delta), 1)
+                    post["x_adj_applied"] = new_adj
+                    changed = True
+        if changed:
+            race_indices(race, race["venue_in_rate"] / 100, race["venue_sample"],
+                         ability_key="ability_post", indices_key="indices_post",
+                         weather_adj=race.get("weather_adj") or {})
+            race["indices_delta"] = {k: round(race["indices_post"][k] - race["indices"][k], 1)
+                                     for k in ("are", "chu", "ana")}
+            race["tickets_chu_post"] = tickets_chu(race, key="strength_post")
+            race["tickets_ana_post"] = tickets_ana(race, key="strength_post")
+    return attached
+
 def sync_docs():
     """GitHub Pages (branch /docs) copy of the public site."""
     import shutil
@@ -900,6 +949,7 @@ def beforeinfo_only(args):
     data_path = ROOT / "public" / "data.json"
     data = json.loads(data_path.read_text(encoding="utf-8"))
     target = dt.date.fromisoformat(data["date"])
+    attach_x_voices(data["races"], data["date"])
     summary = refresh_beforeinfo(data["races"], target,
                                  window_min=args.beforeinfo_window)
     if getattr(args, "odds", False):
@@ -1064,6 +1114,7 @@ def main():
         race.pop("_comp", None)
         for b in race["boats"]:
             b.pop("series_n", None)
+    attach_x_voices(target_races, str(target))
     beforeinfo_summary = None
     if args.beforeinfo:
         beforeinfo_summary = refresh_beforeinfo(
