@@ -156,6 +156,42 @@ function xVoicesHtml(r) {
   return `<div class="x-voices"><b>Xの声（足評価・未検証）</b>${v.fetched_at ? ` <span class="muted">${esc(v.fetched_at)}時点</span>` : ""}<ul>${rows}</ul></div>`;
 }
 
+
+function rankedFrames(r, post, frames) {
+  return r.boats.filter(b => !frames || frames.includes(b.frame))
+    .sort((a, b) => strengthOf(b, post) - strengthOf(a, post)).map(b => b.frame);
+}
+function narrowChu(r, post) {
+  // 絞り中穴6点: 2-4号艇上位3頭 x (頭-1-相手1位 / 1-頭-相手1位)
+  // 90日12,064R検証: 指数上位20%回収率 前半73.3%・後半71.8%（12点版68.3/80.2）
+  const out = [];
+  for (const h of rankedFrames(r, post, [2, 3, 4]).slice(0, 3)) {
+    const o = rankedFrames(r, post).filter(f => f !== h && f !== 1);
+    out.push([h, 1, o[0]], [1, h, o[0]]);
+  }
+  return [...new Map(out.map(t => [t.join("-"), t])).values()];
+}
+function narrowAna(r, post) {
+  // 絞り穴8点: 2-6号艇上位2頭 x 4点
+  // 90日検証: 指数上位20%回収率 前半71.9%・後半72.4%（18点版80.8/67.2）
+  const out = [];
+  for (const h of rankedFrames(r, post, [2, 3, 4, 5, 6]).slice(0, 2)) {
+    const o = rankedFrames(r, post).filter(f => f !== h && f !== 1);
+    out.push([h, o[0], o[1]], [h, o[0], o[2]], [h, o[1], o[0]], [h, 1, o[0]]);
+  }
+  return [...new Map(out.map(t => [t.join("-"), t])).values()];
+}
+function minsToDeadline(r) {
+  if (!DATA || DATA.date !== new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"})) return "";
+  const now = new Date(new Date().toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+  const [hh, mm] = String(r.deadline || "").split(":").map(Number);
+  if (isNaN(hh)) return "";
+  const diff = hh * 60 + mm - (now.getHours() * 60 + now.getMinutes());
+  if (diff < 0) return "（締切済み）";
+  if (diff === 0) return "（まもなく締切）";
+  return `（あと${diff}分）`;
+}
+
 function oddsHtml(r) {
   const o = r.odds;
   if (!o) return "";
@@ -195,11 +231,13 @@ function raceCard(r) {
     <td><b>${Math.round(post && b.strength_post !== undefined ? b.strength_post : b.strength)}/100</b></td></tr>`).join("");
   const chuT = post && r.tickets_chu_post ? r.tickets_chu_post : r.tickets_chu;
   const anaT = post && r.tickets_ana_post ? r.tickets_ana_post : r.tickets_ana;
+  const chuN = narrowChu(r, post);
+  const anaN = narrowAna(r, post);
   return `<article class="card ${hot ? "top" : ""}">
     <div class="card-head">
       <div><span class="venue">${esc(r.venue)} ${r.race_no}R</span>
       <span class="race-name">${esc(r.race_name)} ${r.distance}m</span> ${phaseBadge(r)}</div>
-      <div class="deadline">締切 ${r.deadline}</div>
+      <div class="deadline">締切 ${r.deadline}${minsToDeadline(r)}</div>
     </div>
     ${weatherLine(r)}
     ${xVoicesHtml(r)}
@@ -210,10 +248,17 @@ function raceCard(r) {
     </div>
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
-    <div class="tickets"><b>中穴買い目 3連単${chuT.length}点${post ? "（展示後）" : ""}</b><br>${ticketHtml(chuT)}</div>
-    ${ticketViewsHtml(r, "中穴買い目", chuT, post, r.odds?.chu)}
-    <div class="tickets"><b>穴買い目 3連単${anaT.length}点${post ? "（展示後）" : ""}</b><br>${ticketHtml(anaT)}</div>
-    ${ticketViewsHtml(r, "穴買い目", anaT, post, r.odds?.ana)}
+    <div class="pattern-label">パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）${post ? "・展示後" : ""}</div>
+    <div class="tickets"><b>中穴・絞り 3連単${chuN.length}点</b><br>${ticketHtml(chuN)}</div>
+    ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
+    <div class="tickets"><b>穴・絞り 3連単${anaN.length}点</b><br>${ticketHtml(anaN)}</div>
+    ${ticketViewsHtml(r, "穴・絞り", anaN, post, r.odds?.ana)}
+    <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
+    <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
+    ${ticketViewsHtml(r, "中穴・広め", chuT, post, r.odds?.chu)}
+    <div class="tickets"><b>穴・広め 3連単${anaT.length}点</b><br>${ticketHtml(anaT)}</div>
+    ${ticketViewsHtml(r, "穴・広め", anaT, post, r.odds?.ana)}
+    </details>
     ${oddsHtml(r)}
     <ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
     ${post && r.reasons_post ? r.reasons_post.map(x => `<li>${esc(x)}</li>`).join("") : ""}</ul>
