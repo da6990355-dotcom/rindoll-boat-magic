@@ -107,6 +107,42 @@ function boatDetail(b) {
     ${b.tags?.length ? `<div class="tags">${b.tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join("")}</div>` : ""}
   </div>`;
 }
+
+function strengthOf(b, post) {
+  return post && b.strength_post !== undefined ? b.strength_post : b.strength;
+}
+function ticketViewText(r, t, post, oddsSet) {
+  const byFrame = Object.fromEntries(r.boats.map(b => [b.frame, b]));
+  const ranked = [...r.boats].sort((a, b) => strengthOf(b, post) - strengthOf(a, post));
+  const rankOf = f => ranked.findIndex(b => b.frame === f) + 1;
+  const [b1, b2, b3] = t.map(f => byFrame[f]);
+  const course = (post && b1.post?.course) || b1.frame;
+  const pattern = {1: "イン逃げ", 2: "差し", 3: "まくり・まくり差し", 4: "まくり",
+                   5: "まくり差し", 6: "外からの一撃"}[course] || "先行";
+  const facts = b => {
+    const bits = [`強さ${Math.round(strengthOf(b, post))}/100・${rankOf(b.frame)}位`];
+    if (b.motor_2rate >= 40) bits.push(`モーター2連率${b.motor_2rate.toFixed(0)}%`);
+    else if (b.motor_2rate < 25) bits.push(`モーター低調${b.motor_2rate.toFixed(0)}%`);
+    if (post && b.post?.exhibit_rank) bits.push(`展示${b.post.exhibit_rank}位`);
+    if (post && b.post?.wind_adj) bits.push(`風補正${b.post.wind_adj > 0 ? "+" : ""}${b.post.wind_adj}`);
+    if (b.tags?.length) bits.push(b.tags[0]);
+    return bits.join("・");
+  };
+  let text = `${b1.frame}号艇${esc(b1.name)}の${pattern}想定（${facts(b1)}）。` +
+    `2着は${b2.frame}号艇${esc(b2.name)}（${facts(b2)}）、` +
+    `3着は${b3.frame}号艇${esc(b3.name)}（${facts(b3)}）。`;
+  const o = oddsSet?.tickets?.find(x => x.combo.join("-") === t.join("-"));
+  if (o?.odds) text += ` オッズ${o.odds.toFixed(1)}倍・妙味${o.myomi}/100。`;
+  return text;
+}
+function ticketViewsHtml(r, label, tickets, post, oddsSet) {
+  if (!tickets?.length) return "";
+  const rows = tickets.map(t => `<li><span class="tv-combo">${t.join("-")}</span>` +
+    `<span class="tv-text">${ticketViewText(r, t, post, oddsSet)}</span></li>`).join("");
+  return `<details class="ticket-views"><summary>${label}の見解（${tickets.length}点）</summary>` +
+    `<ul>${rows}</ul></details>`;
+}
+
 function oddsHtml(r) {
   const o = r.odds;
   if (!o) return "";
@@ -161,7 +197,9 @@ function raceCard(r) {
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="tickets"><b>中穴買い目 3連単${chuT.length}点${post ? "（展示後）" : ""}</b><br>${ticketHtml(chuT)}</div>
+    ${ticketViewsHtml(r, "中穴買い目", chuT, post, r.odds?.chu)}
     <div class="tickets"><b>穴買い目 3連単${anaT.length}点${post ? "（展示後）" : ""}</b><br>${ticketHtml(anaT)}</div>
+    ${ticketViewsHtml(r, "穴買い目", anaT, post, r.odds?.ana)}
     ${oddsHtml(r)}
     <ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
     ${post && r.reasons_post ? r.reasons_post.map(x => `<li>${esc(x)}</li>`).join("") : ""}</ul>

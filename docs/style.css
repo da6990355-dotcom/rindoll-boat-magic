@@ -84,3 +84,10 @@ td.ev-good{background:none;color:#4ade80;font-weight:800}
 .odds-note{color:var(--muted);font-size:11px;margin-top:4px}
 
 .ticket-note{display:block;font-size:11px;opacity:.75;margin-top:2px}
+
+.ticket-views{margin-top:6px}
+.ticket-views summary{cursor:pointer;color:var(--gold2);font-size:12px;font-weight:700;padding:6px 0}
+.ticket-views ul{list-style:none;margin:4px 0 8px;padding:0}
+.ticket-views li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.6}
+.tv-combo{flex:0 0 44px;font-weight:700;color:var(--gold2)}
+.tv-text{color:var(--muted)}
