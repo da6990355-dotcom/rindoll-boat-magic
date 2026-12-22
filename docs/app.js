@@ -291,8 +291,8 @@ function raceCard(r) {
     </div>
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
-    <div class="pattern-label">パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b><br><span class="formation">${formationText(...Object.values(chuFormation(r, post)))}</span></div>
+    <div class="pattern-label">${hot ? `パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
+    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br><span class="formation">${formationText(...Object.values(chuFormation(r, post)))}</span></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
     <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br><span class="formation">${formationText(...Object.values(anaFormation(r, post)))}</span></div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
