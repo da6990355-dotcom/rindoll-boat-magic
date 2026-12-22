@@ -29,7 +29,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           UTC_HOUR=$(date -u +%H)
           LOOP=0
-          if [ "$EVENT_NAME" = "schedule" ] && [ "$UTC_HOUR" != "22" ]; then LOOP=1; fi
+          if [ "$UTC_HOUR" != "22" ]; then LOOP=1; fi
           END=$((SECONDS + 3300))
           while true; do
             git pull --rebase origin main || git rebase --abort || true
