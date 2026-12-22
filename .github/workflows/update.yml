@@ -1,0 +1,37 @@
+name: Update Rindoll Boat Magic
+on:
+  schedule:
+    - cron: "0 22 * * *"
+    - cron: "*/30 23 * * *"
+    - cron: "*/20 0-11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: boat-magic-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Generate / refresh data
+        run: |
+          TODAY=$(TZ=Asia/Tokyo date +%F)
+          if [ ! -f public/data.json ] || ! grep -q "\"date\": \"$TODAY\"" public/data.json; then
+            python3 src/update.py --date "$TODAY" --history-days 90 --warmup-days 10 --beforeinfo --odds
+          else
+            python3 src/update.py --beforeinfo-only --odds
+          fi
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data.json docs/
+          git diff --cached --quiet || git commit -m "Update boat data $(TZ=Asia/Tokyo date '+%F %H:%M JST')"
+          git push
