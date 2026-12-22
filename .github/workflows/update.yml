@@ -2,8 +2,8 @@ name: Update Rindoll Boat Magic
 on:
   schedule:
     - cron: "0 22 * * *"
-    - cron: "*/5 23 * * *"
-    - cron: "*/5 0-13 * * *"
+    - cron: "2-57/5 23 * * *"
+    - cron: "2-57/5 0-13 * * *"
   workflow_dispatch:
 permissions:
   contents: write
