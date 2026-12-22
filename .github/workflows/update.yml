@@ -9,7 +9,7 @@ permissions:
   contents: write
 concurrency:
   group: boat-magic-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
           UTC_HOUR=$(date -u +%H)
           LOOP=0
           if [ "$UTC_HOUR" != "22" ]; then LOOP=1; fi
-          END=$((SECONDS + 3300))
+          END=$((SECONDS + 3000))
           while true; do
             git pull --rebase origin main || git rebase --abort || true
             TODAY=$(TZ=Asia/Tokyo date +%F)
