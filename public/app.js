@@ -208,6 +208,13 @@ function formationExpand(heads, seconds, thirds) {
 }
 const formationText = (heads, seconds, thirds) =>
   [heads, seconds, thirds].map(a => [...a].sort((x, y) => x - y).join("")).join("-");
+function formationHtml(f) {
+  const group = (label, arr) => `<span class="fgroup"><span class="flabel">${label}</span>` +
+    [...arr].sort((x, y) => x - y).map(n => `<span class="frame f${n} fchip">${n}</span>`).join("") + `</span>`;
+  return `<span class="formation-row">${group("1着", f.heads)}<span class="fsep">－</span>` +
+    `${group("2着", f.seconds)}<span class="fsep">－</span>${group("3着", f.thirds)}</span>` +
+    `<span class="formation-plain">${formationText(f.heads, f.seconds, f.thirds)}</span>`;
+}
 function chuFormation(r, post) {
   // 中穴フォーメーション7点: 1号艇と外艇1位を頭、2着は1+外艇上位2、
   // 3着は外艇上位3。90日12,064R検証（中穴指数60以上）:
@@ -326,9 +333,9 @@ function raceCard(r) {
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="pattern-label">${hot ? `パターンA 絞り（中穴${chuN.length}点＋穴${anaN.length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br><span class="formation">${formationText(...Object.values(chuFormation(r, post)))}</span><div class="head-facts">${headFacts(r, chuFormation(r, post).heads)}</div></div>
+    <div class="tickets"><b>中穴・絞り 3連単フォーメーション${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}<div class="head-facts">${headFacts(r, chuFormation(r, post).heads)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br><span class="formation">${formationText(...Object.values(anaFormation(r, post)))}</span><div class="head-facts">${headFacts(r, anaFormation(r, post).heads)}</div></div>
+    <div class="tickets"><b>穴・万舟絞り 3連単フォーメーション${anaN.length}点</b> <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}<div class="head-facts">${headFacts(r, anaFormation(r, post).heads)}</div></div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     <details class="ticket-views"><summary>パターンB 広め（中穴${chuT.length}点＋穴${anaT.length}点）</summary>
     <div class="tickets"><b>中穴・広め 3連単${chuT.length}点</b><br>${ticketHtml(chuT)}</div>
