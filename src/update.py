@@ -801,7 +801,10 @@ def refresh_odds(races, target, window_min=35, force=False, now=None):
         if mins_to < -5:
             odds_mod.mark_final(target, race["venue_code"], race["race_no"])
         attach_odds(race, parsed, meta)
-        append_snapshot_log(race, target, kind="odds")
+        # Log odds once per race, inside 10 min to deadline (near-final odds
+        # for 妙味 validation; earlier snapshots only bloat the log).
+        if mins_to <= 10:
+            append_snapshot_log(race, target, kind="odds")
         summary["ok"] += 1
         print(f"  odds {race['venue']}{race['race_no']}R 締切{race['deadline']} "
               f"更新{parsed['updated_text']} 中穴妙味{race['odds']['chu']['ev_per_100yen']} "
@@ -810,26 +813,41 @@ def refresh_odds(races, target, window_min=35, force=False, now=None):
     return summary
 
 # ---------- 展示後/オッズ snapshot log (for later validation) ----------
-POST_LOG = ROOT / "data" / "post_log.jsonl"
+# NOTE: the log must live under docs/. The update workflow commits only
+# public/data.json and docs/ and hard-resets to origin/main every loop, so
+# appends under data/ were discarded each run and the log never accumulated
+# in the repo (stuck at 2026-12-22 10:36, 51 rows, found 2026-12-23).
+POST_LOG = ROOT / "docs" / "post_log.jsonl"
+POST_LOG_KEEP_DAYS = 30
 _logged_keys = None
 
 def append_snapshot_log(race, target, kind):
-    """Append one JSON line per (date, venue, race, kind, fetch time) with
-    pre/post indices, exhibit data and odds EV summary. Join later with K
-    results to validate 展示後 indices and 妙味. Deduped within the file."""
+    """Append one JSON line per (date, venue, race, kind) with pre/post
+    indices, exhibit data and odds EV summary. Join later with K results
+    to validate 展示後 indices and 妙味. Deduped within the file; rows
+    older than POST_LOG_KEEP_DAYS are pruned on first append of a run."""
     global _logged_keys
     if _logged_keys is None:
         _logged_keys = set()
         if POST_LOG.exists():
+            cutoff = str(target - dt.timedelta(days=POST_LOG_KEEP_DAYS))
+            kept, pruned = [], 0
             for line in POST_LOG.read_text(encoding="utf-8").splitlines():
                 try:
                     rec = json.loads(line)
-                    _logged_keys.add(rec.get("_key"))
                 except Exception:
-                    pass
+                    continue
+                if str(rec.get("date") or "") < cutoff:
+                    pruned += 1
+                    continue
+                kept.append(line)
+                _logged_keys.add(rec.get("_key"))
+            if pruned:
+                POST_LOG.write_text("\n".join(kept) + ("\n" if kept else ""),
+                                    encoding="utf-8")
     fetched = (race.get("beforeinfo") or {}).get("fetched_at_jst") if kind == "post" \
         else (race.get("odds") or {}).get("fetched_at_jst")
-    key = f"{target}_{race['venue_code']:02d}_{race['race_no']:02d}_{kind}_{fetched}"
+    key = f"{target}_{race['venue_code']:02d}_{race['race_no']:02d}_{kind}"
     if key in _logged_keys:
         return
     _logged_keys.add(key)
@@ -852,8 +870,9 @@ def append_snapshot_log(race, target, kind):
                      for b in race["boats"]],
            "weather": (race.get("beforeinfo") or {}).get("weather")}
     if race.get("odds"):
+        # combos (120 odds) omitted: EV/verdict summary is enough for 妙味
+        # validation and keeps the log ~1MB/day instead of growing unbounded.
         rec["odds"] = {"updated_text": race["odds"].get("updated_text"),
-                       "combos": race["odds"].get("combos"),
                        "chu_ev": race["odds"]["chu"]["ev_per_100yen"],
                        "ana_ev": race["odds"]["ana"]["ev_per_100yen"],
                        "chu_verdict": race["odds"]["chu"]["verdict"],
