@@ -265,8 +265,8 @@ function attackScore(b, post) {
   // 展開: その艇が攻める力。決まり手実績+伸び/出足+モーター+風
   const kw = b.player?.kimarite_wins || {};
   const wins = b.player?.wins || 0;
-  const makuri = wins ? ((kw["まくり"]||0)+(kw["まくり差し"]||0)) / wins : 0.3;
-  const sashi = wins ? ((kw["差し"]||0)+(kw["まくり差し"]||0)) / wins : 0.3;
+  const makuri = ((kw["まくり"]||0)+(kw["まくり差し"]||0) + 1.5) / (wins + 5);
+  const sashi = ((kw["差し"]||0)+(kw["まくり差し"]||0) + 1.5) / (wins + 5);
   const fit = b.frame === 2 ? sashi : makuri;
   let v = strengthOf(b, post) * 0.45 + b.motor_score * 0.2 + fit * 60 + {2:15,3:12,4:10,5:5,6:3}[b.frame] * 0.6;
   if (post && b.post?.nobi !== undefined) v += (b.post.nobi - 50) * 0.25 + ((b.post.deashi ?? 50) - 50) * 0.15;
