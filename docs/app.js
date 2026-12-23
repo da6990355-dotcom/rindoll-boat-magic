@@ -201,17 +201,17 @@ function secondScore(b, post) {
   // 2着選び: 出足・ST・決まり手適性・モーター
   const st = b.player?.avg_st ? Math.max(0, Math.min(100, (0.22 - b.player.avg_st) * 500)) : 50;
   if (post && b.post?.deashi !== undefined) {
-    return b.post.deashi * 0.35 + st * 0.2 + styleScore(b) * 0.2 + b.motor_score * 0.25;
+    return strengthOf(b, post) * 0.4 + b.post.deashi * 0.25 + st * 0.15 + styleScore(b) * 0.1 + b.motor_score * 0.1;
   }
-  return st * 0.3 + styleScore(b) * 0.3 + b.motor_score * 0.4;
+  return strengthOf(b, post) * 0.5 + st * 0.2 + styleScore(b) * 0.15 + b.motor_score * 0.15;
 }
 function thirdScore(b, post) {
   // 3着選び: 3着内安定率 + モーター + 伸び
   const top3 = b.player?.top3_rate ?? 50;
   if (post && b.post?.nobi !== undefined) {
-    return top3 * 0.4 + b.motor_score * 0.3 + b.post.nobi * 0.3;
+    return strengthOf(b, post) * 0.4 + top3 * 0.25 + b.motor_score * 0.15 + b.post.nobi * 0.2;
   }
-  return top3 * 0.5 + b.motor_score * 0.5;
+  return strengthOf(b, post) * 0.5 + top3 * 0.3 + b.motor_score * 0.2;
 }
 function rankedBy(r, post, frames, scoreFn) {
   return r.boats.filter(b => !frames || frames.includes(b.frame))
