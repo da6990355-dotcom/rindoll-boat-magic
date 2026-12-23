@@ -2,7 +2,7 @@
  "site": "Rindoll Boat Magic",
  "version": "v4",
  "date": "2026-12-24",
- "generated_at_jst": "2026-12-24 08:00 JST",
+ "generated_at_jst": "2026-12-24 08:05 JST",
  "source": "BOAT RACE公式ダウンロード由来 番組表・競走成績 (www1.mbrace.or.jp) + 公式直前情報 (boatrace.jp)",
  "note": "統計モデル指数（90日12,064Rで学習・前後半検証済み、AI指数とは名乗りません）。展示前=番組表ベース、展示後=直前情報で補正（未検証）。オッズ連携あり（締切近接レースのみ、妙味は未検証）。数値はすべて○/100（50=中央値レース）。",
  "venues": [
@@ -24,9 +24,9 @@
  "race_count": 168,
  "post_count": 0,
  "beforeinfo_summary": {
-  "attempted": 0,
+  "attempted": 1,
   "post": 0,
-  "pre_only": 0,
+  "pre_only": 1,
   "errors": []
  },
  "odds_summary": {
@@ -163,7 +163,19 @@
      "strength": 67.7,
      "ability": 66.0,
      "motor_score": 0.0,
-     "boat_score": 38.6
+     "boat_score": 38.6,
+     "post": {
+      "weight_kg": 52.4,
+      "exhibit_time": null,
+      "tilt": -0.5,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 2,
@@ -221,7 +233,19 @@
      "strength": 30.6,
      "ability": 28.3,
      "motor_score": 31.1,
-     "boat_score": 49.0
+     "boat_score": 49.0,
+     "post": {
+      "weight_kg": 54.2,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 3,
@@ -278,7 +302,19 @@
      "strength": 33.2,
      "ability": 31.8,
      "motor_score": 36.6,
-     "boat_score": 34.5
+     "boat_score": 34.5,
+     "post": {
+      "weight_kg": 53.0,
+      "exhibit_time": null,
+      "tilt": -0.5,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 4,
@@ -333,7 +369,23 @@
      "strength": 25.3,
      "ability": 24.3,
      "motor_score": 36.0,
-     "boat_score": 53.9
+     "boat_score": 53.9,
+     "post": {
+      "weight_kg": 55.7,
+      "exhibit_time": null,
+      "tilt": -0.5,
+      "propeller_new": false,
+      "parts_exchange": [
+       "ピストン×２",
+       "リング×２",
+       "シリンダ"
+      ],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 5,
@@ -389,7 +441,19 @@
      "strength": 40.6,
      "ability": 41.1,
      "motor_score": 54.6,
-     "boat_score": 48.7
+     "boat_score": 48.7,
+     "post": {
+      "weight_kg": 52.0,
+      "exhibit_time": null,
+      "tilt": -0.5,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 6,
@@ -450,7 +514,19 @@
      "strength": 37.0,
      "ability": 38.2,
      "motor_score": 42.7,
-     "boat_score": 40.6
+     "boat_score": 40.6,
+     "post": {
+      "weight_kg": 55.1,
+      "exhibit_time": null,
+      "tilt": -0.5,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     }
    ],
    "venue_in_rate": 58.5,
@@ -635,7 +711,28 @@
     "実力差（最大-最小）は42ポイント",
     "モーター2連率最高は5号艇 36.8%"
    ],
-   "phase": "pre"
+   "phase": "pre",
+   "beforeinfo": {
+    "fetched_at_jst": "2026-12-24 08:05 JST",
+    "weather": {
+     "as_of": "8:00現在",
+     "temp_c": 7.0,
+     "wind_ms": 3.0,
+     "water_temp_c": 11.0,
+     "wave_cm": 3.0,
+     "condition": "晴",
+     "wind_code": 14,
+     "direction_code": 12,
+     "wind_kind": "向かい風",
+     "wind_compass": "南西",
+     "tailwind_factor": 0.0,
+     "headwind_factor": 0.92,
+     "crosswind_factor": 0.38,
+     "crosswind_toward_stand": false
+    },
+    "has_exhibit": false,
+    "has_start_exhibition": false
+   }
   },
   {
    "date": "2026-12-24",
