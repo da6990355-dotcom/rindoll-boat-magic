@@ -260,10 +260,41 @@ function narrowChu(r, post) {
   const f = chuFormation(r, post);
   return formationExpand(f.heads, f.seconds, f.thirds);
 }
+
+function attackScore(b, post) {
+  // 展開: その艇が攻める力。決まり手実績+伸び/出足+モーター+風
+  const kw = b.player?.kimarite_wins || {};
+  const wins = b.player?.wins || 0;
+  const makuri = wins ? ((kw["まくり"]||0)+(kw["まくり差し"]||0)) / wins : 0.3;
+  const sashi = wins ? ((kw["差し"]||0)+(kw["まくり差し"]||0)) / wins : 0.3;
+  const fit = b.frame === 2 ? sashi : makuri;
+  let v = strengthOf(b, post) * 0.45 + b.motor_score * 0.2 + fit * 60 + {2:15,3:12,4:10,5:5,6:3}[b.frame] * 0.6;
+  if (post && b.post?.nobi !== undefined) v += (b.post.nobi - 50) * 0.25 + ((b.post.deashi ?? 50) - 50) * 0.15;
+  if (post && b.post?.wind_adj) v += b.post.wind_adj * 2;
+  if (post && b.post?.tilt !== undefined && b.frame >= 3) v += Math.max(0, b.post.tilt + 0.5) * 4;
+  return v;
+}
+function scenario(r, post) {
+  const boats = Object.fromEntries(r.boats.map(b => [b.frame, b]));
+  const attackers = [2,3,4,5,6].map(f => ({f, s: attackScore(boats[f], post)})).sort((a,b)=>b.s-a.s);
+  const a = attackers[0];
+  const kind = a.f === 2 ? "差し" : (a.f === 3 ? "まくり差し" : "まくり");
+  const inside = [1,2,3,4,5,6].filter(f => f < a.f);
+  const escape = strengthOf(boats[1], post) + (post && boats[1].post?.deashi !== undefined ? (boats[1].post.deashi-50)*0.2 : 0);
+  return {head: a.f, kind, inside, escapeStrong: escape >= a.s};
+}
+function scenarioText(r, post) {
+  const sc = scenario(r, post);
+  const b = r.boats.find(x => x.frame === sc.head);
+  const insideText = sc.inside.length ? `内側${sc.inside.join("・")}号艇が残る展開` : "インが残る展開";
+  return `展開予想: ${sc.head}号艇${esc(b.name)}の${sc.kind}攻め／${insideText}${sc.escapeStrong ? "／1号艇の逃げも強い" : ""}`;
+}
 function anaFormation(r, post) {
   // 穴: 外の1頭・相手3艇（例 4-156-156、6点）。
-  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 1);
-  const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
+  const sc = scenario(r, post);
+  const heads = [sc.head];
+  const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2 +
+    (sc.inside.includes(b.frame) ? 8 : 0);
   const partners = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(1, 4);
   return {heads, seconds: partners, thirds: partners};
 }
@@ -273,10 +304,10 @@ function narrowAna(r, post) {
 }
 function anaFormationWith1(r, post) {
   // 穴・1残り: 外頭でも1号艇が2・3着に残る形（外頭の44.6%）。
-  const heads = rankedBy(r, post, [3, 4, 5, 6], headScore).slice(0, 1);
+  const heads = [scenario(r, post).head];
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
-  const weak = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore);
-  const partners = [1, ...weak.filter(f => f !== heads[0]).slice(2, 4)];
+  const ranked = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]);
+  const partners = [1, ranked[0], ranked[2]];
   return {heads, seconds: partners, thirds: partners};
 }
 function narrowAnaWith1(r, post) {
@@ -391,7 +422,7 @@ function raceCard(r) {
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
     <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${narrowAnaWith1(r, post).length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, 1, post)}</div>
+    <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, 1, post)}<div class="muted" style="font-size:11px">${scenarioText(r, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
     <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${formationHtml(anaFormation(r, post))}${headReason(r, anaFormation(r, post).heads[0], post)}</div>
     <div class="tickets"><b>穴・1残り${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${formationHtml(anaFormationWith1(r, post))}</div>
