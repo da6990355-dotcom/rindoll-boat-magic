@@ -276,7 +276,7 @@ function attackScore(b, post) {
 }
 function scenario(r, post) {
   const boats = Object.fromEntries(r.boats.map(b => [b.frame, b]));
-  const attackers = [2,3,4,5,6].map(f => ({f, s: attackScore(boats[f], post)})).sort((a,b)=>b.s-a.s);
+  const attackers = [2,3,4,5,6].map(f => ({f, s: attackScore(boats[f], post) + strengthOf(boats[f], post) * 0.5})).sort((a,b)=>b.s-a.s);
   const a = attackers[0];
   const kind = a.f === 2 ? "差し" : (a.f === 3 ? "まくり差し" : "まくり");
   const inside = [1,2,3,4,5,6].filter(f => f < a.f);
@@ -295,7 +295,7 @@ function anaFormation(r, post) {
   const heads = [sc.head];
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2 +
     (sc.inside.includes(b.frame) ? 8 : 0);
-  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(1, 4);
+  const partners = rankedBy(r, post, [1, 2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(0, 3);
   return {heads, seconds: partners, thirds: partners};
 }
 function narrowAna(r, post) {
