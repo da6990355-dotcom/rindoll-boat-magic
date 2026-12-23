@@ -29,7 +29,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           UTC_HOUR=$(date -u +%H)
           LOOP=0
-          if [ "$UTC_HOUR" != "22" ]; then LOOP=1; fi
+          LOOP=1
           END=$((SECONDS + 3000))
           while true; do
             git fetch origin main
