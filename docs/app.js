@@ -253,8 +253,7 @@ function formationHtml(f) {
 }
 function chuFormation(r, post) {
   // 中穴: 1号艇頭・相手3艇（例 1-456-456、6点）。
-  // 相手は3着安定度込みのthirdScore（90日12,064R検証: 回収率75.2%→77.2%、前後半とも改善）。
-  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], thirdScore).slice(0, 3);
+  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore).slice(0, 3);
   return {heads: [1], seconds: partners, thirds: partners};
 }
 function narrowChu(r, post) {
@@ -269,9 +268,9 @@ function attackScore(b, post) {
   const makuri = ((kw["まくり"]||0)+(kw["まくり差し"]||0) + 1.5) / (wins + 5);
   const sashi = ((kw["差し"]||0)+(kw["まくり差し"]||0) + 1.5) / (wins + 5);
   const fit = b.frame === 2 ? sashi : makuri;
-  // 決まり手率の重みは半分、コース別1着率の事前値は3倍
-  // （90日12,064R検証: 穴回収率62.4%→70.4%、穴1残り62.3%→74.5%、前後半とも改善）。
-  let v = strengthOf(b, post) * 0.45 + b.motor_score * 0.2 + fit * 30 + {2:15,3:12,4:10,5:5,6:3}[b.frame] * 1.8;
+  let v = strengthOf(b, post) * 0.45 + b.motor_score * 0.2 + fit * 60 + {2:15,3:12,4:10,5:5,6:3}[b.frame] * 0.6;
+  const st = post && b.post?.start_st !== undefined ? b.post.start_st : b.player?.avg_st;
+  if (st) v += (0.16 - st) * 120;
   if (post && b.post?.nobi !== undefined) v += (b.post.nobi - 50) * 0.25 + ((b.post.deashi ?? 50) - 50) * 0.15;
   if (post && b.post?.wind_adj) v += b.post.wind_adj * 2;
   if (post && b.post?.tilt !== undefined && b.frame >= 3) v += Math.max(0, b.post.tilt + 0.5) * 4;
@@ -296,8 +295,19 @@ function anaFormation(r, post) {
   // 穴: 外の1頭・相手3艇（例 4-156-156、6点）。
   const sc = scenario(r, post);
   const heads = [sc.head];
-  const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2 +
-    (sc.inside.includes(b.frame) ? 4 : 0);
+  const partnerScore = (b, p) => {
+    let v = (secondScore(b, p) + thirdScore(b, p)) / 2;
+    if (sc.kind === "まくり") {
+      if (b.frame === sc.head + 1) v += 14; // まくりに乗る隣
+      if (b.frame === 1) v -= 10; // 1は飛ばされる
+      if (sc.inside.includes(b.frame) && b.frame > 1) v += 6;
+    } else if (sc.kind === "まくり差し") {
+      if (b.frame === 1) v += 16; // 1残し本線
+    } else { // 差し
+      if (b.frame === 1) v += 16;
+    }
+    return v;
+  };
   const partners = rankedBy(r, post, [1, 2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(0, 3);
   return {heads, seconds: partners, thirds: partners};
 }
@@ -310,8 +320,7 @@ function anaFormationWith1(r, post) {
   const heads = [scenario(r, post).head];
   const partnerScore = (b, p) => (secondScore(b, p) + thirdScore(b, p)) / 2;
   const ranked = rankedBy(r, post, [2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]);
-  // 相手は1号艇＋2・3番手（最上位外艇を外す方が検証回収率が高い）。
-  const partners = [1, ranked[1], ranked[2]];
+  const partners = [1, ranked[0], ranked[2]];
   return {heads, seconds: partners, thirds: partners};
 }
 function narrowAnaWith1(r, post) {
@@ -321,7 +330,7 @@ function narrowAnaWith1(r, post) {
 function anaNote(r, post) {
   const v = eff(r).ana;
   if (v >= 65) return "穴指数65以上・万舟狙い本命級";
-  if (v >= 60) return "穴指数60以上・万舟狙い目（90日検証回収率72.6%）";
+  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率73〜83%）";
   if (v >= 55) return "穴指数55以上・狙い可";
   return "穴指数55未満・参考表示（検証では回収率が下がる）";
 }
