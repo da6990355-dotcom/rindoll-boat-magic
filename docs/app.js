@@ -319,7 +319,7 @@ function narrowAna(r, post) {
   const f = anaFormation(r, post);
   const all = formationExpand(f.heads, f.seconds, f.thirds);
   const odds = r.odds?.combos;
-  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 30) : all;
+  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 100) : all;
 }
 function anaFormationWith1(r, post) {
   // 穴・1残り: 外頭でも1号艇が2・3着に残る形（外頭の44.6%）。
@@ -333,10 +333,10 @@ function narrowAnaWith1(r, post) {
   const f = anaFormationWith1(r, post);
   const all = formationExpand(f.heads, f.seconds, f.thirds);
   const odds = r.odds?.combos;
-  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 30) : all;
+  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 100) : all;
 }
 function anaNote(r, post) {
-  return r.odds?.combos ? "30倍以上だけ表示" : "オッズ取得前";
+  return r.odds?.combos ? "100倍以上だけ表示" : "オッズ取得前";
 }
 function minsToDeadline(r) {
   if (!DATA || DATA.date !== new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"})) return "";
@@ -447,8 +447,8 @@ function raceCard(r) {
     ${rankBadge(r)} <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${narrowAnaWith1(r, post).length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
     <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, chuFormation(r, post).heads[0], post)}<div class="muted" style="font-size:11px">${scenarioText(r, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${anaN.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || "30倍以上なし"}${headReason(r, anaFormation(r, post).heads[0], post)}</div>
-    <div class="tickets"><b>穴・1残り${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${narrowAnaWith1(r, post).map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || "30倍以上なし"}</div>
+    <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${anaN.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || "100倍以上なし"}${headReason(r, anaFormation(r, post).heads[0], post)}</div>
+    <div class="tickets"><b>穴・1残り${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${narrowAnaWith1(r, post).map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || "100倍以上なし"}</div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     ${oddsHtml(r)}
     <details class="detail"><summary>根拠</summary><ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
