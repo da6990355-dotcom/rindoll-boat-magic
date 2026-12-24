@@ -316,7 +316,9 @@ function anaFormation(r, post) {
 }
 function narrowAna(r, post) {
   const f = anaFormation(r, post);
-  return formationExpand(f.heads, f.seconds, f.thirds);
+  const all = formationExpand(f.heads, f.seconds, f.thirds);
+  const odds = r.odds?.combos;
+  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 30) : all;
 }
 function anaFormationWith1(r, post) {
   // 穴・1残り: 外頭でも1号艇が2・3着に残る形（外頭の44.6%）。
@@ -328,20 +330,12 @@ function anaFormationWith1(r, post) {
 }
 function narrowAnaWith1(r, post) {
   const f = anaFormationWith1(r, post);
-  return formationExpand(f.heads, f.seconds, f.thirds);
+  const all = formationExpand(f.heads, f.seconds, f.thirds);
+  const odds = r.odds?.combos;
+  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 30) : all;
 }
 function anaNote(r, post) {
-  const combos = narrowAna(r, post).map(c => c.join("-"));
-  const priced = (r.odds?.ana?.tickets || []).filter(t => combos.includes(t.combo.join("-")));
-  if (priced.length) {
-    const min = Math.min(...priced.map(t => t.odds));
-    if (min < 10) return `オッズ最低${min.toFixed(1)}倍・穴になっていないので見送り`;
-  }
-  const v = eff(r).ana;
-  if (v >= 65) return "穴指数65以上・万舟狙い本命級";
-  if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率73〜83%）";
-  if (v >= 55) return "穴指数55以上・狙い可";
-  return "穴指数55未満・参考表示（検証では回収率が下がる）";
+  return r.odds?.combos ? "30倍以上だけ表示" : "オッズ取得前";
 }
 function minsToDeadline(r) {
   if (!DATA || DATA.date !== new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"})) return "";
