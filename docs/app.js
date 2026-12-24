@@ -505,7 +505,21 @@ function render() {
     return `<div class="card"><b style="font-size:17px">${esc(v)}</b> <span class="muted">本日 的中${h2}/${fin2.length}R 回収率${roi2}%</span><br>${cells}</div>`;
   }).join("");
   $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
-  $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
+  if (sortKey === "result") {
+    $("#list").innerHTML = races.map(r => {
+      const post = r.phase === "post";
+      const cs = [chuFormation(r,post),anaFormation(r,post),anaFormationWith1(r,post)].flatMap(f=>formationExpand(f.heads,f.seconds,f.thirds).map(c=>c.join("-")));
+      const hitR = cs.includes(r.result.combo.join("-"));
+      const diff = (hitR ? r.result.payout3 : 0) - 1800;
+      return `<div class="card" style="padding:8px 12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center">
+        <span><b>${esc(r.venue)} ${r.race_no}R</b> <span class="muted">${r.deadline}</span><br>
+        <b style="font-size:17px">${r.result.combo.join("-")}</b> 払戻 ${r.result.payout3.toLocaleString()}円</span>
+        <span style="text-align:right"><b style="color:${hitR ? "#3ecf6e" : "#e05252"}">${hitR ? "的中🎯" : "不的中"}</b><br>
+        <span style="color:${diff >= 0 ? "#3ecf6e" : "#e05252"};font-weight:800">${diff >= 0 ? "+" : ""}${diff.toLocaleString()}円</span></span></div>`;
+    }).join("") || "<p>確定済みレースはまだありません。</p>";
+  } else {
+    $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
+  }
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
