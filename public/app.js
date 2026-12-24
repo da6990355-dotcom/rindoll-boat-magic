@@ -276,20 +276,23 @@ function attackScore(b, post) {
   if (post && b.post?.tilt !== undefined && b.frame >= 3) v += Math.max(0, b.post.tilt + 0.5) * 4;
   return v;
 }
+const VENUE_IN = {"徳山":63,"大村":63,"下関":61,"芦屋":58,"唐津":57,"常滑":56,"津":56,"三国":55,"桐生":51,"平和島":47,"江戸川":49,"戸田":43};
 function scenario(r, post) {
   const boats = Object.fromEntries(r.boats.map(b => [b.frame, b]));
   const attackers = [2,3,4,5,6].map(f => ({f, s: attackScore(boats[f], post) + strengthOf(boats[f], post) * 0.5})).sort((a,b)=>b.s-a.s);
   const a = attackers[0];
   const kind = a.f === 2 ? "差し" : (a.f === 3 ? "まくり差し" : "まくり");
   const inside = [1,2,3,4,5,6].filter(f => f < a.f);
-  const escape = strengthOf(boats[1], post) + (post && boats[1].post?.deashi !== undefined ? (boats[1].post.deashi-50)*0.2 : 0);
+  const escape = strengthOf(boats[1], post) + ((VENUE_IN[r.venue] ?? 55) - 55) + (post && boats[1].post?.deashi !== undefined ? (boats[1].post.deashi-50)*0.2 : 0);
   return {head: a.f, kind, inside, escapeStrong: escape >= a.s};
 }
 function scenarioText(r, post) {
   const sc = scenario(r, post);
   const b = r.boats.find(x => x.frame === sc.head);
   const insideText = sc.inside.length ? `内側${sc.inside.join("・")}号艇が残る展開` : "インが残る展開";
-  return `展開予想: ${sc.head}号艇${esc(b.name)}の${sc.kind}攻め／${insideText}${sc.escapeStrong ? "／1号艇の逃げも強い" : ""}`;
+  const moved = post ? r.boats.filter(x => x.post?.course && x.post.course !== x.frame)
+    .map(x => `${x.frame}号艇→${x.post.course}コース`).join("・") : "";
+  return `展開予想: ${sc.head}号艇${esc(b.name)}の${sc.kind}攻め／${insideText}${sc.escapeStrong ? "／1号艇の逃げも強い" : ""}${moved ? `／進入変更 ${moved}` : ""}`;
 }
 function anaFormation(r, post) {
   // 穴: 外の1頭・相手3艇（例 4-156-156、6点）。
