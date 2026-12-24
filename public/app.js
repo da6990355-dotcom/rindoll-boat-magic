@@ -473,7 +473,7 @@ function render() {
   const venue = $("#venueFilter").value;
   const onlyTop = $("#onlyTop").checked;
   const onlyPost = $("#onlyPost")?.checked;
-  let races = DATA.races.filter(r => !r.result && deadlineRank(r) === 0 && (!venue || r.venue === venue) &&
+  let races = DATA.races.filter(r => (sortKey === "result" ? !!r.result : !r.result && deadlineRank(r) === 0) && (!venue || r.venue === venue) &&
     (!onlyTop || Math.max(eff(r).chu, eff(r).ana, eff(r).are) >= 60) &&
     (!onlyPost || r.phase === "post"));
   if (sortKey === "deadline") races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || a.deadline.localeCompare(b.deadline) || a.venue_code - b.venue_code);
@@ -481,6 +481,7 @@ function render() {
     const ev = r => Math.max(r.odds?.chu?.ev_per_100yen || 0, r.odds?.ana?.ev_per_100yen || 0);
     races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || ev(b) - ev(a));
   }
+  else if (sortKey === "result") races.sort((a, b) => b.deadline.localeCompare(a.deadline));
   else races.sort((a, b) => eff(b)[sortKey] - eff(a)[sortKey]);
   const fin = DATA.races.filter(r => r.result);
   let hit = 0, ret = 0;
