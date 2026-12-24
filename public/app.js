@@ -356,11 +356,9 @@ function resultHtml(r, post) {
   const chuT = post && r.tickets_chu_post ? r.tickets_chu_post : r.tickets_chu;
   const anaT = post && r.tickets_ana_post ? r.tickets_ana_post : r.tickets_ana;
   const marks = [];
-  if (hit(narrowChu(r, post))) marks.push("絞り中穴🎯");
-  if (hit(narrowAna(r, post))) marks.push("万舟絞り🎯");
+  if (hit(narrowChu(r, post))) marks.push("中穴🎯");
+  if (hit(narrowAna(r, post))) marks.push("穴🎯");
   if (hit(narrowAnaWith1(r, post))) marks.push("穴1残り🎯");
-  if (hit(chuT)) marks.push("広め中穴🎯");
-  if (hit(anaT)) marks.push("広め穴🎯");
   return `<div class="result-line">結果 <b>${combo}</b> 払戻 ${r.result.payout3.toLocaleString()}円` +
     (marks.length ? ` <span class="hit-mark">${marks.join("・")}</span>` : ` <span style="color:#e05252;font-weight:700">不的中</span>`) + `</div>`;
 }
