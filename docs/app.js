@@ -473,7 +473,7 @@ function render() {
   const venue = $("#venueFilter").value;
   const onlyTop = $("#onlyTop").checked;
   const onlyPost = $("#onlyPost")?.checked;
-  let races = DATA.races.filter(r => (!venue || r.venue === venue) &&
+  let races = DATA.races.filter(r => !r.result && deadlineRank(r) === 0 && (!venue || r.venue === venue) &&
     (!onlyTop || Math.max(eff(r).chu, eff(r).ana, eff(r).are) >= 60) &&
     (!onlyPost || r.phase === "post"));
   if (sortKey === "deadline") races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || a.deadline.localeCompare(b.deadline) || a.venue_code - b.venue_code);
@@ -503,7 +503,7 @@ function render() {
     const cells = rs.map(r => `<span style="display:inline-block;width:15%;margin:2px;padding:4px 0;text-align:center;border-radius:8px;font-size:11px;background:${r.result ? "#123524" : "#1a2947"};color:${r.result ? "#3ecf6e" : "#eef2f8"}">${r.race_no}R<br>${r.result ? r.result.combo.join("-") : r.deadline}</span>`).join("");
     return `<div class="card"><b style="font-size:17px">${esc(v)}</b> <span class="muted">本日 的中${h2}/${fin2.length}R 回収率${roi2}%</span><br>${cells}</div>`;
   }).join("");
-  $("#count").innerHTML = `<details><summary style="color:#22d3ee;font-weight:800">会場別成績・全レース一覧</summary>${vhtml}</details>` + `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
+  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
   $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
