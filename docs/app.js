@@ -253,8 +253,8 @@ function formationHtml(f) {
 }
 function chuFormation(r, post) {
   // 中穴: 1号艇頭・相手3艇（例 1-456-456、6点）。
-  const partners = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore).slice(0, 3);
-  return {heads: [1], seconds: partners, thirds: partners};
+  const ranked = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore);
+  return {heads: [1], seconds: ranked.slice(0, 3), thirds: ranked.slice(0, 4)};
 }
 function narrowChu(r, post) {
   const f = chuFormation(r, post);
