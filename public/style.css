@@ -2,7 +2,7 @@
 :root{--bg:#0a1120;--card:#131e33;--card2:#1a2947;--gold:#d4af37;--gold2:#f0d98c;--text:#eef2f8;--muted:#9db0c8;--line:#2a3c5e;--red:#e05252;--blue:#5aa9e6;--green:#3ecf6e}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:hidden}
 header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180deg,#16263f,#0a1120);border-bottom:1px solid var(--line)}
-.logo{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--gold2)}
+.logo{font-size:30px;font-weight:800;letter-spacing:3px;color:var(--gold);font-family:Georgia,"Hiragino Mincho ProN",serif}
 .logo span{color:var(--gold)}
 .tag{margin:4px 0;color:var(--muted);font-size:13px}
 .meta{margin:6px 0 10px;font-size:12px;color:var(--gold2)}
@@ -12,7 +12,7 @@ header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180de
 .backtest{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--muted)}
 .tabs{display:flex;gap:6px;max-width:760px;margin:8px auto 0;padding:0 12px}
 .tabs button{flex:1;padding:10px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
-.tabs button.active{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.tabs button.active{background:var(--gold);color:#0a1120;border-color:var(--gold)}
 .filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .filters select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
 .check{font-size:13px;color:var(--muted)}
@@ -20,13 +20,13 @@ header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180de
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
 .card.top{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .card-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
-.venue{font-size:17px;font-weight:800}
+.venue{font-size:19px;font-weight:800}
 .race-name{color:var(--muted);font-size:12px}
 .deadline{color:var(--gold2);font-weight:700;font-size:13px;white-space:nowrap}
 .indices{display:flex;gap:6px;margin:10px 0}
 .idx{flex:1;text-align:center;background:var(--card2);border-radius:10px;padding:7px 2px}
 .idx .label{font-size:11px;color:var(--muted)}
-.idx .val{font-size:20px;font-weight:800;color:var(--gold2)}
+.idx .val{font-size:24px;font-weight:800;color:var(--gold2)}
 .idx .val small{font-size:11px;color:var(--muted);font-weight:400}
 .idx.hot .val{color:var(--red)}
 .bar{height:5px;background:#332914;border-radius:3px;margin-top:4px;overflow:hidden}
