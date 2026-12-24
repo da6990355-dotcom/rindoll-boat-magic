@@ -476,7 +476,7 @@ function render() {
   let races = DATA.races.filter(r => (!venue || r.venue === venue) &&
     (!onlyTop || Math.max(eff(r).chu, eff(r).ana, eff(r).are) >= 60) &&
     (!onlyPost || r.phase === "post"));
-  if (sortKey === "deadline") races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || a.deadline.localeCompare(b.deadline) || a.venue_code - b.venue_code);
+  if (sortKey === "deadline") races.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.venue_code - b.venue_code);
   else if (sortKey === "myomi") {
     const ev = r => Math.max(r.odds?.chu?.ev_per_100yen || 0, r.odds?.ana?.ev_per_100yen || 0);
     races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || ev(b) - ev(a));
