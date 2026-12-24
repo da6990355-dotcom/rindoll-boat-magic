@@ -491,7 +491,19 @@ function render() {
     if (combos.includes(r.result.combo.join("-"))) { hit++; ret += r.result.payout3; }
   }
   const roi = fin.length ? Math.round(ret / (fin.length * 1800) * 100) : 0;
-  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
+  const venues = [...new Set(DATA.races.map(r => r.venue))];
+  const vhtml = venues.map(v => {
+    const rs = DATA.races.filter(r => r.venue === v).sort((a,b)=>a.race_no-b.race_no);
+    const fin2 = rs.filter(r => r.result);
+    let h2 = 0, ret2 = 0;
+    for (const r of fin2) { const post2 = r.phase === "post";
+      const cs = [chuFormation(r,post2),anaFormation(r,post2),anaFormationWith1(r,post2)].flatMap(f=>formationExpand(f.heads,f.seconds,f.thirds).map(c=>c.join("-")));
+      if (cs.includes(r.result.combo.join("-"))) { h2++; ret2 += r.result.payout3; } }
+    const roi2 = fin2.length ? Math.round(ret2/(fin2.length*1800)*100) : 0;
+    const cells = rs.map(r => `<span style="display:inline-block;width:15%;margin:2px;padding:4px 0;text-align:center;border-radius:8px;font-size:11px;background:${r.result ? "#123524" : "#1a2947"};color:${r.result ? "#3ecf6e" : "#eef2f8"}">${r.race_no}R<br>${r.result ? r.result.combo.join("-") : r.deadline}</span>`).join("");
+    return `<div class="card"><b style="font-size:17px">${esc(v)}</b> <span class="muted">本日 的中${h2}/${fin2.length}R 回収率${roi2}%</span><br>${cells}</div>`;
+  }).join("");
+  $("#count").innerHTML = vhtml + `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
   $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {

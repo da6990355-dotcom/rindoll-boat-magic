@@ -1,8 +1,8 @@
 *{box-sizing:border-box}
-:root{--bg:#0a1120;--card:#131e33;--card2:#1a2947;--gold:#d4af37;--gold2:#f0d98c;--text:#eef2f8;--muted:#9db0c8;--line:#2a3c5e;--red:#e05252;--blue:#5aa9e6;--green:#3ecf6e}
+:root{--bg:#0a1120;--card:#131e33;--card2:#1a2947;--gold:#22d3ee;--gold2:#67e8f9;--text:#eef2f8;--muted:#9db0c8;--line:#2a3c5e;--red:#e05252;--blue:#5aa9e6;--green:#3ecf6e}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:hidden}
 header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180deg,#16263f,#0a1120);border-bottom:1px solid var(--line)}
-.logo{font-size:30px;font-weight:800;letter-spacing:3px;color:var(--gold);font-family:Georgia,"Hiragino Mincho ProN",serif}
+.logo{font-size:30px;font-weight:800;letter-spacing:3px;color:var(--gold);font-family:-apple-system,sans-serif}
 .logo span{color:var(--gold)}
 .tag{margin:4px 0;color:var(--muted);font-size:13px}
 .meta{margin:6px 0 10px;font-size:12px;color:var(--gold2)}
