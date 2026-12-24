@@ -184,3 +184,8 @@ body{font-size:13px}
 .flabel{font-size:10px}.fsep{font-size:14px}
 .formation-plain{font-size:12px}
 .formation-row{flex-wrap:nowrap;overflow:visible}
+
+.card{padding:10px 12px;margin:8px 0}
+.indices{gap:6px}.idx{padding:6px}.idx .val{font-size:20px}
+.tickets{padding:8px;margin:6px 0}
+.formation{font-size:20px}
