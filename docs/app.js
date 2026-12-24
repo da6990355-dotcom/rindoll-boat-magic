@@ -331,6 +331,12 @@ function narrowAnaWith1(r, post) {
   return formationExpand(f.heads, f.seconds, f.thirds);
 }
 function anaNote(r, post) {
+  const combos = narrowAna(r, post).map(c => c.join("-"));
+  const priced = (r.odds?.ana?.tickets || []).filter(t => combos.includes(t.combo.join("-")));
+  if (priced.length) {
+    const min = Math.min(...priced.map(t => t.odds));
+    if (min < 10) return `オッズ最低${min.toFixed(1)}倍・穴になっていないので見送り`;
+  }
   const v = eff(r).ana;
   if (v >= 65) return "穴指数65以上・万舟狙い本命級";
   if (v >= 60) return "穴指数60以上・万舟狙い目（検証回収率73〜83%）";
