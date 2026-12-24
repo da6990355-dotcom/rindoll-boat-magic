@@ -362,7 +362,7 @@ function resultHtml(r, post) {
   if (hit(chuT)) marks.push("広め中穴🎯");
   if (hit(anaT)) marks.push("広め穴🎯");
   return `<div class="result-line">結果 <b>${combo}</b> 払戻 ${r.result.payout3.toLocaleString()}円` +
-    (marks.length ? ` <span class="hit-mark">${marks.join("・")}</span>` : ` <span class="muted">買い目不的中</span>`) + `</div>`;
+    (marks.length ? ` <span class="hit-mark">${marks.join("・")}</span>` : ` <span style="color:#e05252;font-weight:700">不的中</span>`) + `</div>`;
 }
 
 function oddsHtml(r) {
@@ -480,7 +480,16 @@ function render() {
     races.sort((a, b) => deadlineRank(a) - deadlineRank(b) || ev(b) - ev(a));
   }
   else races.sort((a, b) => eff(b)[sortKey] - eff(a)[sortKey]);
-  $("#count").textContent = `${races.length}レース表示中`;
+  const fin = DATA.races.filter(r => r.result);
+  let hit = 0, ret = 0;
+  for (const r of fin) {
+    const post = r.phase === "post";
+    const sets = [chuFormation(r, post), anaFormation(r, post), anaFormationWith1(r, post)];
+    const combos = sets.flatMap(f => formationExpand(f.heads, f.seconds, f.thirds).map(c => c.join("-")));
+    if (combos.includes(r.result.combo.join("-"))) { hit++; ret += r.result.payout3; }
+  }
+  const roi = fin.length ? Math.round(ret / (fin.length * 1800) * 100) : 0;
+  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
   $("#list").innerHTML = races.map(raceCard).join("") || "<p>条件に合うレースはありません。</p>";
 }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
