@@ -491,7 +491,7 @@ function render() {
     const combos = sets.flatMap(f => formationExpand(f.heads, f.seconds, f.thirds).map(c => c.join("-")));
     if (combos.includes(r.result.combo.join("-"))) { hit++; ret += r.result.payout3; }
   }
-  const roi = fin.length ? Math.round(ret / (fin.length * 1800) * 100) : 0;
+  const roi = fin.length ? Math.round(ret / (fin.length * 2100) * 100) : 0;
   const venues = [...new Set(DATA.races.map(r => r.venue))];
   const vhtml = venues.map(v => {
     const rs = DATA.races.filter(r => r.venue === v).sort((a,b)=>a.race_no-b.race_no);
@@ -504,13 +504,13 @@ function render() {
     const cells = rs.map(r => `<span style="display:inline-block;width:15%;margin:2px;padding:4px 0;text-align:center;border-radius:8px;font-size:11px;background:${r.result ? "#123524" : "#1a2947"};color:${r.result ? "#3ecf6e" : "#eef2f8"}">${r.race_no}R<br>${r.result ? r.result.combo.join("-") : r.deadline}</span>`).join("");
     return `<div class="card"><b style="font-size:17px">${esc(v)}</b> <span class="muted">本日 的中${h2}/${fin2.length}R 回収率${roi2}%</span><br>${cells}</div>`;
   }).join("");
-  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（3買い目各6点・1点100円換算）`;
+  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（中穴9点＋穴6点＋1残り6点・1点100円換算）`;
   if (sortKey === "result") {
     $("#list").innerHTML = races.map(r => {
       const post = r.phase === "post";
       const cs = [chuFormation(r,post),anaFormation(r,post),anaFormationWith1(r,post)].flatMap(f=>formationExpand(f.heads,f.seconds,f.thirds).map(c=>c.join("-")));
       const hitR = cs.includes(r.result.combo.join("-"));
-      const diff = (hitR ? r.result.payout3 : 0) - 1800;
+      const diff = (hitR ? r.result.payout3 : 0) - 2100;
       return `<div class="card" style="padding:8px 12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center">
         <span><b>${esc(r.venue)} ${r.race_no}R</b> <span class="muted">${r.deadline}</span><br>
         <b style="font-size:17px">${r.result.combo.join("-")}</b> 払戻 ${r.result.payout3.toLocaleString()}円</span>
