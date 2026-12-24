@@ -2,7 +2,7 @@
  "site": "Rindoll Boat Magic",
  "version": "v4",
  "date": "2026-12-24",
- "generated_at_jst": "2026-12-24 22:00 JST",
+ "generated_at_jst": "2026-12-24 22:06 JST",
  "source": "BOAT RACE公式ダウンロード由来 番組表・競走成績 (www1.mbrace.or.jp) + 公式直前情報 (boatrace.jp)",
  "note": "統計モデル指数（90日12,064Rで学習・前後半検証済み、AI指数とは名乗りません）。展示前=番組表ベース、展示後=直前情報で補正（未検証）。オッズ連携あり（締切近接レースのみ、妙味は未検証）。数値はすべて○/100（50=中央値レース）。",
  "venues": [
@@ -22,11 +22,11 @@
   "若松"
  ],
  "race_count": 168,
- "post_count": 165,
+ "post_count": 166,
  "beforeinfo_summary": {
   "attempted": 1,
-  "post": 0,
-  "pre_only": 1,
+  "post": 1,
+  "pre_only": 0,
   "errors": []
  },
  "odds_summary": {
@@ -222519,16 +222519,23 @@
      "boat_score": 16.2,
      "post": {
       "weight_kg": 52.0,
-      "exhibit_time": null,
+      "exhibit_time": 6.83,
       "tilt": 0.0,
       "propeller_new": false,
       "parts_exchange": [],
       "adjust_weight": 0.0,
-      "course": null,
-      "start_st": null,
-      "start_st_raw": null,
-      "exhibit_rank": null
-     }
+      "course": 1,
+      "start_st": 0.11,
+      "start_st_raw": ".11",
+      "exhibit_rank": 3,
+      "nobi": 46.5,
+      "deashi": 56.0,
+      "wind_adj": 0.3,
+      "x_adj_applied": 0,
+      "ability_delta": 0.6
+     },
+     "ability_post": 77.1,
+     "strength_post": 78.2
     },
     {
      "frame": 2,
@@ -222588,16 +222595,23 @@
      "boat_score": 35.5,
      "post": {
       "weight_kg": 53.3,
-      "exhibit_time": null,
+      "exhibit_time": 6.83,
       "tilt": -0.5,
       "propeller_new": false,
       "parts_exchange": [],
       "adjust_weight": 0.0,
-      "course": null,
-      "start_st": null,
-      "start_st_raw": null,
-      "exhibit_rank": null
-     }
+      "course": 2,
+      "start_st": 0.17,
+      "start_st_raw": ".17",
+      "exhibit_rank": 4,
+      "nobi": 51.5,
+      "deashi": 41.6,
+      "wind_adj": 0.8,
+      "x_adj_applied": 0,
+      "ability_delta": 0.5
+     },
+     "ability_post": 51.4,
+     "strength_post": 52.6
     },
     {
      "frame": 3,
@@ -222661,16 +222675,23 @@
      "boat_score": 37.7,
      "post": {
       "weight_kg": 52.0,
-      "exhibit_time": null,
+      "exhibit_time": 6.87,
       "tilt": -0.5,
       "propeller_new": false,
       "parts_exchange": [],
       "adjust_weight": 0.0,
-      "course": null,
-      "start_st": null,
-      "start_st_raw": null,
-      "exhibit_rank": null
-     }
+      "course": 3,
+      "start_st": 0.06,
+      "start_st_raw": ".06",
+      "exhibit_rank": 6,
+      "nobi": 30.9,
+      "deashi": 65.0,
+      "wind_adj": -0.4,
+      "x_adj_applied": 0,
+      "ability_delta": -2.5
+     },
+     "ability_post": 61.9,
+     "strength_post": 61.7
     },
     {
      "frame": 4,
@@ -222735,16 +222756,23 @@
      "boat_score": 37.7,
      "post": {
       "weight_kg": 52.0,
-      "exhibit_time": null,
+      "exhibit_time": 6.81,
       "tilt": 0.0,
       "propeller_new": false,
       "parts_exchange": [],
       "adjust_weight": 0.0,
-      "course": null,
-      "start_st": null,
-      "start_st_raw": null,
-      "exhibit_rank": null
-     }
+      "course": 4,
+      "start_st": 0.09,
+      "start_st_raw": ".09",
+      "exhibit_rank": 2,
+      "nobi": 68.4,
+      "deashi": 58.9,
+      "wind_adj": -0.7,
+      "x_adj_applied": 0,
+      "ability_delta": 1.3
+     },
+     "ability_post": 86.9,
+     "strength_post": 84.9
     },
     {
      "frame": 5,
@@ -222806,16 +222834,23 @@
      "boat_score": 60.6,
      "post": {
       "weight_kg": 53.0,
-      "exhibit_time": null,
+      "exhibit_time": 6.86,
       "tilt": -0.5,
       "propeller_new": false,
       "parts_exchange": [],
       "adjust_weight": 0.0,
-      "course": null,
-      "start_st": null,
-      "start_st_raw": null,
-      "exhibit_rank": null
-     }
+      "course": 5,
+      "start_st": 0.17,
+      "start_st_raw": ".17",
+      "exhibit_rank": 5,
+      "nobi": 33.0,
+      "deashi": 44.8,
+      "wind_adj": -0.6,
+      "x_adj_applied": 0,
+      "ability_delta": -3.0
+     },
+     "ability_post": 67.8,
+     "strength_post": 65.8
     },
     {
      "frame": 6,
@@ -222876,16 +222911,23 @@
      "boat_score": 62.1,
      "post": {
       "weight_kg": 45.5,
-      "exhibit_time": null,
+      "exhibit_time": 6.79,
       "tilt": 0.0,
       "propeller_new": false,
       "parts_exchange": [],
       "adjust_weight": 1.5,
-      "course": null,
-      "start_st": null,
-      "start_st_raw": null,
-      "exhibit_rank": null
-     }
+      "course": 6,
+      "start_st": 0.28,
+      "start_st_raw": ".28",
+      "exhibit_rank": 1,
+      "nobi": 77.4,
+      "deashi": 22.7,
+      "wind_adj": -0.4,
+      "x_adj_applied": 0,
+      "ability_delta": 1.1
+     },
+     "ability_post": 49.0,
+     "strength_post": 47.3
     }
    ],
    "venue_in_rate": 59.1,
@@ -223070,172 +223112,172 @@
     "実力差（最大-最小）は38ポイント",
     "モーター2連率最高は4号艇 50.0%"
    ],
-   "phase": "pre",
+   "phase": "post",
    "odds": {
-    "fetched_at_jst": "2026-12-24 22:00 JST",
-    "updated_text": "22:00",
-    "phase_at_fetch": "pre",
+    "fetched_at_jst": "2026-12-24 22:06 JST",
+    "updated_text": "22:06",
+    "phase_at_fetch": "post",
     "combos": {
-     "1-2-3": 9.9,
-     "2-1-3": 119.8,
-     "3-1-2": 136.3,
-     "4-1-2": 64.3,
-     "5-1-2": 195.2,
-     "6-1-2": 401.8,
-     "1-2-4": 8.4,
-     "2-1-4": 91.1,
-     "3-1-4": 76.5,
-     "4-1-3": 59.0,
-     "5-1-3": 159.8,
-     "6-1-3": 325.1,
-     "1-2-5": 25.0,
-     "2-1-5": 134.7,
-     "3-1-5": 103.2,
-     "4-1-5": 45.2,
-     "5-1-4": 122.0,
-     "6-1-4": 286.7,
-     "1-2-6": 35.1,
-     "2-1-6": 182.4,
-     "3-1-6": 139.4,
-     "4-1-6": 81.4,
-     "5-1-6": 230.4,
-     "6-1-5": 521.2,
-     "1-3-2": 15.9,
-     "2-3-1": 277.7,
-     "3-2-1": 257.5,
-     "4-2-1": 177.8,
-     "5-2-1": 430.1,
-     "6-2-1": 634.0,
-     "1-3-4": 10.3,
-     "2-3-4": 489.5,
-     "3-2-4": 503.4,
-     "4-2-3": 430.1,
-     "5-2-3": 794.7,
-     "6-2-3": 971.0,
-     "1-3-5": 18.0,
-     "2-3-5": 634.0,
-     "3-2-5": 547.8,
-     "4-2-5": 376.6,
-     "5-2-4": 798.2,
-     "6-2-4": 901.8,
-     "1-3-6": 32.5,
-     "2-3-6": 551.2,
-     "3-2-6": 626.2,
-     "4-2-6": 445.8,
-     "5-2-6": 897.3,
-     "6-2-5": 1121.0,
-     "1-4-2": 12.7,
-     "2-4-1": 187.3,
-     "3-4-1": 165.4,
-     "4-3-1": 142.0,
-     "5-3-1": 370.3,
-     "6-3-1": 457.9,
-     "1-4-3": 11.5,
-     "2-4-3": 495.7,
-     "3-4-2": 541.9,
-     "4-3-2": 451.5,
-     "5-3-2": 892.7,
-     "6-3-2": 1107.0,
-     "1-4-5": 12.4,
-     "2-4-5": 529.0,
-     "3-4-5": 333.4,
-     "4-3-5": 272.4,
-     "5-3-4": 672.5,
-     "6-3-4": 620.7,
-     "1-4-6": 23.5,
-     "2-4-6": 529.8,
-     "3-4-6": 455.5,
-     "4-3-6": 302.1,
-     "5-3-6": 860.2,
-     "6-3-5": 1197.0,
-     "1-5-2": 37.1,
-     "2-5-1": 375.4,
-     "3-5-1": 270.1,
-     "4-5-1": 82.3,
-     "5-4-1": 167.7,
-     "6-4-1": 365.4,
-     "1-5-3": 30.8,
-     "2-5-3": 692.2,
-     "3-5-2": 690.9,
-     "4-5-2": 256.4,
-     "5-4-2": 612.1,
-     "6-4-2": 945.1,
-     "1-5-4": 28.2,
-     "2-5-4": 741.5,
-     "3-5-4": 521.2,
-     "4-5-3": 239.4,
-     "5-4-3": 563.4,
-     "6-4-3": 677.7,
-     "1-5-6": 50.6,
-     "2-5-6": 811.0,
-     "3-5-6": 739.9,
-     "4-5-6": 189.7,
-     "5-4-6": 450.3,
-     "6-4-5": 839.9,
-     "1-6-2": 99.8,
-     "2-6-1": 460.3,
-     "3-6-1": 533.7,
-     "4-6-1": 203.5,
-     "5-6-1": 634.0,
-     "6-5-1": 690.9,
-     "1-6-3": 92.4,
-     "2-6-3": 1054.0,
-     "3-6-2": 984.5,
-     "4-6-2": 469.4,
-     "5-6-2": 984.5,
-     "6-5-2": 1039.0,
-     "1-6-4": 79.9,
-     "2-6-4": 911.1,
-     "3-6-4": 918.2,
-     "4-6-3": 431.7,
-     "5-6-3": 1021.0,
-     "6-5-3": 875.1,
-     "1-6-5": 114.7,
-     "2-6-5": 1177.0,
-     "3-6-5": 1030.0,
-     "4-6-5": 413.0,
-     "5-6-4": 760.5,
-     "6-5-4": 888.3
+     "1-2-3": 9.7,
+     "2-1-3": 124.1,
+     "3-1-2": 125.9,
+     "4-1-2": 61.8,
+     "5-1-2": 203.3,
+     "6-1-2": 461.3,
+     "1-2-4": 8.2,
+     "2-1-4": 90.1,
+     "3-1-4": 66.6,
+     "4-1-3": 57.1,
+     "5-1-3": 166.1,
+     "6-1-3": 387.9,
+     "1-2-5": 25.1,
+     "2-1-5": 147.9,
+     "3-1-5": 94.5,
+     "4-1-5": 45.1,
+     "5-1-4": 128.1,
+     "6-1-4": 337.2,
+     "1-2-6": 37.5,
+     "2-1-6": 202.7,
+     "3-1-6": 144.1,
+     "4-1-6": 85.5,
+     "5-1-6": 249.1,
+     "6-1-5": 597.9,
+     "1-3-2": 15.5,
+     "2-3-1": 284.0,
+     "3-2-1": 272.1,
+     "4-2-1": 166.8,
+     "5-2-1": 474.0,
+     "6-2-1": 719.4,
+     "1-3-4": 9.4,
+     "2-3-4": 480.1,
+     "3-2-4": 491.7,
+     "4-2-3": 402.0,
+     "5-2-3": 899.6,
+     "6-2-3": 1140.0,
+     "1-3-5": 17.6,
+     "2-3-5": 678.1,
+     "3-2-5": 584.9,
+     "4-2-5": 367.9,
+     "5-2-4": 827.4,
+     "6-2-4": 967.8,
+     "1-3-6": 34.5,
+     "2-3-6": 655.2,
+     "3-2-6": 684.9,
+     "4-2-6": 448.5,
+     "5-2-6": 995.7,
+     "6-2-5": 1269.0,
+     "1-4-2": 12.4,
+     "2-4-1": 188.1,
+     "3-4-1": 136.8,
+     "4-3-1": 133.6,
+     "5-3-1": 378.8,
+     "6-3-1": 544.8,
+     "1-4-3": 11.2,
+     "2-4-3": 523.6,
+     "3-4-2": 499.3,
+     "4-3-2": 432.9,
+     "5-3-2": 995.7,
+     "6-3-2": 1212.0,
+     "1-4-5": 12.2,
+     "2-4-5": 561.2,
+     "3-4-5": 279.1,
+     "4-3-5": 258.2,
+     "5-3-4": 664.2,
+     "6-3-4": 740.3,
+     "1-4-6": 25.0,
+     "2-4-6": 590.6,
+     "3-4-6": 426.1,
+     "4-3-6": 320.4,
+     "5-3-6": 947.0,
+     "6-3-5": 1377.0,
+     "1-5-2": 38.6,
+     "2-5-1": 413.3,
+     "3-5-1": 247.7,
+     "4-5-1": 83.0,
+     "5-4-1": 173.0,
+     "6-4-1": 424.9,
+     "1-5-3": 32.5,
+     "2-5-3": 801.5,
+     "3-5-2": 701.7,
+     "4-5-2": 269.8,
+     "5-4-2": 651.7,
+     "6-4-2": 1122.0,
+     "1-5-4": 30.1,
+     "2-5-4": 840.4,
+     "3-5-4": 448.9,
+     "4-5-3": 233.1,
+     "5-4-3": 560.5,
+     "6-4-3": 819.1,
+     "1-5-6": 55.3,
+     "2-5-6": 920.1,
+     "3-5-6": 695.7,
+     "4-5-6": 192.4,
+     "5-4-6": 474.4,
+     "6-4-5": 993.6,
+     "1-6-2": 107.4,
+     "2-6-1": 523.6,
+     "3-6-1": 583.5,
+     "4-6-1": 220.9,
+     "5-6-1": 657.0,
+     "6-5-1": 783.3,
+     "1-6-3": 101.1,
+     "2-6-3": 1140.0,
+     "3-6-2": 1065.0,
+     "4-6-2": 500.4,
+     "5-6-2": 1036.0,
+     "6-5-2": 1218.0,
+     "1-6-4": 88.6,
+     "2-6-4": 1038.0,
+     "3-6-4": 973.7,
+     "4-6-3": 474.4,
+     "5-6-3": 1082.0,
+     "6-5-3": 1087.0,
+     "1-6-5": 127.9,
+     "2-6-5": 1303.0,
+     "3-6-5": 1089.0,
+     "4-6-5": 416.9,
+     "5-6-4": 773.3,
+     "6-5-4": 1047.0
     },
     "chu": {
      "points": 12,
      "priced": 12,
-     "model_prob_sum_pct": 32.9,
-     "ev_per_100yen": 118,
+     "model_prob_sum_pct": 33.2,
+     "ev_per_100yen": 109,
      "verdict": "様子見（モデル寄り）",
      "best": {
       "combo": [
-       3,
        4,
-       1
+       1,
+       3
       ],
-      "odds": 165.4,
-      "payout_yen": 16540,
-      "model_prob_pct": 1.38,
-      "myomi": 228
+      "odds": 57.1,
+      "payout_yen": 5710,
+      "model_prob_pct": 3.7,
+      "myomi": 211
      },
      "tickets": [
-      {
-       "combo": [
-        3,
-        4,
-        1
-       ],
-       "odds": 165.4,
-       "payout_yen": 16540,
-       "model_prob_pct": 1.38,
-       "myomi": 228
-      },
       {
        "combo": [
         4,
         1,
         3
        ],
-       "odds": 59.0,
-       "payout_yen": 5900,
-       "model_prob_pct": 3.57,
+       "odds": 57.1,
+       "payout_yen": 5710,
+       "model_prob_pct": 3.7,
        "myomi": 211
+      },
+      {
+       "combo": [
+        3,
+        4,
+        1
+       ],
+       "odds": 136.8,
+       "payout_yen": 13680,
+       "model_prob_pct": 1.29,
+       "myomi": 176
       },
       {
        "combo": [
@@ -223243,21 +223285,10 @@
         1,
         4
        ],
-       "odds": 76.5,
-       "payout_yen": 7650,
-       "model_prob_pct": 2.73,
-       "myomi": 209
-      },
-      {
-       "combo": [
-        3,
-        1,
-        5
-       ],
-       "odds": 103.2,
-       "payout_yen": 10320,
-       "model_prob_pct": 1.31,
-       "myomi": 135
+       "odds": 66.6,
+       "payout_yen": 6660,
+       "model_prob_pct": 2.55,
+       "myomi": 170
       },
       {
        "combo": [
@@ -223265,10 +223296,10 @@
         4,
         1
        ],
-       "odds": 187.3,
-       "payout_yen": 18730,
-       "model_prob_pct": 0.55,
-       "myomi": 103
+       "odds": 188.1,
+       "payout_yen": 18810,
+       "model_prob_pct": 0.59,
+       "myomi": 111
       },
       {
        "combo": [
@@ -223276,10 +223307,21 @@
         1,
         5
        ],
-       "odds": 45.2,
-       "payout_yen": 4520,
-       "model_prob_pct": 2.23,
-       "myomi": 101
+       "odds": 45.1,
+       "payout_yen": 4510,
+       "model_prob_pct": 2.28,
+       "myomi": 103
+      },
+      {
+       "combo": [
+        3,
+        1,
+        5
+       ],
+       "odds": 94.5,
+       "payout_yen": 9450,
+       "model_prob_pct": 1.09,
+       "myomi": 103
       },
       {
        "combo": [
@@ -223287,10 +223329,10 @@
         1,
         4
        ],
-       "odds": 91.1,
-       "payout_yen": 9110,
-       "model_prob_pct": 1.02,
-       "myomi": 93
+       "odds": 90.1,
+       "payout_yen": 9010,
+       "model_prob_pct": 1.1,
+       "myomi": 100
       },
       {
        "combo": [
@@ -223298,10 +223340,10 @@
         3,
         4
        ],
-       "odds": 10.3,
-       "payout_yen": 1030,
-       "model_prob_pct": 8.51,
-       "myomi": 88
+       "odds": 9.4,
+       "payout_yen": 940,
+       "model_prob_pct": 8.43,
+       "myomi": 79
       },
       {
        "combo": [
@@ -223309,10 +223351,10 @@
         5,
         1
        ],
-       "odds": 82.3,
-       "payout_yen": 8230,
-       "model_prob_pct": 0.94,
-       "myomi": 77
+       "odds": 83.0,
+       "payout_yen": 8300,
+       "model_prob_pct": 0.92,
+       "myomi": 76
       },
       {
        "combo": [
@@ -223320,10 +223362,10 @@
         4,
         5
        ],
-       "odds": 12.4,
-       "payout_yen": 1240,
-       "model_prob_pct": 5.98,
-       "myomi": 74
+       "odds": 12.2,
+       "payout_yen": 1220,
+       "model_prob_pct": 6.12,
+       "myomi": 75
       },
       {
        "combo": [
@@ -223331,10 +223373,10 @@
         1,
         5
        ],
-       "odds": 134.7,
-       "payout_yen": 13470,
-       "model_prob_pct": 0.49,
-       "myomi": 66
+       "odds": 147.9,
+       "payout_yen": 14790,
+       "model_prob_pct": 0.47,
+       "myomi": 70
       },
       {
        "combo": [
@@ -223342,18 +223384,18 @@
         2,
         4
        ],
-       "odds": 8.4,
-       "payout_yen": 840,
-       "model_prob_pct": 4.23,
-       "myomi": 35
+       "odds": 8.2,
+       "payout_yen": 820,
+       "model_prob_pct": 4.65,
+       "myomi": 38
       }
      ]
     },
     "ana": {
      "points": 18,
      "priced": 18,
-     "model_prob_sum_pct": 8.6,
-     "ev_per_100yen": 87,
+     "model_prob_sum_pct": 8.1,
+     "ev_per_100yen": 76,
      "verdict": "見送り目安",
      "best": {
       "combo": [
@@ -223361,10 +223403,10 @@
        1,
        4
       ],
-      "odds": 76.5,
-      "payout_yen": 7650,
-      "model_prob_pct": 2.73,
-      "myomi": 209
+      "odds": 66.6,
+      "payout_yen": 6660,
+      "model_prob_pct": 2.55,
+      "myomi": 170
      },
      "tickets": [
       {
@@ -223373,10 +223415,10 @@
         1,
         4
        ],
-       "odds": 76.5,
-       "payout_yen": 7650,
-       "model_prob_pct": 2.73,
-       "myomi": 209
+       "odds": 66.6,
+       "payout_yen": 6660,
+       "model_prob_pct": 2.55,
+       "myomi": 170
       },
       {
        "combo": [
@@ -223384,43 +223426,10 @@
         1,
         4
        ],
-       "odds": 122.0,
-       "payout_yen": 12200,
-       "model_prob_pct": 1.17,
-       "myomi": 143
-      },
-      {
-       "combo": [
-        3,
-        4,
-        2
-       ],
-       "odds": 541.9,
-       "payout_yen": 54190,
-       "model_prob_pct": 0.2,
-       "myomi": 108
-      },
-      {
-       "combo": [
-        4,
-        3,
-        2
-       ],
-       "odds": 451.5,
-       "payout_yen": 45150,
-       "model_prob_pct": 0.23,
-       "myomi": 105
-      },
-      {
-       "combo": [
-        5,
-        3,
-        4
-       ],
-       "odds": 672.5,
-       "payout_yen": 67250,
-       "model_prob_pct": 0.15,
-       "myomi": 102
+       "odds": 128.1,
+       "payout_yen": 12810,
+       "model_prob_pct": 1.09,
+       "myomi": 139
       },
       {
        "combo": [
@@ -223428,32 +223437,43 @@
         1,
         5
        ],
-       "odds": 45.2,
-       "payout_yen": 4520,
-       "model_prob_pct": 2.23,
-       "myomi": 101
+       "odds": 45.1,
+       "payout_yen": 4510,
+       "model_prob_pct": 2.28,
+       "myomi": 103
+      },
+      {
+       "combo": [
+        4,
+        3,
+        2
+       ],
+       "odds": 432.9,
+       "payout_yen": 43290,
+       "model_prob_pct": 0.23,
+       "myomi": 99
       },
       {
        "combo": [
         3,
-        5,
-        4
+        4,
+        2
        ],
-       "odds": 521.2,
-       "payout_yen": 52120,
+       "odds": 499.3,
+       "payout_yen": 49930,
        "model_prob_pct": 0.19,
-       "myomi": 101
+       "myomi": 93
       },
       {
        "combo": [
         5,
-        4,
-        3
+        3,
+        4
        ],
-       "odds": 563.4,
-       "payout_yen": 56340,
-       "model_prob_pct": 0.16,
-       "myomi": 90
+       "odds": 664.2,
+       "payout_yen": 66420,
+       "model_prob_pct": 0.13,
+       "myomi": 84
       },
       {
        "combo": [
@@ -223461,116 +223481,138 @@
         2,
         4
        ],
-       "odds": 503.4,
-       "payout_yen": 50340,
-       "model_prob_pct": 0.18,
-       "myomi": 89
+       "odds": 491.7,
+       "payout_yen": 49170,
+       "model_prob_pct": 0.16,
+       "myomi": 80
+      },
+      {
+       "combo": [
+        5,
+        4,
+        3
+       ],
+       "odds": 560.5,
+       "payout_yen": 56050,
+       "model_prob_pct": 0.14,
+       "myomi": 76
       },
       {
        "combo": [
         3,
-        4,
-        5
+        5,
+        4
        ],
-       "odds": 333.4,
-       "payout_yen": 33340,
-       "model_prob_pct": 0.22,
+       "odds": 448.9,
+       "payout_yen": 44890,
+       "model_prob_pct": 0.16,
        "myomi": 72
       },
       {
        "combo": [
-        4,
-        3,
-        5
-       ],
-       "odds": 272.4,
-       "payout_yen": 27240,
-       "model_prob_pct": 0.25,
-       "myomi": 69
-      },
-      {
-       "combo": [
         5,
         2,
         4
        ],
-       "odds": 798.2,
-       "payout_yen": 79820,
-       "model_prob_pct": 0.08,
-       "myomi": 65
-      },
-      {
-       "combo": [
-        5,
-        3,
-        2
-       ],
-       "odds": 892.7,
-       "payout_yen": 89270,
+       "odds": 827.4,
+       "payout_yen": 82740,
        "model_prob_pct": 0.07,
-       "myomi": 60
+       "myomi": 61
       },
       {
        "combo": [
+        4,
         3,
-        5,
-        2
+        5
        ],
-       "odds": 690.9,
-       "payout_yen": 69090,
-       "model_prob_pct": 0.09,
+       "odds": 258.2,
+       "payout_yen": 25820,
+       "model_prob_pct": 0.23,
        "myomi": 59
       },
       {
        "combo": [
-        4,
-        5,
-        3
-       ],
-       "odds": 239.4,
-       "payout_yen": 23940,
-       "model_prob_pct": 0.24,
-       "myomi": 57
-      },
-      {
-       "combo": [
         5,
         4,
         2
        ],
-       "odds": 612.1,
-       "payout_yen": 61210,
-       "model_prob_pct": 0.09,
-       "myomi": 56
+       "odds": 651.7,
+       "payout_yen": 65170,
+       "model_prob_pct": 0.08,
+       "myomi": 55
       },
       {
        "combo": [
+        5,
+        3,
+        2
+       ],
+       "odds": 995.7,
+       "payout_yen": 99570,
+       "model_prob_pct": 0.05,
+       "myomi": 54
+      },
+      {
+       "combo": [
+        3,
         4,
-        2,
         5
        ],
-       "odds": 376.6,
-       "payout_yen": 37660,
-       "model_prob_pct": 0.13,
+       "odds": 279.1,
+       "payout_yen": 27910,
+       "model_prob_pct": 0.18,
        "myomi": 51
       },
       {
        "combo": [
         4,
         5,
+        3
+       ],
+       "odds": 233.1,
+       "payout_yen": 23310,
+       "model_prob_pct": 0.21,
+       "myomi": 50
+      },
+      {
+       "combo": [
+        4,
+        2,
+        5
+       ],
+       "odds": 367.9,
+       "payout_yen": 36790,
+       "model_prob_pct": 0.13,
+       "myomi": 49
+      },
+      {
+       "combo": [
+        3,
+        5,
         2
        ],
-       "odds": 256.4,
-       "payout_yen": 25640,
-       "model_prob_pct": 0.14,
-       "myomi": 35
+       "odds": 701.7,
+       "payout_yen": 70170,
+       "model_prob_pct": 0.07,
+       "myomi": 49
+      },
+      {
+       "combo": [
+        4,
+        5,
+        2
+       ],
+       "odds": 269.8,
+       "payout_yen": 26980,
+       "model_prob_pct": 0.13,
+       "myomi": 36
       }
      ]
     },
     "note": "妙味=モデル確率×オッズ×100（100が損益分岐）。モデル確率は過去検証で較正確認済みだが、オッズに対する妙味の有効性は過去オッズが無く未検証。"
    },
    "beforeinfo": {
-    "fetched_at_jst": "2026-12-24 22:00 JST",
+    "fetched_at_jst": "2026-12-24 22:06 JST",
     "weather": {
      "as_of": "9R時点",
      "temp_c": 12.0,
@@ -223587,9 +223629,188 @@
      "crosswind_factor": 0.38,
      "crosswind_toward_stand": true
     },
-    "has_exhibit": false,
-    "has_start_exhibition": false
-   }
+    "has_exhibit": true,
+    "has_start_exhibition": true
+   },
+   "weather_adj": {
+    "are": -1.371,
+    "chu": -0.543,
+    "ana": -1.6469999999999998
+   },
+   "indices_post": {
+    "are": 36.6,
+    "chu": 40.5,
+    "ana": 37.8
+   },
+   "indices_v3_post": {
+    "are": 26.0,
+    "chu": 37.3,
+    "ana": 37.3
+   },
+   "indices_delta": {
+    "are": -1.5,
+    "chu": -0.5,
+    "ana": -2.3
+   },
+   "reasons_post": [
+    "展示タイム最速は6号艇 寺田空詩 6.79（伸び推定77/100）",
+    "スタート展示は枠なり進入",
+    "水面気象（9R時点）: 曇り 東の風・追い風 風速3m 波高3cm（風向き補正は未検証）"
+   ],
+   "tickets_chu_post": [
+    [
+     4,
+     1,
+     5
+    ],
+    [
+     4,
+     1,
+     3
+    ],
+    [
+     4,
+     5,
+     1
+    ],
+    [
+     1,
+     4,
+     5
+    ],
+    [
+     3,
+     1,
+     4
+    ],
+    [
+     3,
+     1,
+     5
+    ],
+    [
+     3,
+     4,
+     1
+    ],
+    [
+     1,
+     3,
+     4
+    ],
+    [
+     2,
+     1,
+     4
+    ],
+    [
+     2,
+     1,
+     5
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     1,
+     2,
+     4
+    ]
+   ],
+   "tickets_ana_post": [
+    [
+     4,
+     5,
+     3
+    ],
+    [
+     4,
+     5,
+     2
+    ],
+    [
+     4,
+     3,
+     5
+    ],
+    [
+     4,
+     3,
+     2
+    ],
+    [
+     4,
+     2,
+     5
+    ],
+    [
+     4,
+     1,
+     5
+    ],
+    [
+     5,
+     4,
+     3
+    ],
+    [
+     5,
+     4,
+     2
+    ],
+    [
+     5,
+     3,
+     4
+    ],
+    [
+     5,
+     3,
+     2
+    ],
+    [
+     5,
+     2,
+     4
+    ],
+    [
+     5,
+     1,
+     4
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     2
+    ],
+    [
+     3,
+     5,
+     4
+    ],
+    [
+     3,
+     5,
+     2
+    ],
+    [
+     3,
+     2,
+     4
+    ],
+    [
+     3,
+     1,
+     4
+    ]
+   ]
   },
   {
    "date": "2026-12-24",
