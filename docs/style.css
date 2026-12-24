@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
-:root{--bg:#0d0b08;--card:#1a160f;--card2:#241d12;--gold:#d4af37;--gold2:#f0d98c;--text:#f3ead2;--muted:#b8a888;--line:#3a2f1a;--red:#e06c5a;--blue:#6aa6d8}
+:root{--bg:#0a1120;--card:#131e33;--card2:#1a2947;--gold:#d4af37;--gold2:#f0d98c;--text:#eef2f8;--muted:#9db0c8;--line:#2a3c5e;--red:#e05252;--blue:#5aa9e6;--green:#3ecf6e}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:hidden}
-header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180deg,#241c0d,#0d0b08);border-bottom:1px solid var(--line)}
+header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180deg,#16263f,#0a1120);border-bottom:1px solid var(--line)}
 .logo{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--gold2)}
 .logo span{color:var(--gold)}
 .tag{margin:4px 0;color:var(--muted);font-size:13px}
@@ -17,7 +17,7 @@ header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180de
 .filters select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
 .check{font-size:13px;color:var(--muted)}
 .count{color:var(--muted);font-size:12px;padding-top:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
 .card.top{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .card-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .venue{font-size:17px;font-weight:800}
@@ -41,7 +41,7 @@ header{text-align:center;padding:22px 12px 10px;background:linear-gradient(180de
 .name{font-weight:700}
 .tickets{margin-top:10px;font-size:13px;line-height:1.9}
 .tickets b{color:var(--gold2)}
-.ticket-line{display:block;background:#2c2310;border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin:3px 0;font-size:16px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.ticket-line{display:block;background:#0f2a1a;border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin:3px 0;font-size:16px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}
 .motor{border-radius:6px;padding:1px 6px;font-weight:700}
 .motor.hot{background:#e06c5a;color:#fff}
 .motor.good{background:#d4af37;color:#1a1405}
