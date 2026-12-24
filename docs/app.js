@@ -253,8 +253,9 @@ function formationHtml(f) {
 }
 function chuFormation(r, post) {
   // 中穴: 1号艇頭・相手3艇（例 1-456-456、6点）。
-  const ranked = rankedBy(r, post, [2, 3, 4, 5, 6], secondScore);
-  return {heads: [1], seconds: ranked.slice(0, 3), thirds: ranked.slice(0, 4)};
+  const head = [...r.boats].sort((a,b)=>strengthOf(b,post)-strengthOf(a,post))[0].frame;
+  const ranked = rankedBy(r, post, [1,2,3,4,5,6].filter(f=>f!==head), secondScore);
+  return {heads: [head], seconds: ranked.slice(0, 3), thirds: ranked.slice(0, 4)};
 }
 function narrowChu(r, post) {
   const f = chuFormation(r, post);
@@ -444,7 +445,7 @@ function raceCard(r) {
     
     <details class="detail"><summary>6艇表</summary><table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table></details>
     ${rankBadge(r)} <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${narrowAnaWith1(r, post).length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
-    <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, 1, post)}<div class="muted" style="font-size:11px">${scenarioText(r, post)}</div></div>
+    <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, chuFormation(r, post).heads[0], post)}<div class="muted" style="font-size:11px">${scenarioText(r, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
     <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${anaN.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || "30倍以上なし"}${headReason(r, anaFormation(r, post).heads[0], post)}</div>
     <div class="tickets"><b>穴・1残り${narrowAnaWith1(r, post).length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${narrowAnaWith1(r, post).map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || "30倍以上なし"}</div>
