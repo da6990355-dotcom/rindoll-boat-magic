@@ -444,7 +444,7 @@ function raceCard(r) {
     </div>
     ${post ? `<div class="pre-line">展示前: 中穴${Math.round(r.indices.chu)}/100・穴${Math.round(r.indices.ana)}/100・荒れ度${Math.round(r.indices.are)}/100</div>` : ""}
     <div class="muted" style="font-size:12px;margin:4px 0">指数ランキング ${[...r.boats].sort((a,b)=>strengthOf(b,post)-strengthOf(a,post)).map((b,i)=>`${["◎","○","▲","△","△",""][i]}<span class="frame f${b.frame}">${b.frame}</span>${esc(b.name)} ${Math.round(strengthOf(b,post))}`).join("　")}</div>
-    <table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table>
+    <details class="detail"><summary>6艇表</summary><table class="boats"><tr><th>艇・選手</th><th>級</th><th>全国勝率</th><th>モーター</th><th>決まり手（勝ち）</th><th>コース成績</th>${post ? "<th>展示</th><th>伸び推定</th>" : ""}<th>強さ</th></tr>${boats}</table></details>
     ${rankBadge(r)} <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${narrowAnaWith1(r, post).length}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
     <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, 1, post)}<div class="muted" style="font-size:11px">${scenarioText(r, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
