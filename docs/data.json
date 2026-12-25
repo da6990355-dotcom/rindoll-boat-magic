@@ -2,7 +2,7 @@
  "site": "Rindoll Boat Magic",
  "version": "v4",
  "date": "2026-12-26",
- "generated_at_jst": "2026-12-26 08:15 JST",
+ "generated_at_jst": "2026-12-26 08:21 JST",
  "source": "BOAT RACE公式ダウンロード由来 番組表・競走成績 (www1.mbrace.or.jp) + 公式直前情報 (boatrace.jp)",
  "note": "統計モデル指数（90日12,064Rで学習・前後半検証済み、AI指数とは名乗りません）。展示前=番組表ベース、展示後=直前情報で補正（未検証）。オッズ連携あり（締切近接レースのみ、妙味は未検証）。数値はすべて○/100（50=中央値レース）。",
  "venues": [
@@ -23,9 +23,9 @@
  "race_count": 156,
  "post_count": 0,
  "beforeinfo_summary": {
-  "attempted": 1,
+  "attempted": 2,
   "post": 0,
-  "pre_only": 1,
+  "pre_only": 2,
   "errors": []
  },
  "odds_summary": {
@@ -692,8 +692,8 @@
    ],
    "phase": "pre",
    "odds": {
-    "fetched_at_jst": "2026-12-26 08:15 JST",
-    "updated_text": "8:14",
+    "fetched_at_jst": "2026-12-26 08:21 JST",
+    "updated_text": "8:20",
     "phase_at_fetch": "pre",
     "combos": {
      "1-2-3": 22.4,
@@ -1190,7 +1190,7 @@
     "note": "妙味=モデル確率×オッズ×100（100が損益分岐）。モデル確率は過去検証で較正確認済みだが、オッズに対する妙味の有効性は過去オッズが無く未検証。"
    },
    "beforeinfo": {
-    "fetched_at_jst": "2026-12-26 08:15 JST",
+    "fetched_at_jst": "2026-12-26 08:21 JST",
     "weather": {
      "as_of": "8:05現在",
      "temp_c": 2.0,
@@ -1277,7 +1277,19 @@
      "strength": 64.8,
      "ability": 62.9,
      "motor_score": 72.9,
-     "boat_score": 45.8
+     "boat_score": 45.8,
+     "post": {
+      "weight_kg": null,
+      "exhibit_time": null,
+      "tilt": null,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": null,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 2,
@@ -1329,7 +1341,19 @@
      "strength": 23.8,
      "ability": 21.1,
      "motor_score": 47.7,
-     "boat_score": 53.3
+     "boat_score": 53.3,
+     "post": {
+      "weight_kg": null,
+      "exhibit_time": null,
+      "tilt": null,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": null,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 3,
@@ -1384,7 +1408,19 @@
      "strength": 27.4,
      "ability": 25.7,
      "motor_score": 56.6,
-     "boat_score": 18.9
+     "boat_score": 18.9,
+     "post": {
+      "weight_kg": null,
+      "exhibit_time": null,
+      "tilt": null,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": null,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 4,
@@ -1432,7 +1468,19 @@
      "strength": 13.6,
      "ability": 11.9,
      "motor_score": 49.9,
-     "boat_score": 37.8
+     "boat_score": 37.8,
+     "post": {
+      "weight_kg": null,
+      "exhibit_time": null,
+      "tilt": null,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": null,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 5,
@@ -1484,7 +1532,19 @@
      "strength": 38.0,
      "ability": 38.4,
      "motor_score": 69.8,
-     "boat_score": 37.2
+     "boat_score": 37.2,
+     "post": {
+      "weight_kg": null,
+      "exhibit_time": null,
+      "tilt": null,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": null,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 6,
@@ -1542,7 +1602,19 @@
      "strength": 45.0,
      "ability": 46.6,
      "motor_score": 49.4,
-     "boat_score": 35.7
+     "boat_score": 35.7,
+     "post": {
+      "weight_kg": null,
+      "exhibit_time": null,
+      "tilt": null,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": null,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     }
    ],
    "venue_in_rate": 49.4,
@@ -1727,7 +1799,20 @@
     "実力差（最大-最小）は51ポイント",
     "モーター2連率最高は1号艇 44.1%"
    ],
-   "phase": "pre"
+   "phase": "pre",
+   "beforeinfo": {
+    "fetched_at_jst": "2026-12-26 08:21 JST",
+    "weather": {
+     "as_of": "",
+     "temp_c": null,
+     "wind_ms": null,
+     "water_temp_c": null,
+     "wave_cm": null,
+     "condition": ""
+    },
+    "has_exhibit": false,
+    "has_start_exhibition": false
+   }
   },
   {
    "date": "2026-12-26",
