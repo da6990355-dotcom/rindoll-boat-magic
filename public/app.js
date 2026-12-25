@@ -114,7 +114,9 @@ function boatDetail(b) {
 }
 
 function strengthOf(b, post) {
-  return post && b.strength_post !== undefined ? b.strength_post : b.strength;
+  // 直近30日のF1回につき-1点（12,064R検証: 前半/後半とも回収率改善）
+  const base = post && b.strength_post !== undefined ? b.strength_post : b.strength;
+  return base - (b.player?.f_recent30 || 0);
 }
 function ticketViewText(r, t, post, oddsSet) {
   const byFrame = Object.fromEntries(r.boats.map(b => [b.frame, b]));
@@ -270,8 +272,10 @@ function attackScore(b, post) {
   const sashi = ((kw["差し"]||0)+(kw["まくり差し"]||0) + 1.5) / (wins + 5);
   const fit = b.frame === 2 ? sashi : makuri;
   let v = strengthOf(b, post) * 0.45 + b.motor_score * 0.2 + fit * 60 + {2:15,3:12,4:10,5:5,6:3}[b.frame] * 0.6;
-  const st = post && b.post?.start_st !== undefined ? b.post.start_st : b.player?.avg_st;
-  if (st) v += (0.16 - st) * 120;
+  // 平均STの重み120→300（12,064R検証: 穴64.4→69.8%・前後半とも改善）。
+  // スタート展示STは分散が大きく未検証のため従来120のまま。
+  if (post && b.post?.start_st !== undefined) v += (0.16 - b.post.start_st) * 120;
+  else if (b.player?.avg_st) v += (0.16 - b.player.avg_st) * 300;
   if (post && b.post?.nobi !== undefined) v += (b.post.nobi - 50) * 0.25 + ((b.post.deashi ?? 50) - 50) * 0.15;
   if (post && b.post?.wind_adj) v += b.post.wind_adj * 2;
   if (post && b.post?.tilt !== undefined && b.frame >= 3) v += Math.max(0, b.post.tilt + 0.5) * 4;

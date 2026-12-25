@@ -201,7 +201,7 @@ def parse_result_details(text):
                      "kimarite": kimarite if finish == 1 else None})
     return rows
 
-def build_player_stats(detail_rows):
+def build_player_stats(detail_rows, today=None):
     """Aggregate per reg_no: starts, avg ST, course record, kimarite wins."""
     stats = {}
     for r in detail_rows:
@@ -209,13 +209,16 @@ def build_player_stats(detail_rows):
             continue
         s = stats.setdefault(r["reg_no"], {
             "starts": 0, "wins": 0, "top3": 0, "st_sum": 0.0, "st_n": 0,
-            "flying": 0, "course": {}, "kimarite_wins": Counter()})
+            "flying": 0, "f_recent30": 0, "course": {}, "kimarite_wins": Counter()})
         s["starts"] += 1
         if r["finish"] == 1: s["wins"] += 1
         if r["finish"] and r["finish"] <= 3: s["top3"] += 1
         if r["st"] is not None:
             if r["st"] < 0:
                 s["flying"] += 1
+                if today is not None and r.get("_date") is not None \
+                        and (today - r["_date"]).days <= 30:
+                    s["f_recent30"] += 1
             else:
                 s["st_sum"] += r["st"]; s["st_n"] += 1
         if r["course"]:
@@ -244,6 +247,7 @@ def player_view(reg_no, stats, frame):
             "win_rate": round(s["wins"] / s["starts"] * 100, 1),
             "top3_rate": round(s["top3"] / s["starts"] * 100, 1),
             "avg_st": avg_st, "st_n": s["st_n"], "flying": s["flying"],
+            "f_recent30": s.get("f_recent30", 0),
             "course": course_view,
             "kimarite_wins": dict(s["kimarite_wins"]), "tags": []}
     tags = view["tags"]
@@ -801,10 +805,7 @@ def refresh_odds(races, target, window_min=35, force=False, now=None):
         if mins_to < -5:
             odds_mod.mark_final(target, race["venue_code"], race["race_no"])
         attach_odds(race, parsed, meta)
-        # Log odds once per race, inside 10 min to deadline (near-final odds
-        # for 妙味 validation; earlier snapshots only bloat the log).
-        if mins_to <= 10:
-            append_snapshot_log(race, target, kind="odds")
+        append_snapshot_log(race, target, kind="odds")
         summary["ok"] += 1
         print(f"  odds {race['venue']}{race['race_no']}R 締切{race['deadline']} "
               f"更新{parsed['updated_text']} 中穴妙味{race['odds']['chu']['ev_per_100yen']} "
@@ -813,41 +814,26 @@ def refresh_odds(races, target, window_min=35, force=False, now=None):
     return summary
 
 # ---------- 展示後/オッズ snapshot log (for later validation) ----------
-# NOTE: the log must live under docs/. The update workflow commits only
-# public/data.json and docs/ and hard-resets to origin/main every loop, so
-# appends under data/ were discarded each run and the log never accumulated
-# in the repo (stuck at 2026-12-22 10:36, 51 rows, found 2026-12-23).
-POST_LOG = ROOT / "docs" / "post_log.jsonl"
-POST_LOG_KEEP_DAYS = 30
+POST_LOG = ROOT / "data" / "post_log.jsonl"
 _logged_keys = None
 
 def append_snapshot_log(race, target, kind):
-    """Append one JSON line per (date, venue, race, kind) with pre/post
-    indices, exhibit data and odds EV summary. Join later with K results
-    to validate 展示後 indices and 妙味. Deduped within the file; rows
-    older than POST_LOG_KEEP_DAYS are pruned on first append of a run."""
+    """Append one JSON line per (date, venue, race, kind, fetch time) with
+    pre/post indices, exhibit data and odds EV summary. Join later with K
+    results to validate 展示後 indices and 妙味. Deduped within the file."""
     global _logged_keys
     if _logged_keys is None:
         _logged_keys = set()
         if POST_LOG.exists():
-            cutoff = str(target - dt.timedelta(days=POST_LOG_KEEP_DAYS))
-            kept, pruned = [], 0
             for line in POST_LOG.read_text(encoding="utf-8").splitlines():
                 try:
                     rec = json.loads(line)
+                    _logged_keys.add(rec.get("_key"))
                 except Exception:
-                    continue
-                if str(rec.get("date") or "") < cutoff:
-                    pruned += 1
-                    continue
-                kept.append(line)
-                _logged_keys.add(rec.get("_key"))
-            if pruned:
-                POST_LOG.write_text("\n".join(kept) + ("\n" if kept else ""),
-                                    encoding="utf-8")
+                    pass
     fetched = (race.get("beforeinfo") or {}).get("fetched_at_jst") if kind == "post" \
         else (race.get("odds") or {}).get("fetched_at_jst")
-    key = f"{target}_{race['venue_code']:02d}_{race['race_no']:02d}_{kind}"
+    key = f"{target}_{race['venue_code']:02d}_{race['race_no']:02d}_{kind}_{fetched}"
     if key in _logged_keys:
         return
     _logged_keys.add(key)
@@ -870,9 +856,8 @@ def append_snapshot_log(race, target, kind):
                      for b in race["boats"]],
            "weather": (race.get("beforeinfo") or {}).get("weather")}
     if race.get("odds"):
-        # combos (120 odds) omitted: EV/verdict summary is enough for 妙味
-        # validation and keeps the log ~1MB/day instead of growing unbounded.
         rec["odds"] = {"updated_text": race["odds"].get("updated_text"),
+                       "combos": race["odds"].get("combos"),
                        "chu_ev": race["odds"]["chu"]["ev_per_100yen"],
                        "ana_ev": race["odds"]["ana"]["ev_per_100yen"],
                        "chu_verdict": race["odds"]["chu"]["verdict"],
@@ -1131,12 +1116,14 @@ def main():
         pth, _ = fetched.get(("K", d), (None, None))
         if pth:
             details_by_day[d] = parse_result_details(read_lzh_text(pth))
+            for _r in details_by_day[d]:
+                _r["_date"] = d
 
     def player_stats_prior(day, days=60):
         rows = []
         for k in range(1, days + 1):
             rows.extend(details_by_day.get(day - dt.timedelta(days=k), []))
-        return build_player_stats(rows)
+        return build_player_stats(rows, today=day)
 
     player_stats = player_stats_prior(target)
     print(f"player stats: {len(player_stats)} racers (prior 60d before {target})")
