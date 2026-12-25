@@ -2,7 +2,7 @@
  "site": "Rindoll Boat Magic",
  "version": "v4",
  "date": "2026-12-26",
- "generated_at_jst": "2026-12-26 08:04 JST",
+ "generated_at_jst": "2026-12-26 08:10 JST",
  "source": "BOAT RACE公式ダウンロード由来 番組表・競走成績 (www1.mbrace.or.jp) + 公式直前情報 (boatrace.jp)",
  "note": "統計モデル指数（90日12,064Rで学習・前後半検証済み、AI指数とは名乗りません）。展示前=番組表ベース、展示後=直前情報で補正（未検証）。オッズ連携あり（締切近接レースのみ、妙味は未検証）。数値はすべて○/100（50=中央値レース）。",
  "venues": [
@@ -23,9 +23,9 @@
  "race_count": 156,
  "post_count": 0,
  "beforeinfo_summary": {
-  "attempted": 0,
+  "attempted": 1,
   "post": 0,
-  "pre_only": 0,
+  "pre_only": 1,
   "errors": []
  },
  "odds_summary": {
@@ -156,7 +156,19 @@
      "strength": 49.7,
      "ability": 47.1,
      "motor_score": 49.0,
-     "boat_score": 29.8
+     "boat_score": 29.8,
+     "post": {
+      "weight_kg": 52.1,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 2,
@@ -205,7 +217,19 @@
      "strength": 18.7,
      "ability": 15.7,
      "motor_score": 50.0,
-     "boat_score": 55.1
+     "boat_score": 55.1,
+     "post": {
+      "weight_kg": 53.2,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 3,
@@ -263,7 +287,19 @@
      "strength": 20.0,
      "ability": 17.9,
      "motor_score": 45.3,
-     "boat_score": 50.0
+     "boat_score": 50.0,
+     "post": {
+      "weight_kg": 47.4,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 4,
@@ -321,7 +357,21 @@
      "strength": 46.9,
      "ability": 47.0,
      "motor_score": 53.1,
-     "boat_score": 49.5
+     "boat_score": 49.5,
+     "post": {
+      "weight_kg": 52.2,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [
+       "リング×２"
+      ],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 5,
@@ -374,7 +424,21 @@
      "strength": 29.5,
      "ability": 29.4,
      "motor_score": 56.5,
-     "boat_score": 0.0
+     "boat_score": 0.0,
+     "post": {
+      "weight_kg": 52.3,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [
+       "リング×２"
+      ],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     },
     {
      "frame": 6,
@@ -427,7 +491,19 @@
      "strength": 21.1,
      "ability": 21.4,
      "motor_score": 56.2,
-     "boat_score": 72.5
+     "boat_score": 72.5,
+     "post": {
+      "weight_kg": 52.0,
+      "exhibit_time": null,
+      "tilt": 0.0,
+      "propeller_new": false,
+      "parts_exchange": [],
+      "adjust_weight": 0.0,
+      "course": null,
+      "start_st": null,
+      "start_st_raw": null,
+      "exhibit_rank": null
+     }
     }
    ],
    "venue_in_rate": 56.6,
@@ -614,8 +690,8 @@
    ],
    "phase": "pre",
    "odds": {
-    "fetched_at_jst": "2026-12-26 08:04 JST",
-    "updated_text": "8:02",
+    "fetched_at_jst": "2026-12-26 08:10 JST",
+    "updated_text": "8:08",
     "phase_at_fetch": "pre",
     "combos": {
      "1-2-3": 36.8,
@@ -1103,6 +1179,27 @@
      ]
     },
     "note": "妙味=モデル確率×オッズ×100（100が損益分岐）。モデル確率は過去検証で較正確認済みだが、オッズに対する妙味の有効性は過去オッズが無く未検証。"
+   },
+   "beforeinfo": {
+    "fetched_at_jst": "2026-12-26 08:10 JST",
+    "weather": {
+     "as_of": "8:05現在",
+     "temp_c": 2.0,
+     "wind_ms": 5.0,
+     "water_temp_c": 13.0,
+     "wave_cm": 5.0,
+     "condition": "晴",
+     "wind_code": 3,
+     "direction_code": 7,
+     "wind_kind": "追い風",
+     "wind_compass": "東",
+     "tailwind_factor": 0.71,
+     "headwind_factor": 0.0,
+     "crosswind_factor": 0.71,
+     "crosswind_toward_stand": false
+    },
+    "has_exhibit": false,
+    "has_start_exhibition": false
    }
   },
   {
