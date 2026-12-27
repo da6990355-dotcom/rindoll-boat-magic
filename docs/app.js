@@ -323,7 +323,7 @@ function narrowAna(r, post) {
   const f = anaFormation(r, post);
   const all = formationExpand(f.heads, f.seconds, f.thirds);
   const odds = r.odds?.combos;
-  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 100) : [];
+  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 30) : [];
 }
 function anaFormationWith1(r, post) {
   // 穴・1残り: 外頭でも1号艇が2・3着に残る形（外頭の44.6%）。
@@ -337,7 +337,7 @@ function narrowAnaWith1(r, post) {
   const f = anaFormationWith1(r, post);
   const all = formationExpand(f.heads, f.seconds, f.thirds);
   const odds = r.odds?.combos;
-  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 100) : [];
+  return odds ? all.filter(c => (odds[c.join("-")] || 0) >= 30) : [];
 }
 function ticketSets(r, post) {
   // 重複買い目排除: 中穴→穴→1残りの順に、既出の組み合わせを除く
@@ -349,7 +349,7 @@ function ticketSets(r, post) {
   return {chu, ana, with1, unique: chu.length + ana.length + with1.length};
 }
 function anaNote(r, post) {
-  return r.odds?.combos ? "100倍以上だけ表示" : "オッズ取得後に100倍以上だけ表示";
+  return r.odds?.combos ? "30倍以上だけ表示" : "オッズ取得後に30倍以上だけ表示";
 }
 function minsToDeadline(r) {
   if (!DATA || DATA.date !== new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"})) return "";
@@ -383,7 +383,7 @@ function oddsHtml(r) {
   if (!o) return "";
   const setHtml = (label, set) => {
     if (!set) return "";
-    const cls = set.ev_per_100yen >= 130 ? "ev-good" : set.ev_per_100yen >= 100 ? "ev-mid" : "ev-low";
+    const cls = set.ev_per_100yen >= 130 ? "ev-good" : set.ev_per_100yen >= 30 ? "ev-mid" : "ev-low";
     const rows = set.tickets.map(t => `<tr>
       <td>${t.combo.join("-")}</td>
       <td>${t.odds ? t.odds.toFixed(1) : "—"}</td>
@@ -461,8 +461,8 @@ function raceCard(r) {
     ${rankBadge(r)} <div class="pattern-label${post ? " post-label" : ""}">${hot ? `買い目（中穴${chuN.length}点＋穴${anaN.length}点＋1残り${with1N.length}点＝ユニーク${ts.unique}点）` : "見送り推奨（中穴・穴指数とも60未満）"}${post ? "・展示後" : ""}</div>
     <div class="tickets"><b>中穴${chuN.length}点</b>${e.chu < 60 ? ' <span class="muted">中穴指数60未満・参考</span>' : ""}<br>${formationHtml(chuFormation(r, post))}${headReason(r, chuFormation(r, post).heads[0], post)}<div class="muted" style="font-size:11px">${scenarioText(r, post)}</div></div>
     ${ticketViewsHtml(r, "中穴・絞り", chuN, post, r.odds?.chu)}
-    <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${anaN.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || (r.odds?.combos ? "100倍以上なし" : "オッズ取得前")}${headReason(r, anaFormation(r, post).heads[0], post)}</div>
-    <div class="tickets"><b>穴・1残り${with1N.length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${with1N.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || (r.odds?.combos ? "100倍以上なし" : "オッズ取得前")}</div>
+    <div class="tickets"><b>穴・万舟${anaN.length}点</b>${post ? tiltNote(r) : ""} <span class="muted">${anaNote(r, post)}</span><br>${anaN.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || (r.odds?.combos ? "30倍以上なし" : "オッズ取得前")}${headReason(r, anaFormation(r, post).heads[0], post)}</div>
+    <div class="tickets"><b>穴・1残り${with1N.length}点</b> <span class="muted">外頭でも1号艇が残る形</span><br>${with1N.map(c=>`<span class="frame f${c[0]}">${c[0]}</span>-<span class="frame f${c[1]}">${c[1]}</span>-<span class="frame f${c[2]}">${c[2]}</span>${r.odds?.combos ? " "+r.odds.combos[c.join("-")]+"倍" : ""}`).join("　") || (r.odds?.combos ? "30倍以上なし" : "オッズ取得前")}</div>
     ${ticketViewsHtml(r, "穴・万舟絞り", anaN, post, r.odds?.ana)}
     ${oddsHtml(r)}
     <details class="detail"><summary>根拠</summary><ul class="reasons">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}
@@ -517,7 +517,7 @@ function render() {
     const cells = rs.map(r => `<span style="display:inline-block;width:15%;margin:2px;padding:4px 0;text-align:center;border-radius:8px;font-size:11px;background:${r.result ? "#123524" : "#1a2947"};color:${r.result ? "#3ecf6e" : "#eef2f8"}">${r.race_no}R<br>${r.result ? r.result.combo.join("-") : r.deadline}</span>`).join("");
     return `<div class="card"><b style="font-size:17px">${esc(v)}</b> <span class="muted">本日 的中${h2}/${fin2.length}R 回収率${roi2}%</span><br>${cells}</div>`;
   }).join("");
-  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 100 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（重複排除後のユニーク点数・1点100円換算）`;
+  $("#count").innerHTML = `${races.length}レース表示中｜本日確定${fin.length}R 的中${hit}R 回収率<span style="color:${roi >= 30 ? "#3ecf6e" : "#e05252"};font-weight:800">${roi}%</span>（重複排除後のユニーク点数・1点100円換算）`;
   if (sortKey === "result") {
     $("#list").innerHTML = races.map(r => {
       const post = r.phase === "post";
