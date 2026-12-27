@@ -814,7 +814,7 @@ def refresh_odds(races, target, window_min=35, force=False, now=None):
     return summary
 
 # ---------- 展示後/オッズ snapshot log (for later validation) ----------
-POST_LOG = ROOT / "data" / "post_log.jsonl"
+POST_LOG = ROOT / "docs" / "post_log.jsonl"  # docs/は自動更新でcommitされる。data/はresetで消える
 _logged_keys = None
 
 def append_snapshot_log(race, target, kind):
