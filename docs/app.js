@@ -307,7 +307,7 @@ function anaFormation(r, post) {
     let v = (secondScore(b, p) + thirdScore(b, p)) / 2;
     if (sc.kind === "まくり") {
       if (b.frame === sc.head + 1) v += 14; // まくりに乗る隣
-      if (b.frame === 1) v -= 10; // 1は飛ばされる
+      if (b.frame === 1) v += 8; // 1号艇が飛ぶ前提にしない
       if (sc.inside.includes(b.frame) && b.frame > 1) v += 6;
     } else if (sc.kind === "まくり差し") {
       if (b.frame === 1) v += 16; // 1残し本線
@@ -316,7 +316,8 @@ function anaFormation(r, post) {
     }
     return v;
   };
-  const partners = rankedBy(r, post, [1, 2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(0, 3);
+  let partners = rankedBy(r, post, [1, 2, 3, 4, 5, 6], partnerScore).filter(f => f !== heads[0]).slice(0, 3);
+  if (!partners.includes(1)) partners = [1, partners[0], partners[1]];
   return {heads, seconds: partners, thirds: partners};
 }
 function narrowAna(r, post) {
