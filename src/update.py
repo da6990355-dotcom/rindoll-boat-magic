@@ -943,28 +943,35 @@ def refresh_deadlines(races, target):
     """Official 締切予定時刻 can change during the day (順延等). The morning
     program file (B) keeps the original times, so re-fetch each venue's
     racelist page and overwrite deadlines with the current official ones.
-    Returns summary dict."""
+    The same page's day tabs show e.g. 「1月1日順延」 when the whole day is
+    cancelled/postponed; detect that for the target date so cancelled
+    venues can be dropped (their program-file races and tickets are void).
+    Returns summary dict including cancelled venue codes/names."""
     hd = target.strftime("%Y%m%d")
     codes = sorted({r["venue_code"] for r in races})
+    cancel_re = re.compile(rf"{target.month}月{target.day}日\s*(順延|中止)")
     def fetch(code):
         url = (f"https://www.boatrace.jp/owpc/pc/race/racelist"
                f"?rno=1&jcd={code:02d}&hd={hd}")
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=25) as resp:
             html = resp.read().decode("utf-8", "replace")
+        cancelled = bool(cancel_re.search(unicodedata.normalize("NFKC", html)))
         m = re.search(r"締切予定時刻</td>(.*?)</tr>", html, re.S)
         if not m:
-            return code, None
+            return code, None, cancelled
         times = re.findall(r">(\d{1,2}:\d{2})<", m.group(1))
-        return code, times if len(times) == 12 else None
+        return code, times if len(times) == 12 else None, cancelled
     def safe(code):
         try:
             return fetch(code)
         except Exception:
-            return code, None
-    results, errors = {}, 0
+            return code, None, False
+    results, errors, cancelled_codes = {}, 0, []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        for code, times in ex.map(safe, codes):
+        for code, times, cancelled in ex.map(safe, codes):
+            if cancelled:
+                cancelled_codes.append(code)
             if times:
                 results[code] = times
             else:
@@ -981,7 +988,21 @@ def refresh_deadlines(races, target):
             race["deadline"] = new
             race["deadline_changed"] = True
             changed += 1
-    return {"venues": len(results), "errors": errors, "changed": changed}
+    return {"venues": len(results), "errors": errors, "changed": changed,
+            "cancelled": sorted(cancelled_codes),
+            "cancelled_names": [VENUES.get(c, str(c)) for c in sorted(cancelled_codes)]}
+
+def drop_cancelled(races, deadline_summary):
+    """Remove not-yet-finished races of venues cancelled/postponed today.
+    Finished races (result attached) stay: they really happened."""
+    codes = set((deadline_summary or {}).get("cancelled") or [])
+    if not codes:
+        return races
+    kept = [r for r in races
+            if r["venue_code"] not in codes or r.get("result")]
+    print(f"cancelled venues {sorted(codes)}: dropped "
+          f"{len(races) - len(kept)} races", flush=True)
+    return kept
 
 
 
@@ -1038,6 +1059,14 @@ def beforeinfo_only(args):
     attach_x_voices(data["races"], data["date"])
     data["deadline_summary"] = refresh_deadlines(data["races"], target)
     data["result_summary"] = refresh_results(data["races"], target)
+    data["races"] = drop_cancelled(data["races"], data["deadline_summary"])
+    cancelled_names = data["deadline_summary"].get("cancelled_names") or []
+    # Once dropped, the venue no longer appears in races, so later cycles
+    # cannot re-detect it; keep the notice for the rest of the day.
+    data["cancelled_venues"] = sorted(
+        set(cancelled_names) | set(data.get("cancelled_venues") or []))
+    data["race_count"] = len(data["races"])
+    data["venues"] = sorted({r["venue"] for r in data["races"]})
     summary = refresh_beforeinfo(data["races"], target,
                                  window_min=args.beforeinfo_window)
     if getattr(args, "odds", False):
@@ -1205,8 +1234,9 @@ def main():
         for b in race["boats"]:
             b.pop("series_n", None)
     attach_x_voices(target_races, str(target))
-    refresh_deadlines(target_races, target)
+    deadline_summary = refresh_deadlines(target_races, target)
     refresh_results(target_races, target)
+    target_races = drop_cancelled(target_races, deadline_summary)
     beforeinfo_summary = None
     if args.beforeinfo:
         beforeinfo_summary = refresh_beforeinfo(
@@ -1226,6 +1256,8 @@ def main():
         "source": "BOAT RACE公式ダウンロード由来 番組表・競走成績 (www1.mbrace.or.jp) + 公式直前情報 (boatrace.jp)",
         "note": "統計モデル指数（90日12,064Rで学習・前後半検証済み、AI指数とは名乗りません）。展示前=番組表ベース、展示後=直前情報で補正（未検証）。オッズ連携あり（締切近接レースのみ、妙味は未検証）。数値はすべて○/100（50=中央値レース）。",
         "venues": sorted({r["venue"] for r in target_races}),
+        "cancelled_venues": deadline_summary.get("cancelled_names") or [],
+        "deadline_summary": deadline_summary,
         "race_count": len(target_races),
         "post_count": sum(1 for r in target_races if r.get("phase") == "post"),
         "beforeinfo_summary": beforeinfo_summary,

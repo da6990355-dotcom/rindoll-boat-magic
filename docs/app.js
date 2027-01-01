@@ -539,9 +539,12 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
   const gen = new Date(d.generated_at_jst.replace(" JST", "").replace(" ", "T") + ":00+09:00");
   const ageMin = Math.round((Date.now() - gen.getTime()) / 60000);
-  $("#meta").innerHTML = ageMin > 12
+  $("#meta").innerHTML = (ageMin > 12
     ? `<span style="color:#ff5a5a;font-weight:800">⚠️ 更新が止まっています（${ageMin}分前・${d.generated_at_jst}生成）。この表示で買わないでください</span>`
-    : `${d.date}｜更新 ${d.generated_at_jst}｜展示後${d.post_count || 0}レース`;
+    : `${d.date}｜更新 ${d.generated_at_jst}｜展示後${d.post_count || 0}レース`)
+    + ((d.cancelled_venues || []).length
+      ? `<br><span style="color:#ffb020;font-weight:800">⚠️ 本日中止（順延）：${d.cancelled_venues.map(esc).join("・")}（買い目は表示していません）</span>`
+      : "");
   const sel = $("#venueFilter");
   d.venues.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
   const bt = d.backtest_summary;
