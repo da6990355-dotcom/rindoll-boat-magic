@@ -956,7 +956,11 @@ def refresh_deadlines(races, target):
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=25) as resp:
             html = resp.read().decode("utf-8", "replace")
-        cancelled = bool(cancel_re.search(unicodedata.normalize("NFKC", html)))
+        # Day tab markup is 「1月1日<span>順延</span>」: a tag sits between
+        # the date and 順延/中止, so strip tags before matching.
+        text = unicodedata.normalize(
+            "NFKC", re.sub(r"<[^>]+>", " ", html))
+        cancelled = bool(cancel_re.search(text))
         m = re.search(r"締切予定時刻</td>(.*?)</tr>", html, re.S)
         if not m:
             return code, None, cancelled
